@@ -315,7 +315,7 @@ nav button[aria-current=page] svg{color:var(--y)}
 </style>
 </head>
 <body>
-<div id="intro"><iframe src="intro.html?app" title="انترو Versus"></iframe><button id="introSkip">تخطي</button></div>
+<div id="intro"><iframe src="intro.html?app&v=3" title="انترو Versus"></iframe><button id="introSkip">تخطي</button></div>
 <aside class="side">
 <h1><b>Versus</b><br>تحدى، اربح، <i>ووصل الاستوديو</i></h1>
 <p>نموذج تفاعلي لتطبيق الجوال. اضغط على الشاشة وجرب الرحلة كاملة:</p>
@@ -515,13 +515,13 @@ nav button[aria-current=page] svg{color:var(--y)}
 <section class="screen" id="s-th">
 <div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#fff;color:#c8102e"><img src="logos/tims_wm.webp" alt="Tim Hortons" style="height:16px;width:auto">× Versus</span></div>
 <div class="thbar"><span>السلسلة <b class="thStk">0</b>/4</span><div class="streak" id="thStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
-<div class="thsw" role="group" aria-label="اختر اللعبة"><button data-thg="games/tims.html" aria-pressed="true">باريستا طاير</button><button data-thg="games/stack.html" aria-pressed="false">ترتيب الأكواب</button></div>
-<iframe id="thFrame" title="لعبة تيم هورتنز" src="games/tims.html" loading="lazy"></iframe>
+<div class="thsw" role="group" aria-label="اختر اللعبة"><button data-thg="games/tims.html?v=3" aria-pressed="true">باريستا طاير</button><button data-thg="games/stack.html?v=3" aria-pressed="false">ترتيب الأكواب</button></div>
+<iframe id="thFrame" title="لعبة تيم هورتنز" src="games/tims.html?v=3" loading="lazy"></iframe>
 </section>
 
 <section class="screen" id="s-sb">
 <div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill"><img src="logos/sbux.webp" alt="" style="width:20px;height:20px;border-radius:50%;background:#fff">ستاربكس × Versus</span></div>
-<iframe id="sbFrame" title="تحدي الأكواب" src="games/cups.html" loading="lazy"></iframe>
+<iframe id="sbFrame" title="تحدي الأكواب" src="games/cups.html?v=3" loading="lazy"></iframe>
 </section>
 
 <!-- aani dani -->
@@ -1169,6 +1169,6 @@ $$('.tabs button').forEach(b=>b.onclick=()=>renderRank(b.dataset.tab));
 load();if(!S.registered&&!S.day)S.hearts=+CFG.hearts;refill();sync();go('hub');
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))</script>
 </body>
 </html>
