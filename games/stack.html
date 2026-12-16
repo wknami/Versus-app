@@ -66,7 +66,7 @@ button:focus-visible{outline:3px solid #8fb8ff;outline-offset:2px}
 #board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(#b07444,#7a4a2a);pointer-events:none}
 .col{display:flex;flex-direction:column;align-items:center;min-width:0}
 .lab{font-size:13px;font-weight:800;opacity:.85;margin-bottom:4px;text-align:center}
-.stack{display:flex;flex-direction:column;align-items:center;padding:14px 0 10px}
+.stack{display:flex;flex-direction:column;align-items:center;padding:6px 0 14px;width:100%}
 .cup{position:relative;width:clamp(48px,14vw,62px);aspect-ratio:14/18;padding:0;margin:-14px 0 0;background:none;border:0;box-shadow:none;min-height:0;border-radius:0;display:block}
 .cup img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px #0006)}
 .cup span{position:absolute;left:0;right:0;top:52%;text-align:center;font-size:clamp(10px,3vw,13px);color:#fff;text-shadow:0 1px 0 #000,0 0 3px #000;line-height:1}
@@ -92,7 +92,18 @@ button.cup.sel{transform:translateX(-10px) scale(1.08);filter:drop-shadow(0 0 6p
 button{border:0;border-radius:14px;box-shadow:none}button:active{transform:none;box-shadow:none}
 #hud div{border-radius:10px;border:0}.voucher{border-radius:16px}.facts div{border-radius:12px}.dots i{border-radius:5px}.how .n{border-radius:50%}
 #cin{border-radius:12px}
-@media(prefers-reduced-motion:reduce){.cup.rev,#fb.pop{animation:none}}
+
+.cd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;width:min(100%,150px);height:44px;margin:0 0 6px;padding:0 10px;border-radius:10px;background:var(--c);color:var(--k);border:2px solid #ffffffcc;box-shadow:0 3px 0 #0006,0 6px 12px #0005;font:inherit;font-weight:800;font-size:14px;min-height:0}
+.cd .lg{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 1px 3px #0004}.cd .lg img{width:22px;height:22px;border-radius:50%}
+.cd .sy{font-style:normal;font-size:13px;opacity:.85}
+.cd.back{justify-content:center;background:repeating-linear-gradient(45deg,#c8102e 0 8px,#b00d27 8px 16px);border-color:#fff}
+.cd.back .lg{width:32px;height:32px}.cd.back .lg img{width:28px;height:28px}
+button.cd{cursor:pointer;transition:transform .12s}
+button.cd.sel{transform:translateX(-12px) scale(1.05);box-shadow:0 0 0 3px #ffd24a,0 6px 14px #0007}
+button.cd:active{box-shadow:0 1px 0 #0006}
+.cd.rev{animation:rv .35s}
+.mc{display:inline-block;width:12px;height:16px;border-radius:3px;border:1px solid #ffffff88}
+@media(prefers-reduced-motion:reduce){.cd.rev,.cup.rev,#fb.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -102,9 +113,9 @@ button{border:0;border-radius:14px;box-shadow:none}button:active{transform:none;
     <svg width="44" height="44" viewBox="0 0 44 44" aria-label="ضد"><path d="M22 2a20 20 0 0 0 0 40z" fill="#2f7cf6"/><path d="M22 2a20 20 0 0 1 0 40z" fill="#ec3b47"/><path d="M25 7 14 24h7l-3 13 12-19h-7z" fill="#fff"/></svg>
     <div class="side op"><div class="nm" id="on">الخصم</div><div class="sc" id="so">0</div></div>
   </header>
-  <div id="hud"><div>الجولة <b id="hr">1</b></div><div>الجولات <b id="hw">0 - 0</b></div><div>الأكواب <b id="hn">4</b></div></div>
+  <div id="hud"><div>الجولة <b id="hr">1</b></div><div>الجولات <b id="hw">0 - 0</b></div><div>الأوراق <b id="hn">4</b></div></div>
   <div id="stage">
-    <div id="fbox" aria-live="polite"><span class="fl">نتيجة التحقق</span><div id="fb">رتّب أكوابك واضغط تحقق</div><div id="fdots"></div></div>
+    <div id="fbox" aria-live="polite"><span class="fl">نتيجة التحقق</span><div id="fb">بدّل ورقتين وتشوف كم صح</div><div id="fdots"></div></div>
     <div id="board">
       <div class="col"><div class="lab">الترتيب المخفي</div><div class="stack" id="hid"></div></div>
       <div class="col"><div class="lab">ترتيبك</div><div class="stack" id="mine"></div></div>
@@ -112,7 +123,7 @@ button{border:0;border-radius:14px;box-shadow:none}button:active{transform:none;
     <div id="oppl"></div>
     <div id="histw"><div class="lab">تبديلاتك</div><div id="hist"></div></div>
   </div>
-  <div id="rule">اضغط كوبين عشان تبدّل مكانهم · الفوز بفارق جولتين · برعاية<img id="rw" alt="Tim Hortons"></div>
+  <div id="rule">اضغط ورقتين عشان تبدّل مكانهم · الفوز بفارق جولتين · برعاية<img id="rw" alt="Tim Hortons"></div>
   <div id="ov"></div>
 </div>
 <script>
@@ -126,16 +137,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|
 // cup colours: [body, dark band, name]
 const COL=[['#c8102e','#7a0a1c','أحمر'],['#f3efe6','#c9bfae','أبيض'],['#6b3a1f','#3a1d0c','بني'],['#e0a526','#9a6d0e','ذهبي'],['#2b2b30','#111114','أسود'],['#f29bb8','#c0587c','وردي']];
 const SYM=['♦','●','■','▲','✚','♥'];
-function cupURL(i,hidden){const body=hidden?'#6f625a':COL[i][0],band=hidden?'#574b44':COL[i][1],lid=hidden?'#9a8d84':'#ffffff',lid2=hidden?'#7d7068':'#d9d4cc';
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 180"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".28" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
- <path d="M22 44 L118 44 L104 172 Q103 178 96 178 L44 178 Q37 178 36 172 Z" fill="${body}"/>
- <path d="M25.5 76 L114.5 76 L110.6 112 L29.4 112 Z" fill="${band}"/>
- <path d="M22 44 L118 44 L104 172 Q103 178 96 178 L44 178 Q37 178 36 172 Z" fill="url(#g)"/>
- <rect x="10" y="30" width="120" height="18" rx="9" fill="${lid}"/><rect x="10" y="42" width="120" height="6" rx="3" fill="${lid2}"/>
- <path d="M26 30 Q30 10 70 8 Q110 10 114 30 Z" fill="${lid}"/><ellipse cx="88" cy="16" rx="10" ry="3.5" fill="${lid2}"/>
- ${hidden?'<text x="70" y="146" font-family="Arial,sans-serif" font-size="56" font-weight="900" fill="#f3e6d2" text-anchor="middle">?</text>':''}</svg>`;
- return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
-const IMG=COL.map((c,i)=>cupURL(i)),HID=cupURL(0,true);
+const LEAF='data:image/webp;base64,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';
+const INK=i=>[1,3,5].includes(i)?'#1d120c':'#fff';
 
 let ac;function snd(f,d=.08,type='triangle',v=.12){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -147,14 +150,15 @@ const ask=h=>{show(h);return new Promise(r=>btnR=r)};
 ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;snd(520,.04);ov.hidden=true;const k=a.dataset.a;if(k==='go'){start();return}if(k==='menu'){menu();return}if(btnR){const r=btnR;btnR=null;r(k)}});
 
 let S=null,R=null;
-const cupEl=(i,cls)=>`<div class="cup ${cls||''}" data-i="${i}"><img src="${IMG[i]}" alt="${COL[i][2]}"><span>${SYM[i]}</span></div>`;
+const face=i=>`<i class="sy">${SYM[i]}</i><span class="lg"><img src="${LEAF}" alt=""></span><b>${COL[i][2]}</b><i class="sy">${SYM[i]}</i>`;
+const cupEl=(i,cls)=>`<div class="cd ${cls||''}" style="--c:${COL[i][0]};--k:${INK(i)}">${face(i)}</div>`;
 function render(){if(!R)return;const n=R.n;
  // stacks are drawn top-to-bottom in DOM; index 0 = bottom cup
- $('#hid').innerHTML=R.secret.map((c,k)=>R.reveal?cupEl(c,'rev'):`<div class="cup hid"><img src="${HID}" alt="مخفي"></div>`).reverse().join('');
- $('#mine').innerHTML=R.mine.map((c,k)=>`<button class="cup sel-able${R.sel===k?' sel':''}${R.lastOk&&R.lastOk[k]?'':''}" data-k="${k}" aria-label="كوب ${COL[c][2]} في الخانة ${k+1}"${R.done?' disabled':''}><img src="${IMG[c]}" alt=""><span>${SYM[c]}</span></button>`).reverse().join('');
- $('#hist').innerHTML=R.hist.map((h,j)=>`<div class="hrow"><span class="hn">${j+1}</span><span class="mini">${h.g.map(c=>`<img src="${IMG[c]}" alt="${COL[c][2]}">`).join('')}</span><b class="${h.k===n?'won':''}">${h.k} صح</b></div>`).reverse().join('')||'<div class="small" style="color:#f6ead888">لسا ما بدّلت</div>';
+ $('#hid').innerHTML=R.secret.map((c,k)=>R.reveal?cupEl(c,'rev'):`<div class="cd back"><span class="lg"><img src="${LEAF}" alt="ورقة مخفية"></span></div>`).reverse().join('');
+ $('#mine').innerHTML=R.mine.map((c,k)=>`<button class="cd${R.sel===k?' sel':''}" style="--c:${COL[c][0]};--k:${INK(c)}" data-k="${k}" aria-label="ورقة ${COL[c][2]} في الخانة ${k+1}"${R.done?' disabled':''}>${face(c)}</button>`).reverse().join('');
+ $('#hist').innerHTML=R.hist.map((h,j)=>`<div class="hrow"><span class="hn">${j+1}</span><span class="mini">${h.g.map(c=>`<i class="mc" style="background:${COL[c][0]}" title="${COL[c][2]}"></i>`).join('')}</span><b class="${h.k===n?'won':''}">${h.k} صح</b></div>`).reverse().join('')||'<div class="small" style="color:#f6ead888">لسا ما بدّلت</div>';
 $('#sm').textContent=R.hist.length;$('#so').textContent=R.op.a;$('#hn').textContent=n;
- $('#oppl').textContent=R.op.done?(S.name+' خلّص في '+R.op.T+' محاولات'):(R.op.a?S.name+': المحاولة '+R.op.a+' · '+R.op.k+' صح':S.name+' يرتّب أكوابه…')}
+ $('#oppl').textContent=R.op.done?(S.name+' خلّص في '+R.op.T+' محاولات'):(R.op.a?S.name+': المحاولة '+R.op.a+' · '+R.op.k+' صح':S.name+' يرتّب أوراقه…')}
 $('#mine').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!R||R.done)return;const k=+b.dataset.k;
  if(R.sel===null){R.sel=k;snd(500,.04)}else if(R.sel===k){R.sel=null}else{const a=R.sel;[R.mine[a],R.mine[k]]=[R.mine[k],R.mine[a]];R.sel=null;snd(380,.05,'sine');check()}
  render()});
@@ -173,12 +177,12 @@ function finish(who){if(R.done)return;R.who=who;if(who==='me'&&!R.op.done){/* op
 
 function hud(){$('#hr').textContent=S?S.round:1;$('#hw').textContent=S?S.w[0]+' - '+S.w[1]:'0 - 0'}
 const LV=[{n:3,T:[2,3],iv:5000},{n:4,T:[3,5],iv:5500},{n:5,T:[4,7],iv:6000}];
-function menu(){S=null;R=null;const s=ls('vs_tims_streak');$('#hist').innerHTML='';$('#hid').innerHTML='';$('#mine').innerHTML='';$('#fb').textContent='رتّب أكوابك واضغط تحقق';$('#fdots').innerHTML='';$('#oppl').textContent='';
+function menu(){S=null;R=null;const s=ls('vs_tims_streak');$('#hist').innerHTML='';$('#hid').innerHTML='';$('#mine').innerHTML='';$('#fb').textContent='بدّل ورقتين وتشوف كم صح';$('#fdots').innerHTML='';$('#oppl').textContent='';
  show(`<div class="card"><img class="brand" alt="Tim Hortons" src="${IMG_WM}"><p class="sub">تحدي Versus · واحد ضد واحد</p><h1>ترتيب الأكواب</h1>
- <p>فيه أكواب مخفية فوق بعض بترتيب سري. عندك نفس الأكواب، رتّبها وتحقق، واللعبة تقول لك كم كوب في مكانه الصح.</p>
- <div class="how"><span class="n">1</span><span>اضغط على كوبين عشان تبدّل مكانهم</span>
- <span class="n">2</span><span>بعد كل تبديل يطلع لك فوق كم كوب صح، بدون ما تعرف أي واحد</span>
- <span class="n">3</span><span>كمّل لين يصير الكل صح. ثلاث مراحل: 3 أكواب، بعدها 4، بعدها 5</span>
+ <p>فيه أوراق مخفية فوق بعض عليها شعار تيم هورتنز، بترتيب سري. عندك نفس الأوراق، رتّبها وتحقق، واللعبة تقول لك كم ورقة في مكانها الصح.</p>
+ <div class="how"><span class="n">1</span><span>اضغط على ورقتين عشان تبدّل مكانهم</span>
+ <span class="n">2</span><span>بعد كل تبديل يطلع لك فوق كم ورقة صح، بدون ما تعرف أي واحد</span>
+ <span class="n">3</span><span>كمّل لين يصير الكل صح. ثلاث مراحل: 3 أوراق، بعدها 4، بعدها 5</span>
  <span class="n">4</span><span>خصمك يحل نفس الترتيب. اللي يحلها بتبديلات أقل ياخذ الجولة، والتحدي يكمل لين واحد يتقدم بفارق جولتين</span></div>
  <p class="sub">انتصاراتك المتتالية ${s}/4 في تحدي تيم هورتنز، والرابعة تعطيك قهوة مجانية وكرت لألبوم Versus</p>
  <button class="pri" data-a="go">ابدأ التحدي</button><p class="small">نسخة تجريبية. الخصم محاكاة وليس لاعب حقيقي.</p></div>`)}
@@ -192,11 +196,11 @@ async function start(){const name=NAMES[rnd()*NAMES.length|0];S={round:0,w:[0,0]
 async function round(){S.round++;hud();const L=LV[Math.min(S.round,3)-1],n=L.n;
  const cols=shuffle([0,1,2,3,4,5]).slice(0,n);let mine=shuffle(cols),secret=shuffle(cols);
  while(mine.every((c,i)=>c===secret[i]))mine=shuffle(cols);
- R={n,secret,mine,sel:null,hist:[],done:false,reveal:false,op:{a:0,k:0,T:ri(...L.T),iv:L.iv,done:false}};render();$('#fb').textContent='رتّب أكوابك واضغط تحقق';$('#fb').className='';$('#fdots').innerHTML=Array.from({length:n},()=>'<i></i>').join('');
+ R={n,secret,mine,sel:null,hist:[],done:false,reveal:false,op:{a:0,k:0,T:ri(...L.T),iv:L.iv,done:false}};render();$('#fb').textContent='بدّل ورقتين وتشوف كم صح';$('#fb').className='';$('#fdots').innerHTML=Array.from({length:n},()=>'<i></i>').join('');
  const tie=S.log.length&&S.log[S.log.length-1].tie;
- await ask(`<div class="card"><p class="sub">الجولة ${S.round} · الجولات ${S.w[0]} - ${S.w[1]}</p><h2>${tie?'جولة إعادة بعد التعادل':n+' أكواب مخفية'}</h2>
- <div class="facts"><div><b>${n}</b>أكواب</div><div><b>${Math.min(S.round,3)} من 3</b>المرحلة</div><div><b>أقل</b>تبديلات تفوز</div></div>
- <p>${S.round===1?'كل تبديل يحسب محاولة، ففكر قبل لا تبدّل.':'زاد عدد الأكواب، والخصم يحل أسرع.'}</p>
+ await ask(`<div class="card"><p class="sub">الجولة ${S.round} · الجولات ${S.w[0]} - ${S.w[1]}</p><h2>${tie?'جولة إعادة بعد التعادل':n+' أوراق مخفية'}</h2>
+ <div class="facts"><div><b>${n}</b>أوراق</div><div><b>${Math.min(S.round,3)} من 3</b>المرحلة</div><div><b>أقل</b>تبديلات تفوز</div></div>
+ <p>${S.round===1?'كل تبديل يحسب محاولة، ففكر قبل لا تبدّل.':'زاد عدد الأوراق، والخصم يحل أسرع.'}</p>
  <button class="pri" data-a="ok">جاهز</button></div>`);
  showK(R.mine.reduce((s,c,i)=>s+(c===R.secret[i]),0));R.t0=performance.now();R.op.tm=setTimeout(opTick,R.op.iv*(.6+rnd()*.4));
  await new Promise(r=>roundEnd=r);
