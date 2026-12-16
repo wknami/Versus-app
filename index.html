@@ -157,8 +157,8 @@ h3{font-size:17px;margin:20px 0 10px;font-weight:700}
 .st.done i{background:var(--g)}.st.now i{background:var(--y);color:#000}
 .meter{height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden;margin:8px 0 4px}
 .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--r))}
-#jkBoard{width:100%;aspect-ratio:100/138;display:block;background:var(--card);border-radius:24px;border:1px solid var(--line);margin-bottom:10px}
-.mb{cursor:pointer}.mb.can{stroke:#ffd23d;stroke-width:1.3;animation:pulse 1s infinite}.mb.tg{stroke:#ffd23d;stroke-width:1.3;stroke-dasharray:1.5 1}.mb.sl{stroke:#ffd23d;stroke-width:1.6}
+#jkBoard{width:100%;aspect-ratio:100/124;display:block;margin:0 auto 10px;max-height:56vh;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.mb{cursor:pointer}.mb .rg{stroke:transparent;stroke-width:.7}.mb.can .rg{stroke:#ffd23d;animation:pulse 1s infinite}.mb.tg .rg{stroke:#ffd23d;stroke-dasharray:1.2 .8}.mb.sl .rg{stroke:#ffd23d;stroke-width:1}.mb.zap .tpm{animation:jkzap .7s ease-out}.mb.hit{opacity:.5}@keyframes jkzap{0%{opacity:1;stroke-width:2;r:2.1}100%{opacity:0;stroke-width:.2;r:6}}.jkArc{animation:jkdash 1.2s linear infinite}@keyframes jkdash{to{stroke-dashoffset:-4.2}}.jkGlow{animation:pulse 1.6s infinite}
 .hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .cd{background:#fff;color:#0b1124;border-radius:12px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid transparent;font-weight:900;line-height:1.1;transition:transform .15s}
 .cd .cr{font-size:24px}.cd .cs{font-size:18px}.cd .cl{font-size:11px;font-weight:700;color:#55607f;margin-top:4px}
@@ -458,11 +458,11 @@ nav button[aria-current=page] svg{color:var(--y)}
 </div>
 <div class="clock"><i id="jkClock"></i></div>
 <div class="msg" id="jkMsg"></div>
-<svg id="jkBoard" viewBox="0 0 100 138" role="img" aria-label="لوحة جاكارو"></svg>
+<svg id="jkBoard" viewBox="0 0 100 124" role="img" aria-label="لوحة جاكارو"></svg>
 <div class="opts" id="jkOpts"></div>
 <div class="hand" id="hand"></div>
 <button class="btn ghost" id="jkQuit">انسحاب</button>
-<p class="note">٤ قطع لكل لاعب و٤ كروت كل توزيعة. A أو K تطلّع قطعة، K تمشي ١٣ وتقتل كل اللي في طريقها، Q تحرق ورقة من خصمك، J تبديل، ١٠ تمشي ١٠ أو تخطي دور خصمك، ٧ تنقسم على قطعتين، ٥ تحرك أي قطعة، ٤ ترجع لورا. القطعة اللي على خانة بدايتها محمية وما ينعدّاها أحد، وما تقدر تتعدى قطعك.</p>
+<p class="note">٤ قطع لكل لاعب و٤ كروت كل توزيعة. A أو K تطلّع قطعة، K تمشي ١٣ وتقتل كل اللي في طريقها، Q تحرق ورقة من خصمك، J تبديل، ١٠ تمشي ١٠ أو تخطي دور خصمك، ٧ تنقسم على قطعتين، ٥ تحرك أي قطعة، ٤ ترجع لورا. القطعة اللي على خانة بدايتها محمية وما ينعدّاها أحد، وما تقدر تتعدى قطعك. ⚡ إذا وقفت قطعتك بالضبط على البوابة اللي بلونك تنتقل فورًا للجهة الثانية وتختصر طريق خصمك.</p>
 </section>
 
 <!-- album -->
@@ -800,7 +800,7 @@ $('#sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;closeS
   if(v=='again')S.hearts>0?go('match'):noHearts();else if(v=='grand')showGrand();else go(v=='used'?'wallet':v)};
 
 /* jakaro */
-const JT=50,JH=4,JN=4,JS={me:0,op:25},JMOVE=15;
+const LOOP=56,ENT=54,JT=100,JH=4,JN=4,JS={me:0,op:28},JMOVE=15,PIN=19,POUT=33;
 let J;
 const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUITS=['♠','♥','♦','♣'];
 const LBL={A:'خروج · ١ · ١١',K:'خروج · ١٣ تقتل',Q:'حرق ورقة',J:'تبديل',10:'١٠ · تخطي دور',7:'٧ تنقسم',5:'٥ لأي قطعة',4:'رجوع ٤'};
@@ -808,27 +808,43 @@ const KEEP={A:4,K:4,J:3,7:2,5:1,4:1,10:1,Q:1};
 function mkDeck(){const d=[];for(const r of RANKS)for(const s of SUITS)d.push({r,s});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
 const val=r=>({A:1,J:0,Q:0,K:13})[r]??+r;
 const oth=w=>w=='me'?'op':'me';
-const absC=(w,p)=>(JS[w]+p)%JT;
-const JP=(()=>{const h=[[44,132],[44,108],[26,84],[26,54],[44,30],[44,6],[56,6]],pts=[];for(let k=0;k<h.length-1;k++){const [x1,y1]=h[k],[x2,y2]=h[k+1],n=Math.round(Math.hypot(x2-x1,y2-y1)/6);for(let s=0;s<n;s++)pts.push([x1+(x2-x1)*s/n,y1+(y2-y1)*s/n])}return pts.concat(pts.map(([x,y])=>[100-x,138-y]))})();
-const BOFF=[[0,-6],[6,0],[0,6],[-6,0]];
-const homeXY=(w,k)=>w=='me'?[50,126-6*k]:[50,12+6*k];
-const baseXY=(w,k)=>w=='me'?[16+BOFF[k][0],118+BOFF[k][1]]:[84+BOFF[k][0],20+BOFF[k][1]];
-const posXY=(w,i)=>{const p=J[w][i];return p<0?baseXY(w,i):p>=JT?homeXY(w,p-JT):JP[absC(w,p)]};
+const absC=(w,p)=>((JS[w]+p)%LOOP+LOOP)%LOOP;
+const JD=5,JDD=3.6,JCY=62;
+const JP=(()=>{const a=[],L=50-2*JD,yB=JCY+7*JD+5*JDD,yR=yB-5*JD,sx=L-5*JDD,sy=yR-5*JDD,st=sy-4*JD,yS=st-5*JDD;
+  for(let i=0;i<=5;i++)a.push([L,yB-i*JD]);
+  for(let j=1;j<=4;j++)a.push([L-j*JDD,yR-j*JDD]);
+  for(let k=0;k<5;k++)a.push([sx,sy-k*JD]);
+  for(let j=1;j<=4;j++)a.push([sx+j*JDD,st-j*JDD]);
+  a.push([L,yS]);for(let i=1;i<=4;i++)a.push([L,yS-i*JD]);
+  for(let i=0;i<=4;i++)a.push([L+i*JD,yS-5*JD]);
+  for(let k=1;k<28;k++)a.push([100-a[k][0],2*JCY-a[k][1]]);
+  return a.map(([x,y])=>[+x.toFixed(2),+y.toFixed(2)])})();
+const BOFF=[[0,-4.3],[4.3,0],[0,4.3],[-4.3,0]];
+const BASEC={me:[25,104],op:[75,20]};
+const homeXY=(w,k)=>w=='me'?[50,JP[0][1]-JD*(k+1)]:[50,JP[28][1]+JD*(k+1)];
+const baseXY=(w,k)=>[BASEC[w][0]+BOFF[k][0],BASEC[w][1]+BOFF[k][1]];
+const pXY=(w,i,p)=>p<0?baseXY(w,i):p>=JT?homeXY(w,p-JT):JP[absC(w,p)];
+const posXY=(w,i)=>pXY(w,i,J[w][i]);
 const col=w=>(w=='me')==(S.side=='b')?'#1e8bff':'#ff3326';
+const colD=w=>(w=='me')==(S.side=='b')?'#0a3f8f':'#8f140b';
+const colL=w=>(w=='me')==(S.side=='b')?'#9fd0ff':'#ffb1a8';
 const snap=()=>({me:J.me.slice(),op:J.op.slice()});
 const restore=s=>{J.me=s.me;J.op=s.op};
+const rel=p=>p>=JT?ENT+1+(p-JT):p==LOOP-1?-1:p;
 function at(c){for(const w of ['me','op'])for(let i=0;i<JN;i++){const p=J[w][i];if(p>=0&&p<JT&&absC(w,p)==c)return {w,i,p}}return null}
-function fwd(w,i,n,kill){const p=J[w][i];if(p<0)return null;const ks=[];
-  for(let s=1;s<=n;s++){const pp=p+s;
-    if(pp>=JT){if(pp>=JT+JH)return null;if(J[w].some((x,k)=>k!=i&&x==pp))return null;continue}
-    const m=at(absC(w,pp));if(!m)continue;
+function fwd(w,i,n,kill){const p=J[w][i];if(p<0)return null;const ks=[],r0=rel(p);
+  for(let s=1;s<=n;s++){const rr=r0+s;
+    if(rr>ENT){const h=rr-ENT-1;if(h>=JH)return null;if(J[w].some((x,k)=>k!=i&&x==JT+h))return null;continue}
+    const m=at(absC(w,rr));if(!m)continue;
     if(m.w==w||m.p==0)return null;
     if(s==n||kill)ks.push(m)}
-  return {q:p+n,ks}}
-function bk(w,i){const p=J[w][i];if(p<0||p>=JT)return null;const ks=[];
-  for(let s=1;s<=4;s++){const m=at(absC(w,(p-s+JT)%JT));if(!m)continue;if(m.w==w||m.p==0)return null;if(s==4)ks.push(m)}
-  return {q:(p-4+JT)%JT,ks}}
-function apply1(m){J[m.w][m.i]=m.q;m.ks.forEach(k=>J[k.w][k.i]=-1)}
+  const rr=r0+n;let q=rr>ENT?JT+rr-ENT-1:rr,tp=false;
+  if(q==PIN){const m=at(absC(w,POUT));if(!m||(m.w!=w&&m.p!=0)){if(m&&!ks.some(k=>k.w==m.w&&k.i==m.i))ks.push(m);q=POUT;tp=true}}
+  return {q,ks,tp}}
+function bk(w,i){const p=J[w][i];if(p<0||p>=JT)return null;const ks=[],r0=rel(p);
+  for(let s=1;s<=4;s++){const m=at(absC(w,r0-s));if(!m)continue;if(m.w==w||m.p==0)return null;if(s==4)ks.push(m)}
+  return {q:((r0-4)%LOOP+LOOP)%LOOP,ks}}
+function apply1(m){J[m.w][m.i]=m.q;m.ks.forEach(k=>J[k.w][k.i]=-1);if(m.tp)J.tps.push(m.w+m.i)}
 function acts(w,c){const r=c.r,a=[],o=oth(w),me=J[w];
   const base=me.findIndex(p=>p<0);
   if((r=='A'||r=='K')&&base>=0){const m=at(absC(w,0));if(!m||m.w!=w)a.push({t:'exit',w,i:base,ks:m?[m]:[],lbl:'خروج'})}
@@ -837,22 +853,23 @@ function acts(w,c){const r=c.r,a=[],o=oth(w),me=J[w];
   if(r=='J')me.forEach((p,i)=>{if(p>0&&p<JT)J[o].forEach((q,k)=>{if(q>0&&q<JT)a.push({t:'swap',w,i,o:k,lbl:'تبديل'})})});
   const steps=r=='A'?[1,11]:r=='K'?[13]:(r=='4'||r=='J'||r=='Q')?[]:[val(r)];
   const movers=[0,1,2,3].map(i=>[w,i]).concat(r=='5'?[0,1,2,3].map(i=>[o,i]):[]);
-  for(const n of steps)for(const [mw,i] of movers){const f=fwd(mw,i,n,r=='K');if(f)a.push({t:'move',w:mw,i,n,q:f.q,ks:f.ks,lbl:'+'+n})}
+  for(const n of steps)for(const [mw,i] of movers){const f=fwd(mw,i,n,r=='K');if(f)a.push({t:'move',w:mw,i,n,q:f.q,ks:f.ks,tp:f.tp,lbl:'+'+n+(f.tp?' ⚡':'')})}
   if(r=='4')me.forEach((p,i)=>{const b=bk(w,i);if(b)a.push({t:'move',w,i,n:-4,q:b.q,ks:b.ks,lbl:'رجوع ٤'})});
   if(r=='7')for(let x=1;x<7;x++)for(let i=0;i<JN;i++){const f1=fwd(w,i,x,false);if(!f1)continue;for(let j=0;j<JN;j++){if(j==i)continue;const sv=snap();apply1({w,i,q:f1.q,ks:f1.ks});const f2=J[w][j]<0?null:fwd(w,j,7-x,false);restore(sv);if(f2)a.push({t:'split',w,i,a:x,j,b:7-x,lbl:x+' + '+(7-x)})}}
   return a}
 function doAct(w,a){const o=oth(w);
   if(a.t=='exit'){J[w][a.i]=0;a.ks.forEach(k=>J[k.w][k.i]=-1);return a.ks.length?'eat':'exit'}
-  if(a.t=='move'){apply1(a);return a.ks.length>1?'kill':a.ks.length?'eat':a.w!=w?'push':a.q>=JT?'home':a.n<0?'back':'move'}
-  if(a.t=='split'){const f1=fwd(w,a.i,a.a,false);apply1({w,i:a.i,q:f1.q,ks:f1.ks});const f2=fwd(w,a.j,a.b,false);if(f2)apply1({w,i:a.j,q:f2.q,ks:f2.ks});return f1.ks.length||(f2&&f2.ks.length)?'eat':'split'}
-  if(a.t=='swap'){const c1=absC(w,J[w][a.i]),c2=absC(o,J[o][a.o]);J[w][a.i]=(c2-JS[w]+JT)%JT;J[o][a.o]=(c1-JS[o]+JT)%JT;return 'swap'}
+  if(a.t=='move'){apply1(a);return a.ks.length>1?'kill':a.ks.length?(a.tp?'tpeat':'eat'):a.tp?'tp':a.w!=w?'push':a.q>=JT?'home':a.n<0?'back':'move'}
+  if(a.t=='split'){const f1=fwd(w,a.i,a.a,false);apply1({w,i:a.i,q:f1.q,ks:f1.ks,tp:f1.tp});const f2=fwd(w,a.j,a.b,false);if(f2)apply1({w,i:a.j,q:f2.q,ks:f2.ks,tp:f2.tp});return f1.ks.length||(f2&&f2.ks.length)?'eat':f1.tp||(f2&&f2.tp)?'tp':'split'}
+  if(a.t=='swap'){const c1=absC(w,J[w][a.i]),c2=absC(o,J[o][a.o]);J[w][a.i]=(c2-JS[w]+LOOP)%LOOP;J[o][a.o]=(c1-JS[o]+LOOP)%LOOP;J.jump=true;return 'swap'}
   if(a.t=='skip'){J.skip[o]=true;return 'skip'}
   if(a.t=='burn'){const h=J.hand[o];if(h.length)h.splice(Math.floor(Math.random()*h.length),1);return 'burn'}}
 function deal(){if(J.deck.length<8)J.deck=mkDeck();J.hand.me=[0,0,0,0].map(()=>J.deck.pop());J.hand.op=[0,0,0,0].map(()=>J.deck.pop())}
 function jkStart(){
-  J={deck:mkDeck(),me:Array(JN).fill(-1),op:Array(JN).fill(-1),hand:{me:[],op:[]},turn:Math.random()<.5?'me':'op',sel:null,acts:[],pend:null,choose:null,last:null,over:false,skip:{me:false,op:false}};
+  J={deck:mkDeck(),me:Array(JN).fill(-1),op:Array(JN).fill(-1),hand:{me:[],op:[]},turn:Math.random()<.5?'me':'op',sel:null,acts:[],pend:null,choose:null,last:null,over:false,skip:{me:false,op:false},tps:[],vis:null,tok:{}};
   deal();
   $('#jkOpAv').textContent=opp[1];$('#jkOpAv').className='av '+(S.side=='b'?'r':'b');$('#jkOpNm').textContent=opp[0];
+  jkBoardInit();
   jkTurn();
 }
 function hl(){const myT=J.turn=='me'&&!J.over,s=new Set();if(!myT||J.sel==null)return s;
@@ -860,17 +877,70 @@ function hl(){const myT=J.turn=='me'&&!J.over,s=new Set();if(!myT||J.sel==null)r
   if(J.pend&&J.pend.k=='seven2'){J.acts.forEach(a=>{if(a.t=='split'&&a.i==J.pend.i&&a.a==J.pend.a)s.add('me'+a.j)});return s}
   if(J.pend)return s;
   J.acts.forEach(a=>{if(a.t=='exit')J.me.forEach((p,i)=>{if(p<0)s.add('me'+i)});else if(a.w)s.add(a.w+a.i)});return s}
+const BOLT='M.9-3.2-2 .5h1.6L-.9 3.2 2-.6H.4z';
+function jkBoardInit(){
+  const P=JP.map(p=>p.join(' ')),me=col('me'),op=col('op');
+  let s=`<defs>
+<radialGradient id="jkFelt" cx="50%" cy="50%" r="62%"><stop offset="0" stop-color="#1b2a5c"/><stop offset=".7" stop-color="#111b3d"/><stop offset="1" stop-color="#0a1129"/></radialGradient>
+<linearGradient id="jkRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${op}"/><stop offset=".47" stop-color="${colD('op')}"/><stop offset=".53" stop-color="${colD('me')}"/><stop offset="1" stop-color="${me}"/></linearGradient>
+<radialGradient id="jkHole" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#03060f"/><stop offset=".75" stop-color="#0b1230"/><stop offset="1" stop-color="#34437e"/></radialGradient>
+${['me','op'].map(w=>`<radialGradient id="jkM${w}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="${colL(w)}"/><stop offset=".55" stop-color="${col(w)}"/><stop offset="1" stop-color="${colD(w)}"/></radialGradient>
+<radialGradient id="jkP${w}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${col(w)}" stop-opacity=".9"/><stop offset=".6" stop-color="${col(w)}" stop-opacity=".35"/><stop offset="1" stop-color="${col(w)}" stop-opacity="0"/></radialGradient>
+<marker id="jkA${w}" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 6 3 0 6z" fill="${col(w)}"/></marker>`).join('')}
+</defs>`;
+  const fr='M22 3H78L97 22V102L78 121H22L3 102V22Z';
+  s+=`<path d="${fr}" fill="url(#jkRim)"/><path d="M23.2 5.6H76.8L94.4 23.2V100.8L76.8 118.4H23.2L5.6 100.8V23.2Z" fill="url(#jkFelt)" stroke="#000" stroke-opacity=".5" stroke-width=".6"/>`;
+  s+=`<path d="M25 8.4H75L91.6 25V99L75 115.6H25L8.4 99V25Z" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width=".4"/>`;
+  for(const [y,w] of [[3,'op'],[121,'me']])s+=`<path d="M50 ${y-2.6}L53 ${y}L50 ${y+2.6}L47 ${y}Z" fill="#ffd23d" stroke="#0b1124" stroke-width=".5"/><circle cx="50" cy="${y}" r=".9" fill="${col(w)}"/>`;
+  s+=`<g opacity=".07" transform="translate(50 ${JCY}) scale(5.2)"><path d="${BOLT}" fill="#fff"/></g>`;
+  s+=`<path d="M${P.join(' L')} Z" fill="none" stroke="#060b1c" stroke-opacity=".55" stroke-width="5.4" stroke-linejoin="round"/><path d="M${P.join(' L')} Z" fill="none" stroke="#2a3870" stroke-opacity=".5" stroke-width="5.4" stroke-linejoin="round" transform="translate(0 -.35)" style="mix-blend-mode:screen"/>`;
+  for(const w of ['me','op']){
+    const e=JP[absC(w,ENT)],h0=homeXY(w,0),h3=homeXY(w,JH-1);
+    s+=`<path d="M${e[0]} ${e[1]}L${h3[0]} ${h3[1]}" stroke="${col(w)}" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>`;
+    const [bx,by]=BASEC[w];s+=`<rect x="${bx-6.2}" y="${by-6.2}" width="12.4" height="12.4" rx="3.2" transform="rotate(45 ${bx} ${by})" fill="${col(w)}" fill-opacity=".16" stroke="${col(w)}" stroke-opacity=".7" stroke-width=".5"/>`;
+    for(let k=0;k<JN;k++){const [x,y]=baseXY(w,k);s+=`<circle cx="${x}" cy="${y}" r="1.75" fill="url(#jkHole)"/>`}
+  }
+  JP.forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="1.75" fill="url(#jkHole)"/>`});
+  for(const w of ['me','op']){
+    for(let k=0;k<JH;k++){const [x,y]=homeXY(w,k);s+=`<circle cx="${x}" cy="${y}" r="1.75" fill="url(#jkHole)"/><circle cx="${x}" cy="${y}" r="2.15" fill="none" stroke="${col(w)}" stroke-width=".55"/>`}
+    const [sx,sy]=JP[absC(w,0)];s+=`<circle cx="${sx}" cy="${sy}" r="2.4" fill="${col(w)}" fill-opacity=".25" stroke="${col(w)}" stroke-width=".6"/><circle cx="${sx}" cy="${sy}" r="1.2" fill="none" stroke="${col(w)}" stroke-width=".4" stroke-dasharray=".6 .5"/>`;
+    const [ix,iy]=JP[absC(w,PIN)],[ox,oy]=JP[absC(w,POUT)],cy2=iy+(w=='me'?6:-6);
+    s+=`<path d="M${ix+(ox>ix?2.6:-2.6)} ${iy+(w=='me'?1.6:-1.6)}Q50 ${cy2} ${ox+(ox>ix?-2.8:2.8)} ${oy+(w=='me'?1.6:-1.6)}" fill="none" stroke="${col(w)}" stroke-width=".55" stroke-dasharray="1.2 .9" stroke-linecap="round" marker-end="url(#jkA${w})" class="jkArc"/>`;
+    s+=`<circle cx="${ix}" cy="${iy}" r="3.6" fill="url(#jkP${w})" class="jkGlow"/><circle cx="${ix}" cy="${iy}" r="2.3" fill="${colD(w)}" stroke="${col(w)}" stroke-width=".55"/><g transform="translate(${ix} ${iy}) scale(.55)"><path d="${BOLT}" fill="#fff"/></g>`;
+    s+=`<circle cx="${ox}" cy="${oy}" r="2.3" fill="none" stroke="${col(w)}" stroke-width=".6"/><circle cx="${ox}" cy="${oy}" r="2.9" fill="none" stroke="${col(w)}" stroke-opacity=".35" stroke-width=".3"/>`;
+  }
+  let m='';for(const w of ['me','op'])for(let i=0;i<JN;i++)m+=`<g class="mb" data-w="${w}" data-i="${i}" id="jkm${w}${i}"><circle r="4" fill="transparent"/><ellipse cx=".35" cy=".9" rx="2.1" ry="1.5" fill="#000" opacity=".45"/><circle class="rg" r="2.85" fill="none"/><circle r="2.1" fill="url(#jkM${w})" stroke="${colD(w)}" stroke-width=".3"/><circle class="tpm" r="2.1" fill="none" stroke="#fff" stroke-width=".5" opacity="0"/></g>`;
+  $('#jkBoard').innerHTML=s+'<g id="jkDy"></g><g id="jkMbs">'+m+'</g>';
+  J.vis={me:J.me.slice(),op:J.op.slice()};
+  for(const w of ['me','op'])for(let i=0;i<JN;i++)mbPut(w,i,posXY(w,i),0);
+}
+function mbPut(w,i,[x,y],ms){const g=$('#jkm'+w+i);if(!g)return;g.style.transition=ms?`transform ${ms}ms ${ms>200?'cubic-bezier(.5,0,.3,1)':'linear'}`:'none';g.style.transform=`translate(${x}px,${y}px)`}
+function mbPath(w,i,from,to,tp){
+  if(from<0||to<0||J.jump)return null;const r0=rel(from);let r1=rel(to),out=[];
+  if(tp){r1=PIN}
+  if(r1>r0&&r1-r0<=13){for(let r=r0+1;r<=r1;r++)out.push(r>ENT?homeXY(w,r-ENT-1):JP[absC(w,r)])}
+  else if(((r0-r1)%LOOP+LOOP)%LOOP==4&&from<JT){for(let s=1;s<=4;s++)out.push(JP[absC(w,r0-s)])}
+  else return null;
+  return out}
+function mbAnimate(){let tot=0;
+  for(const w of ['me','op'])for(let i=0;i<JN;i++){const from=J.vis[w][i],to=J[w][i];if(from===to)continue;
+    const tp=J.tps.includes(w+i),seq=mbPath(w,i,from,to,tp),tok=(J.tok[w+i]||0)+1;J.tok[w+i]=tok;J.vis[w][i]=to;
+    const g=$('#jkm'+w+i);
+    if(to<0){mbPut(w,i,posXY(w,i),550);g.classList.add('hit');setTimeout(()=>g.classList.remove('hit'),600);tot=Math.max(tot,600);continue}
+    if(!seq){mbPut(w,i,posXY(w,i),450);tot=Math.max(tot,450);continue}
+    const st=110;seq.forEach((p,k)=>setTimeout(()=>{if(J.tok[w+i]==tok)mbPut(w,i,p,st-10)},k*st));let t=seq.length*st;
+    if(tp){setTimeout(()=>{if(J.tok[w+i]!=tok)return;g.classList.add('zap');mbPut(w,i,posXY(w,i),520);setTimeout(()=>g.classList.remove('zap'),700)},t+120);t+=700}
+    tot=Math.max(tot,t)}
+  J.tps=[];J.jump=false;return tot}
 function jkRender(){
   const myT=J.turn=='me'&&!J.over,can=hl(),selM=J.pend&&J.pend.i!=null?'me'+J.pend.i:'';
-  let s=`<path d="M${JP.map(p=>p.join(' ')).join(' L')} Z" fill="none" stroke="#26305a" stroke-width="1.2"/>`;
-  JP.forEach(([x,y],c)=>{const st=c==JS.me?col('me'):c==JS.op?col('op'):'';s+=`<circle cx="${x}" cy="${y}" r="2.3" fill="${st?st+'55':'#1d2750'}" stroke="${st||'#2e3a6e'}" stroke-width=".5"/>`});
-  for(const w of ['me','op']){for(let k=0;k<JH;k++){const [x,y]=homeXY(w,k);s+=`<circle cx="${x}" cy="${y}" r="2.3" fill="none" stroke="${col(w)}" stroke-width=".8"/>`}
-    const [bx,by]=w=='me'?[16,118]:[84,20];s+=`<rect x="${bx-10}" y="${by-10}" width="20" height="20" rx="7" fill="${col(w)}18" stroke="${col(w)}55" stroke-width=".5"/>`;
-    for(let k=0;k<JN;k++){const [x,y]=baseXY(w,k);s+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#0b1124" stroke="${col(w)}66" stroke-width=".5"/>`}}
-  if(J.last){const c=J.last.c,red=c.s=='♥'||c.s=='♦',f=red?'#d81b1b':'#0b1124';s+=`<rect x="40" y="53" width="20" height="27" rx="3" fill="#fff"/><text x="50" y="66" text-anchor="middle" font-size="9" font-weight="900" fill="${f}">${c.r}</text><text x="50" y="75" text-anchor="middle" font-size="7" fill="${f}">${c.s}</text><text x="50" y="86" text-anchor="middle" font-size="3.6" fill="#9aa5cf">${J.last.w=='me'?'كرتك':'كرت '+esc(opp[0])}</text>`}
-  else s+=`<text x="50" y="71" text-anchor="middle" font-size="6" font-weight="900" fill="#9aa5cf">جاكارو</text>`;
-  for(const w of ['me','op'])J[w].forEach((p,i)=>{const [x,y]=posXY(w,i),k=w+i;s+=`<circle class="mb${can.has(k)?(w=='me'?' can':' tg'):''}${selM==k?' sl':''}" data-w="${w}" data-i="${i}" cx="${x}" cy="${y}" r="2.9" fill="${col(w)}" stroke="#fff" stroke-width=".6"/>`});
-  $('#jkBoard').innerHTML=s;
+  if(!J.vis)jkBoardInit();
+  const anim=mbAnimate();
+  for(const w of ['me','op'])for(let i=0;i<JN;i++){const g=$('#jkm'+w+i),k=w+i;g.classList.toggle('can',can.has(k)&&w=='me');g.classList.toggle('tg',can.has(k)&&w=='op');g.classList.toggle('sl',selM==k)}
+  let s='';
+  if(J.last){const c=J.last.c,red=c.s=='♥'||c.s=='♦',f=red?'#d81b1b':'#0b1124',bw=J.last.w;s+=`<g transform="translate(50 ${JCY})"><rect x="-8.5" y="-11.5" width="17" height="23" rx="2.6" fill="#000" opacity=".35" transform="translate(.6 .8)"/><rect x="-8.5" y="-11.5" width="17" height="23" rx="2.6" fill="#fff" stroke="${col(bw)}" stroke-width=".8"/><text x="0" y="0" text-anchor="middle" font-size="9" font-weight="900" fill="${f}">${c.r}</text><text x="0" y="8" text-anchor="middle" font-size="6.5" fill="${f}">${c.s}</text><text x="0" y="16" text-anchor="middle" font-size="3.4" font-weight="700" fill="${colL(bw)}">${bw=='me'?'كرتك':'كرت '+esc(opp[0])}</text></g>`}
+  else s+=`<text x="50" y="${JCY+2}" text-anchor="middle" font-size="6" font-weight="900" fill="#9aa5cf">جاكارو</text><text x="50" y="${JCY+8}" text-anchor="middle" font-size="2.8" fill="#6f7aa6">قِف على ⚡ وتنتقل للجهة الثانية</text>`;
+  $('#jkDy').innerHTML=s;
   const any=myT&&J.hand.me.some(c=>acts('me',c).length);
   $('#hand').innerHTML=J.hand.me.map((c,ci)=>`<button class="cd${c.s=='♥'||c.s=='♦'?' red':''}${J.sel===ci?' on':''}${myT&&!acts('me',c).length?' dead':''}" data-c="${ci}"><span class="cr">${c.r}</span><span class="cs">${c.s}</span><span class="cl">${LBL[c.r]||val(c.r)}</span></button>`).join('')+'<span></span>'.repeat(4-J.hand.me.length);
   let o='';
@@ -881,6 +951,7 @@ function jkRender(){
   $('#jkOpts').innerHTML=o;
   $('#jkMe').classList.toggle('turn',J.turn=='me');$('#jkOp').classList.toggle('turn',J.turn=='op');
   $('#jkScore').textContent=J.me.filter(p=>p>=JT).length+' - '+J.op.filter(p=>p>=JT).length;
+  return anim;
 }
 function jkMsg(t){$('#jkMsg').textContent=t}
 function jkClockStop(){clearInterval(window._tl);$('#jkClock').style.width='0%'}
@@ -898,25 +969,25 @@ function jkTurn(){
   }else{jkMsg(opp[0]+' تختار كرت…');later(jkAi,900+Math.random()*600)}
   jkRender();
 }
-const EV={eat:'أكل! رجعت قطعة للبيت',kill:'الشايب قتل كل اللي في طريقه!',exit:'طلعت قطعة',swap:'تبديل!',home:'قطعة دخلت البيت',move:'',back:'رجوع ٤',split:'قسم السبعة',push:'حرّك قطعة الخصم',skip:'الخصم يفقد دوره',burn:'حرق ورقة من الخصم',none:'حرق الكرت'};
+const EV={eat:'أكل! رجعت قطعة للبيت',kill:'الشايب قتل كل اللي في طريقه!',exit:'طلعت قطعة',swap:'تبديل!',home:'قطعة دخلت البيت',move:'',back:'رجوع ٤',split:'قسم السبعة',push:'حرّك قطعة الخصم',skip:'الخصم يفقد دوره',burn:'حرق ورقة من الخصم',none:'حرق الكرت',tp:'⚡ انتقلت للجهة الثانية',tpeat:'⚡ انتقلت للجهة الثانية وأكلت!'};
 function jkPlay(w,ci,a){
   if(J.over)return;jkClockStop();
   const c=J.hand[w].splice(ci,1)[0];J.last={w,c};
   const ev=a?doAct(w,a):'none';
-  J.sel=null;J.pend=null;J.choose=null;J.acts=[];jkRender();
+  J.sel=null;J.pend=null;J.choose=null;J.acts=[];const anim=jkRender();
   const who=w=='me'?'أنت':opp[0];
-  jkMsg(who+': '+c.r+c.s+(EV[ev]?' · '+((ev=='eat'||ev=='kill')&&w=='op'?'أكلت قطعتك!':ev=='burn'&&w=='op'?'حرقت ورقة من يدك':ev=='skip'&&w=='op'?'دورك الجاي ينتخطى':EV[ev]):''));
-  for(const x of [w,oth(w)])if(J[x].every(p=>p>=JT)){J.over=true;jkRender();jkMsg(x=='me'?'دخلت كل قطعك البيت! فزت':opp[0]+' دخّلت كل قطعها');return later(()=>endMatch(x=='me'?'w':'l'),1400)}
-  const nx=oth(w);J.turn=null;later(()=>{J.turn=nx;jkTurn()},ev=='eat'||ev=='kill'?1300:800);
+  jkMsg(who+': '+c.r+c.s+(EV[ev]?' · '+((ev=='eat'||ev=='kill'||ev=='tpeat')&&w=='op'?'أكلت قطعتك!':ev=='burn'&&w=='op'?'حرقت ورقة من يدك':ev=='skip'&&w=='op'?'دورك الجاي ينتخطى':EV[ev]):''));
+  for(const x of [w,oth(w)])if(J[x].every(p=>p>=JT)){J.over=true;jkRender();jkMsg(x=='me'?'دخلت كل قطعك البيت! فزت':opp[0]+' دخّلت كل قطعها');return later(()=>endMatch(x=='me'?'w':'l'),1400+anim)}
+  const nx=oth(w);J.turn=null;later(()=>{J.turn=nx;jkTurn()},Math.max(ev=='eat'||ev=='kill'||ev=='tpeat'?1300:800,anim+350));
 }
-function evalState(w){const o=oth(w),v=x=>x<0?-14:x>=JT?JT+18+(x-JT):x;let s=0;J[w].forEach(p=>s+=v(p));J[o].forEach(p=>s-=v(p));
-  J[w].forEach(p=>{if(p>0&&p<JT){const c=absC(w,p);J[o].forEach(q=>{if(q>=0&&q<JT){const d=(c-absC(o,q)+JT)%JT;if(d>0&&d<=13)s-=5}})}});
+function evalState(w){const o=oth(w),v=x=>x<0?-14:x>=JT?ENT+20+(x-JT):x==LOOP-1?-1:x;let s=0;J[w].forEach(p=>s+=v(p));J[o].forEach(p=>s-=v(p));
+  J[w].forEach(p=>{if(p>0&&p<JT){const c=absC(w,p);J[o].forEach(q=>{if(q>=0&&q<JT){const d=(c-absC(o,q)+LOOP)%LOOP;if(d>0&&d<=13)s-=5}})}});
   return s}
 function jkAi(){
   if(J.over)return;let best=null,bs=-1e9;
   J.hand.op.forEach((c,ci)=>acts('op',c).forEach(a=>{let v;
     if(a.t=='skip')v=evalState('op')+5;else if(a.t=='burn')v=evalState('op')+(J.hand.me.length?6:-6);
-    else{const sv=snap();doAct('op',a);v=evalState('op');restore(sv)}
+    else{const sv=snap(),t0=J.tps.length;doAct('op',a);v=evalState('op');restore(sv);J.tps.length=t0;J.jump=false}
     v-=(KEEP[c.r]||0)+Math.random()*2;if(v>bs){bs=v;best=[ci,a]}}));
   if(best)jkPlay('op',best[0],best[1]);
   else{let lo=0;J.hand.op.forEach((c,i)=>{if((KEEP[c.r]||0)<(KEEP[J.hand.op[lo].r]||0))lo=i});jkPlay('op',lo,null)}
