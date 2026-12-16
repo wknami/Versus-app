@@ -289,7 +289,11 @@ if(APP){document.body.classList.add('app');let sent=false;const done=()=>{if(sen
  const tap=document.createElement('div');tap.id='tap';tap.setAttribute('role','button');tap.setAttribute('aria-label','اضغط للبدء');tap.innerHTML='<canvas width="600" height="760" aria-label="شعار Versus"></canvas><b>اضغط للبدء<small>🔊 مع الصوت</small></b><div class="pw">العب واربح</div>';document.body.appendChild(tap);
  window.ready.then(()=>{const c=tap.querySelector('canvas'),x=c.getContext('2d'),bw=IMG.blue.naturalWidth,bh=IMG.blue.naturalHeight,fw=560,fh=fw*bh/bw,ww=600,wh=ww*202/838;c.height=Math.ceil(fh+wh+30);
   x.drawImage(IMG.blue,20,0,fw,fh);x.drawImage(IMG.red,20,0,fw,fh);x.drawImage(IMG.bolt,20,0,fw,fh);x.drawImage(IMG.word,0,fh+20,ww,wh)});
- let go=false;tap.addEventListener('pointerdown',e=>{e.preventDefault();if(go)return;go=true;tap.remove();try{parent.postMessage({vs:'intro-start'},'*')}catch(e){}play(true);
+ const au=new Audio('intro.mp3?v=1');au.preload='auto';au.setAttribute('playsinline','');try{au.load()}catch(e){}
+ let go=false;tap.addEventListener('click',e=>{e.preventDefault();if(go)return;go=true;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  let ok=false;try{au.currentTime=0;const pr=au.play();if(pr&&pr.then)pr.then(()=>{ok=true},()=>{if(!ok)playSound()});else ok=true}catch(e){playSound()}
+  tap.remove();try{parent.postMessage({vs:'intro-start'},'*')}catch(e){}play(false);
   setTimeout(()=>addEventListener('pointerdown',done),600);setTimeout(done,(T.end+0.3)*1000)});}
 if(!APP&&!location.hash.includes('render'))window.ready.then(()=>play(false));
 else document.body.classList.add('render');
