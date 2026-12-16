@@ -96,16 +96,16 @@ ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)retur
 function esc(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
 
 // stages
-const LV=[{n:'المرحلة 1',L:420,v0:13,a:.32,vmax:22,g0:26,g1:17,x:'طريق هادي، السيارات متباعدة'},
- {n:'المرحلة 2',L:520,v0:15,a:.36,vmax:25,g0:23,g1:14,x:'زحمة أكثر والسرعة تزيد'},
- {n:'المرحلة 3',L:620,v0:17,a:.4,vmax:27,g0:20,g1:12,x:'ذروة الزحمة. من هنا كل الجولات بهالمستوى'}];
+const LV=[{n:'المرحلة 1',L:420,v0:13,a:.32,vmax:26,g0:26,g1:17,x:'طريق هادي، السيارات متباعدة'},
+ {n:'المرحلة 2',L:520,v0:15,a:.36,vmax:29,g0:23,g1:14,x:'زحمة أكثر والسرعة تزيد'},
+ {n:'المرحلة 3',L:620,v0:17,a:.4,vmax:31,g0:20,g1:12,x:'ذروة الزحمة. من هنا كل الجولات بهالمستوى'}];
 const AI=[{fin:.5,pick:.45},{fin:.55,pick:.55},{fin:.6,pick:.65}];
 const CARC=['#e8e4da','#2b2d33','#c9302c','#3b6fb6','#9aa1a8','#e0b23a','#4f7d4a'];
 function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 function makeCourse(L,seed){const r=mul(seed),obs=[],pk=[];let d=45,lane=r()<.5?0:1,prevLen=0;
  while(d<L-25){const car=r()<.58,len=car?4.2:1.3;const k=d/L,g=(L.g0||0);obs.push({d,lane,car,len,col:CARC[r()*CARC.length|0]});
-  prevLen=len;const gap=(LVc.g0+(LVc.g1-LVc.g0)*k)*(.85+r()*.45);const nd=d+len/2+gap+2.1;
+  prevLen=len;const kk=Math.min(1,k*1.15),gap=Math.max(10,(LVc.g0+(LVc.g1-LVc.g0)*kk)*(.85+r()*.4));const nd=d+len/2+gap+2.1;
   if(r()<.34){pk.push({d:d+len/2+gap*.5,lane:1-lane})}
   lane=r()<.62?1-lane:lane;d=nd}
  return{obs,pk,L}}
@@ -128,8 +128,8 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();setLane(null)});
 addEventListener('keydown',e=>{if(!ov.hidden)return;if(e.code==='ArrowLeft'){e.preventDefault();setLane(0)}else if(e.code==='ArrowRight'){e.preventDefault();setLane(1)}else if(e.code==='Space'){e.preventDefault();setLane(null)}});
 
 function step(p,dt){if(p.crash){p.spin+=dt*9;p.v=Math.max(0,p.v-60*dt);p.dist+=p.v*dt;return}if(p.fin)return;
- p.t+=dt;const L=LVc;let v=Math.min(L.vmax,L.v0+L.a*p.t);if(p.boost>0){p.boost-=dt;v+=6}
- const dx=p.tl-p.x,sp=8*dt;if(dx)v*=.82;p.v=v;p.x=Math.abs(dx)<sp?p.tl:p.x+Math.sign(dx)*sp;p.lane=p.tl;
+ p.t+=dt;const L=LVc,tier=Math.floor(p.dist/100);if(!p.ai&&tier>(p.tier||0)&&R.live){p.tier=tier;msg('أسرع! ⚡','#ffd24a');snd(660,.08,'square',.06);setTimeout(()=>snd(990,.12,'square',.06),90);setTimeout(()=>{if(R&&R.live)msg('')},900)}let v=Math.min(L.vmax,L.v0+tier*2.4+L.a*p.t);if(p.boost>0){p.boost-=dt;v+=6}
+ const dx=p.tl-p.x,sp=8*dt;if(dx)v*=.82;v*=p.vf||1;p.v=v;p.x=Math.abs(dx)<sp?p.tl:p.x+Math.sign(dx)*sp;p.lane=p.tl;
  p.dist+=v*dt;
  for(const k of R.C.pk){if(p.took.has(k))continue;if(Math.abs(k.d-p.dist)<1.3&&Math.abs(p.x-k.lane)<.5){p.took.add(k);p.boost=1.6;if(!p.ai){snd(880,.08);setTimeout(()=>snd(1320,.1),70)}}}
  for(const o of R.C.obs){if(o.d-o.len/2>p.dist+.9)break;if(o.d+o.len/2<p.dist-.9)continue;if(Math.abs(p.x-o.lane)<.55){p.crash=true;p.crashT=performance.now();p.obj=o;
@@ -152,7 +152,7 @@ function loop(ts){if(!R)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
    if(res==='me'&&a.fin){snd(784,.12);setTimeout(()=>snd(1046,.16),120)}
    setTimeout(()=>{const r=R.done;R.done=null;r&&r(res)},1500)}
   hud()}
- else{step(R.me,dt);step(R.op,dt)}
+ else{for(const q of [R.me,R.op])if(q.crash)step(q,dt)}
  draw();raf=requestAnimationFrame(loop)}
 
 // drawing
@@ -202,7 +202,8 @@ function menu(){S=null;R=null;hud();draw();msg('');const s=+ls('vs_cup_streak')|
  <div class="how"><span class="n">1</span><span>اضغط على الشاشة عشان تغيّر المسار (أو الأسهم)</span>
  <span class="n">2</span><span>لا تصدم سيارة أو صبة. اللي يصدم أول يخسر الجولة</span>
  <span class="n">3</span><span>إذا ما صدم أحد، أول واحد يوصل للعميل يفوز. الكوب الذهبي يسرّعك، وكل تغيير مسار يهدّيك شوي</span>
- <span class="n">4</span><span>السرعة والزحمة تزيد كل مرحلة، والتحدي يكمل لين واحد يتقدم بفارق جولتين</span></div>
+ <span class="n">4</span><span>كل ١٠٠ متر تزيد السرعة والزحمة، فالطريق كل شوي يصعب</span>
+ <span class="n">5</span><span>وكل مرحلة تبدأ أسرع من اللي قبلها، والتحدي يكمل لين واحد يتقدم بفارق جولتين</span></div>
  <p class="sub">انتصاراتك المتتالية ${s}/${NEED} في تحدي ستاربكس، والثالثة تعطيك مشروب مجاني</p>
  <button class="pri" data-a="go">ابدأ التحدي</button><p class="small">نسخة تجريبية. الخصم محاكاة وليس لاعب حقيقي.</p></div>`)}
 
@@ -213,7 +214,7 @@ async function start(){const name=NAMES[rnd()*NAMES.length|0];S={round:0,w:[0,0]
  result()}
 
 async function round(){S.round++;const li=Math.min(S.round,3)-1;LVc=LV[li];const A=AI[li];
- const C=makeCourse(LVc.L,(rnd()*1e9)|0);R={C,me:rider(false),op:rider(true),live:false,want:new Set(C.pk.filter(()=>rnd()<A.pick))};
+ const C=makeCourse(LVc.L,(rnd()*1e9)|0);const opR=rider(true);opR.vf=.98+rnd()*.035;R={C,me:rider(false),op:opR,live:false,want:new Set(C.pk.filter(()=>rnd()<A.pick))};
  R.crashObj=rnd()<A.fin?null:C.obs[Math.floor(C.obs.length*(.25+rnd()*.75))];
  hud();draw();msg('');cancelAnimationFrame(raf);
  const prev=S.log[S.log.length-1];
@@ -224,9 +225,9 @@ async function round(){S.round++;const li=Math.min(S.round,3)-1;LVc=LV[li];const
  for(const n of ['3','2','1']){msg(n);snd(440,.12,'square',.06);await wait(650)}msg('انطلق!','#ffd24a');snd(880,.2,'square',.07);R.live=true;setTimeout(()=>{if(R&&R.live)msg('')},700);
  const res=await new Promise(r=>R.done=r);
  const tie=res==='tie'||res==='both',win=res==='me';if(!tie)S.w[win?0:1]++;
- const a=R.me,b=R.op;S.log.push({tie,win,me:f1(a.dist),why:a.crash?'صدمت':b.crash?'صدم الخصم':'وصول'});hud();
+ const a=R.me,b=R.op;S.log.push({tie,win,me:f1(a.dist)});hud();
  if(win){snd(880,.1);setTimeout(()=>snd(1180,.14),110)}else if(!tie)snd(160,.3,'sawtooth',.1);
- const why=res==='both'?'صدمتوا الاثنين، نعيدها':res==='tie'?'وصلتوا مع بعض، نعيدها':a.crash?'صدمت '+(a.obj&&a.obj.car?'سيارة':'صبة')+' وطاح الطلب':b.crash?esc(S.name)+' صدم '+(b.obj&&b.obj.car?'سيارة':'صبة'):win?'وصلت للعميل قبل '+esc(S.name):esc(S.name)+' وصل للعميل قبلك';
+ const why=res==='both'?'صدمتوا الاثنين، نعيدها':res==='tie'?'وصلتوا مع بعض، نعيدها':res==='op'&&a.crash?'صدمت '+(a.obj&&a.obj.car?'سيارة':'صبة')+' وطاح الطلب':res==='me'&&b.crash?esc(S.name)+' صدم '+(b.obj&&b.obj.car?'سيارة':'صبة'):win?'وصلت للعميل قبل '+esc(S.name):esc(S.name)+' وصل للعميل قبلك';
  await ask(`<div class="card" style="text-align:center"><p class="sub">نتيجة الجولة ${S.round}</p><h2 class="${tie?'':win?'won':'lost'}">${tie?'تعادل':win?'الجولة لك':'الجولة لـ'+esc(S.name)}</h2>
  <p>${why}.</p><div class="big"><span class="b">${S.w[0]}</span><span>ضد</span><span class="r">${S.w[1]}</span></div>
  ${Math.abs(S.w[0]-S.w[1])===1?'<p class="sub">'+(S.w[0]>S.w[1]?'جولة كمان وتفوز':'لازم تفوز الجولة الجاية')+'</p>':''}
