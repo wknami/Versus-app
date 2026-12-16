@@ -158,7 +158,7 @@ h3{font-size:17px;margin:20px 0 10px;font-weight:700}
 .meter{height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden;margin:8px 0 4px}
 .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--r))}
 #jkBoard{width:100%;aspect-ratio:100/124;display:block;margin:0 auto 10px;max-height:56vh;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
-.mb{cursor:pointer}.mb .rg{stroke:transparent;stroke-width:.7}.mb.can .rg{stroke:#ffd23d;animation:pulse 1s infinite}.mb.tg .rg{stroke:#ffd23d;stroke-dasharray:1.2 .8}.mb.sl .rg{stroke:#ffd23d;stroke-width:1}.mb.zap .tpm{animation:jkzap .7s ease-out}.mb.hit{opacity:.5}@keyframes jkzap{0%{opacity:1;stroke-width:2;r:2.1}100%{opacity:0;stroke-width:.2;r:6}}.jkArc{animation:jkdash 1.2s linear infinite}@keyframes jkdash{to{stroke-dashoffset:-4.2}}.jkGlow{animation:pulse 1.6s infinite}
+.mb{cursor:pointer}.mb .rg{stroke:transparent;stroke-width:.7}.mb.can .rg{stroke:#ffd23d;animation:pulse 1s infinite}.mb.tg .rg{stroke:#ffd23d;stroke-dasharray:1.2 .8}.mb.sl .rg{stroke:#ffd23d;stroke-width:1}.mb.zap .tpm{animation:jkzap .7s ease-out}.mb.hit{opacity:.5}@keyframes jkzap{0%{opacity:1;stroke-width:2;r:2.1}100%{opacity:0;stroke-width:.2;r:6}}.cd.dl{animation:jkdeal .38s cubic-bezier(.2,.8,.3,1.2) both}@keyframes jkdeal{from{opacity:0;transform:translate(0,-220px) rotate(-14deg) scale(.6)}}.jkArc{animation:jkdash 1.2s linear infinite}@keyframes jkdash{to{stroke-dashoffset:-4.2}}.jkGlow{animation:pulse 1.6s infinite}
 .hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .cd{background:#fff;color:#0b1124;border-radius:12px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid transparent;font-weight:900;line-height:1.1;transition:transform .15s}
 .cd .cr{font-size:24px}.cd .cs{font-size:18px}.cd .cl{font-size:11px;font-weight:700;color:#55607f;margin-top:4px}
@@ -807,6 +807,7 @@ const JA={ctx:null,on:(()=>{try{return localStorage.getItem('jkMute')!='1'}catch
   noise(d,{v=.2,f=2000,f2=null,at=0,type='bandpass',Q=1}={}){const c=this.ac();if(!c)return;const t=c.currentTime+at,n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=b;fl.type=type;fl.Q.value=Q;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(c.destination);s.start(t);s.stop(t+d)},
   play(k,i=0){if(!this.on)return;const T=this;switch(k){
     case 'step':{const f=[1180,1250,1320,1400][i%4];T.tone(f,.05,{type:'triangle',v:.16});T.noise(.03,{v:.12,f:3200,Q:2});break}
+    case 'deal':{const c=T.ac();if(!c)break;T.noise(.07,{v:.3,f:2600,f2:5200,Q:.9});T.noise(.03,{v:.18,f:900,type:'lowpass',at:.05});break}
     case 'tap':T.tone(660,.06,{v:.12});break;
     case 'pick':T.tone(520,.08,{type:'triangle',v:.14,f2:780});break;
     case 'card':T.noise(.16,{v:.22,f:900,f2:4200,Q:.7});T.tone(240,.05,{type:'triangle',v:.1,at:.1});break;
@@ -885,7 +886,7 @@ function doAct(w,a){const o=oth(w);
   if(a.t=='swap'){const c1=absC(w,J[w][a.i]),c2=absC(o,J[o][a.o]);J[w][a.i]=(c2-JS[w]+LOOP)%LOOP;J[o][a.o]=(c1-JS[o]+LOOP)%LOOP;J.jump=true;return 'swap'}
   if(a.t=='skip'){J.skip[o]=true;return 'skip'}
   if(a.t=='burn'){const h=J.hand[o];if(h.length)h.splice(Math.floor(Math.random()*h.length),1);return 'burn'}}
-function deal(){if(J.deck.length<8)J.deck=mkDeck();J.hand.me=[0,0,0,0].map(()=>J.deck.pop());J.hand.op=[0,0,0,0].map(()=>J.deck.pop())}
+function deal(){if(J.deck.length<8)J.deck=mkDeck();J.hand.me=[0,0,0,0].map(()=>J.deck.pop());J.hand.op=[0,0,0,0].map(()=>J.deck.pop());J.dealAnim=true;for(let k=0;k<8;k++)setTimeout(()=>JA.play('deal'),120+k*110)}
 function jkStart(){
   J={deck:mkDeck(),me:Array(JN).fill(-1),op:Array(JN).fill(-1),hand:{me:[],op:[]},turn:Math.random()<.5?'me':'op',sel:null,acts:[],pend:null,choose:null,last:null,over:false,skip:{me:false,op:false},tps:[],vis:null,tok:{}};
   deal();
@@ -963,7 +964,7 @@ function jkRender(){
   else s+=`<text x="50" y="${JCY+2}" text-anchor="middle" font-size="6" font-weight="900" fill="#9aa5cf">جاكارو</text><text x="50" y="${JCY+8}" text-anchor="middle" font-size="2.8" fill="#6f7aa6">قِف على ⚡ وتنتقل للجهة الثانية</text>`;
   $('#jkDy').innerHTML=s;
   const any=myT&&J.hand.me.some(c=>acts('me',c).length);
-  $('#hand').innerHTML=J.hand.me.map((c,ci)=>`<button class="cd${c.s=='♥'||c.s=='♦'?' red':''}${J.sel===ci?' on':''}${myT&&!acts('me',c).length?' dead':''}" data-c="${ci}"><span class="cr">${c.r}</span><span class="cs">${c.s}</span><span class="cl">${LBL[c.r]||val(c.r)}</span></button>`).join('')+'<span></span>'.repeat(4-J.hand.me.length);
+  const dA=J.dealAnim;J.dealAnim=false;$('#hand').innerHTML=J.hand.me.map((c,ci)=>`<button ${dA?`style="animation-delay:${120+ci*220}ms" `:''}class="cd${dA?' dl':''}${c.s=='♥'||c.s=='♦'?' red':''}${J.sel===ci?' on':''}${myT&&!acts('me',c).length?' dead':''}" data-c="${ci}"><span class="cr">${c.r}</span><span class="cs">${c.s}</span><span class="cl">${LBL[c.r]||val(c.r)}</span></button>`).join('')+'<span></span>'.repeat(4-J.hand.me.length);
   let o='';
   if(myT&&!any)o=`<button data-burn>ما عندك حركة · احرق ${J.sel!=null?'الكرت المختار':'كرت'}</button>`;
   else if(myT&&J.pend&&J.pend.k=='seven')o=J.pend.opts.map(n=>`<button data-seven="${n}">${n==7?'٧ كاملة':n+' هنا'}</button>`).join('');
