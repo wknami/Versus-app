@@ -244,6 +244,9 @@ h3{font-size:17px;margin:20px 0 10px;font-weight:700}
 .ch.nj{background:linear-gradient(120deg,#1f8f98,#0b1124 74%);border-color:#39c1cb;box-shadow:0 0 26px #39c1cb33}
 #s-nj.on{display:flex;flex-direction:column}#njFrame{flex:1;width:100%;min-height:600px;border:0;border-radius:20px;background:#0b1124}
 .njbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#39c1cb22;border:1px solid #39c1cb66;border-radius:16px;padding:8px 12px;margin-bottom:10px;font-size:13px}.njbar .streak{margin:0;flex:1;max-width:130px}.njbar b{color:#fff}.njsw button[aria-pressed=true]{background:#1f8f98!important;border-color:#39c1cb!important}
+.ch.tca{background:linear-gradient(120deg,#a0785a,#0b1124 74%);border-color:#eea87c;box-shadow:0 0 26px #eea87c33}
+#s-tca.on{display:flex;flex-direction:column}#caFrame{flex:1;width:100%;min-height:520px;border:0;border-radius:20px;background:#211912}
+.cabar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#a0785a22;border:1px solid #eea87c66;border-radius:16px;padding:8px 12px;margin-bottom:10px;font-size:13px}.cabar .streak{margin:0;flex:1;max-width:130px}.cabar b{color:#fff}
 .ch.th{background:linear-gradient(120deg,#c8102e,#0b1124 74%);border-color:#ff4b5f;box-shadow:0 0 26px #c8102e44}
 #s-th.on{display:flex;flex-direction:column}.thsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.thsw button{border-radius:12px;padding:10px;font-weight:900;background:#ffffff10;color:#fff;border:1px solid #ffffff22}.sbsw button[aria-pressed=true]{background:#00704a!important;border-color:#00a862!important}.thsw button[aria-pressed=true]{background:#c8102e;border-color:#ff4b5f}#thFrame{flex:1;width:100%;min-height:520px;border:0;border-radius:20px;background:#2e1512}
 .thbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#c8102e1f;border:1px solid #c8102e66;border-radius:16px;padding:8px 12px;margin-bottom:10px;font-size:13px}
@@ -358,7 +361,7 @@ nav button[aria-current=page] svg{color:var(--y)}
 </button>
 <button class="ch act ad" data-hub="ad"><span class="st"><i></i>نشط الحين</span><span class="lg" style="background:#542c6e"><img src="logos/aani.webp" alt=""></span><span class="tx"><b>آني وداني</b><span class="amt">الجائزة الكبرى: سيارة</span><span class="mut">لعبة آخر ورقة · ٤ انتصارات = ٥٠ ريال</span></span><span class="go">ادخل</span></button>
 <button class="ch act sb" data-hub="sb"><span class="st"><i></i>نشط الحين</span><span class="lg" style="background:#fff"><img src="logos/sbux.webp" alt=""></span><span class="tx"><b>ستاربكس</b><span class="amt">لعبتين</span><span class="mut">وين الكورة؟ · توصيل الطلب</span><span class="mut">٣ انتصارات = مشروب مجاني</span></span><span class="go">ادخل</span></button>
-<button class="ch soon" data-hub="soon" data-n="عنوان القهوة"><span class="st">قريباً</span><span class="lg" style="background:#fff"><img src="logos/coffee.webp" alt=""></span><span class="tx"><b>عنوان القهوة</b><span class="mut">The Coffee Address · قريباً</span></span></button>
+<button class="ch act tca" data-hub="tca"><span class="st"><i></i>جديد</span><span class="lg" style="background:#fff"><img src="logos/coffee.webp" alt=""></span><span class="tx"><b>عنوان القهوة</b><span class="amt">٥ ثواني</span><span class="mut">املأ الفنجان ووقّفه عند ٥ ثواني بالضبط</span><span class="mut">٤ انتصارات ورا بعض = قهوة مختصة مجانية + كرت Versus</span></span><span class="go">ادخل</span></button>
 <p class="note">تبي تكون راعي تحدي؟ تواصل مع فريق Versus</p>
 </section>
 
@@ -540,6 +543,12 @@ nav button[aria-current=page] svg{color:var(--y)}
 <iframe id="njFrame" title="لعبة نينجا" src="games/ninja.html?v=5" loading="lazy"></iframe>
 </section>
 
+<section class="screen" id="s-tca">
+<div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#a0785a;color:#fff"><img src="logos/coffee.webp" alt="" style="width:20px;height:20px;border-radius:5px">عنوان القهوة × Versus</span></div>
+<div class="cabar"><span>السلسلة <b class="caStk">0</b>/4</span><div class="streak" id="caStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
+<iframe id="caFrame" title="٥ ثواني" src="games/coffee.html?v=5" loading="lazy"></iframe>
+</section>
+
 <section class="screen" id="s-sb">
 <div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill"><img src="logos/sbux.webp" alt="" style="width:20px;height:20px;border-radius:50%;background:#fff">ستاربكس × Versus</span></div>
 <div class="thsw sbsw" role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-sbg="games/cups.html?v=5" aria-pressed="true">تحدي الأكواب</button><button data-sbg="games/delivery.html?v=5" aria-pressed="false">توصيل الطلب</button></div>
@@ -664,6 +673,7 @@ function go(id){
   if(id=='hub')renderHub();
   if(id=='ad')renderAd();
   if(id=='th')renderTh();
+  if(id=='tca')renderCa();
   if(id=='mcd')renderMc();
   if(id=='nj')renderNj();
   if(id=='album')renderAlbum();
@@ -689,7 +699,7 @@ function scanDone(){const c=$('#cam'),code=(S.sp=='ad'?'VS-AD-':S.sp=='th'?'VS-T
   later(()=>{const ad=S.sp=='ad',th=S.sp=='th',nm=ad?'آني وداني':th?'تيم هورتنز':'مايسترو';if(S.registered){S.bal+=5;S.hist.unshift(['كرت دخول من '+nm,'+5']);save();sync();toast('دخلت تحدي '+nm+' · +٥ نقاط');go(ad?'ad':th?'th':'home')}else go('reg')},1300)}
 $('#scanBtn').onclick=()=>{$('#scanBtn').disabled=true;later(scanDone,1500)};
 $('#camIn').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=$('#camShot');im.src=URL.createObjectURL(f);im.hidden=false;later(scanDone,1500)};
-$$('[data-hub]').forEach(b=>b.onclick=()=>{const h=b.dataset.hub;if(h=='soon')return toast('تحدي '+b.dataset.n+' قريباً');if(h=='sb')return go('sb');if(h=='mcd')return go('mcd');if(h=='nj')return go('nj');S.sp=h=='ad'?'ad':h=='th'?'th':'m';go('scan')});
+$$('[data-hub]').forEach(b=>b.onclick=()=>{const h=b.dataset.hub;if(h=='soon')return toast('تحدي '+b.dataset.n+' قريباً');if(h=='sb')return go('sb');if(h=='tca')return go('tca');if(h=='mcd')return go('mcd');if(h=='nj')return go('nj');S.sp=h=='ad'?'ad':h=='th'?'th':'m';go('scan')});
 function renderHub(){sync();$$('.thHub').forEach(e=>e.textContent=(S.thStreak||S.thCoffee||vsCnt())?'سلسلتك '+(S.thStreak||0)+'/4 · ألبوم Versus '+vsCnt()+'/8':'');$$('.hubProg').forEach(e=>e.textContent=S.registered?'ألبومك '+owned()+'/14 · قلوبك '+S.hearts:'')}
 $$('.sides button').forEach(b=>b.onclick=()=>{S.side=b.dataset.side;$$('.sides button').forEach(x=>x.setAttribute('aria-pressed',x==b))});
 $('#regForm').onsubmit=e=>{e.preventDefault();S.name=$('#nm').value.trim()||'لاعب';S.registered=1;S.hearts=+CFG.hearts;save();sync();go(S.sp=='ad'?'ad':S.sp=='th'?'th':'home')};
@@ -1062,7 +1072,7 @@ const TIERS=[{k:'c',n:'عادي',col:'#22c55e',c2:'#22c55e55'},{k:'b',n:'برو�
 const TN=Object.fromEntries(TIERS.map(t=>[t.k,t]));
 const CARDS=[[1,'c','مارغريتا',1],[2,'c'],[3,'c'],[4,'c'],[5,'c'],[6,'b','باربكيو دجاج',1],[7,'b'],[8,'b'],[9,'s','دجاج حار',1],[10,'s'],[11,'g','بيبروني',1],[12,'d','ستيك ترفل',1],[13,'d'],[14,'d']].map(([no,t,name,real])=>({no,t,name:name||'كرت '+no,real:!!real,img:'cards/'+t+'.webp'}));
 const CFG={odds:{c:60,b:25,s:10,g:4,d:1},stock:{g:50,d:10},rareOn:{g:true,d:true},prize:100000,winners:10,winnersSoFar:2,cond:'all',hearts:10,daily:10};
-const KEY='versus-gamenight-v1',SF=['name','side','registered','streak','bal','pizza','used','hist','hearts','album','log','claimed','day','grand','winnerNo','forceNext','adWins','adStreak','adCredit','sp','thStreak','thCoffee','thUsed','vsAlb','mcStreak','mcMeal','mcUsed','njStreak','njCoupon','njUsed'];
+const KEY='versus-gamenight-v1',SF=['name','side','registered','streak','bal','pizza','used','hist','hearts','album','log','claimed','day','grand','winnerNo','forceNext','adWins','adStreak','adCredit','sp','thStreak','thCoffee','thUsed','vsAlb','caStreak','caFree','caUsed','mcStreak','mcMeal','mcUsed','njStreak','njCoupon','njUsed'];
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.3 4.5 7 4.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.7 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function save(){try{const o={};SF.forEach(k=>o[k]=S[k]);localStorage.setItem(KEY,JSON.stringify({s:o,cfg:CFG}))}catch(e){}}
@@ -1267,6 +1277,13 @@ addEventListener('message',e=>{const d=e.data;if(!d||d.vs!=='mcd'||e.source!==$(
     S.hist.unshift(['وجبة مجانية + كرت Versus · ماكدونالدز','🎁']);save();renderMc();
     setTimeout(()=>sheet(`<div class="mut">٤ انتصارات ورا بعض في ماكدونالدز</div><div class="big" style="color:var(--y)">${isNew?'كرت جديد!':'كرت مكرر'}</div>${vcHTML(i,true)}<div class="prize" style="margin-top:4px"><img src="logos/mcd.webp" alt="" style="border-radius:8px"><div><b>وجبة مجانية</b>انضافت لمحفظتك</div></div><div class="mut">ألبوم Versus: ${vsCnt()}/8</div><button class="btn" data-th="play" style="margin-top:12px">كمّل اللعب</button><button class="btn ghost" data-th="album" style="margin-top:10px">افتح الألبوم</button>`),1200)}
   else{save();renderMc()}});
+function renderCa(){const k=S.caStreak||0;$('#caStk').innerHTML=[0,1,2,3].map(i=>`<i class="${i<k?'on':''}"></i>`).join('');$$('.caStk').forEach(e=>e.textContent=k);$$('.vsCnt').forEach(e=>e.textContent=vsCnt())}
+addEventListener('message',e=>{const d=e.data;if(!d||d.vs!=='tca'||e.source!==$('#caFrame').contentWindow)return;
+  S.caStreak=d.streak;if(d.win){S.bal+=10;S.hist.unshift(['فوز ٥ ثواني · عنوان القهوة','+١٠'])}
+  if(d.reward){S.caFree=(S.caFree||0)+1;if(!Array.isArray(S.vsAlb)||S.vsAlb.length!==VC.length)S.vsAlb=Array(VC.length).fill(0);const i=vsDraw(),isNew=!S.vsAlb[i];S.vsAlb[i]++;
+    S.hist.unshift(['قهوة مختصة مجانية + كرت Versus · عنوان القهوة','🎁']);save();renderCa();
+    setTimeout(()=>sheet(`<div class="mut">٤ انتصارات ورا بعض في عنوان القهوة</div><div class="big" style="color:var(--y)">${isNew?'كرت جديد!':'كرت مكرر'}</div>${vcHTML(i,true)}<div class="prize" style="margin-top:4px"><img src="logos/coffee.webp" alt="" style="border-radius:8px"><div><b>قهوة مختصة مجانية</b>انضافت لمحفظتك</div></div><div class="mut">ألبوم Versus: ${vsCnt()}/8</div><button class="btn" data-th="play" style="margin-top:12px">كمّل اللعب</button><button class="btn ghost" data-th="album" style="margin-top:10px">افتح الألبوم</button>`),1200)}
+  else{save();renderCa()}});
 $('#sheet').addEventListener('click',e=>{const a=e.target.closest('[data-th]');if(!a)return;e.stopPropagation();closeSheet();if(a.dataset.th=='album')go('album')},true);
 
 /* wallet */
@@ -1282,16 +1299,19 @@ function renderWallet(){
   else v.push(`<div class="vou locked"><span class="lg" style="background:#da291c"><img src="logos/mcd.webp" alt=""></span><div class="tx"><b>وجبة مجانية</b><span class="mut">ماكدونالدز · فز ٤ مرات ورا بعض (${S.mcStreak||0}/4)</span></div><button disabled>مقفلة</button></div>`);
   if(S.njCoupon)v.unshift(`<div class="vou"><span class="lg" style="background:#39c1cb"><img src="logos/ninja.webp" alt=""></span><div class="tx"><b>${S.njCoupon>1?S.njCoupon+' كوبونات ٥٠ ريال':'كوبون ٥٠ ريال'}</b><span class="mut">نينجا · من سلسلة ٤ انتصارات</span></div><button id="njUse" style="background:#1f8f98">استخدم</button></div>`);
   else v.push(`<div class="vou locked"><span class="lg" style="background:#39c1cb"><img src="logos/ninja.webp" alt=""></span><div class="tx"><b>كوبون ٥٠ ريال</b><span class="mut">نينجا · فز ٤ مرات ورا بعض (${S.njStreak||0}/4)</span></div><button disabled>مقفلة</button></div>`);
+  if(S.caFree)v.unshift(`<div class="vou"><span class="lg" style="background:#fff"><img src="logos/coffee.webp" alt=""></span><div class="tx"><b>${S.caFree>1?S.caFree+' قهوة مختصة مجانية':'قهوة مختصة مجانية'}</b><span class="mut">عنوان القهوة · من سلسلة ٤ انتصارات</span></div><button id="caUse" style="background:#a0785a">استخدم</button></div>`);
+  else v.push(`<div class="vou locked"><span class="lg" style="background:#fff"><img src="logos/coffee.webp" alt=""></span><div class="tx"><b>قهوة مختصة مجانية</b><span class="mut">عنوان القهوة · فز ٤ مرات ورا بعض (${S.caStreak||0}/4)</span></div><button disabled>مقفلة</button></div>`);
   if(S.adCredit)v.unshift(`<div class="vou"><span class="lg" style="background:#542c6e"><img src="logos/aani.webp" alt="" style="width:48px;height:48px;border-radius:8px"></span><div class="tx"><b>${S.adCredit} ريال رصيد آني وداني</b><span class="mut">من سلاسل الفوز · تستخدمه في أي فرع</span></div><button id="adUse" style="background:#a259ff">استخدم</button></div>`);
   $('#vouchers').innerHTML=v.join('');
   const au=$('#adUse');if(au)au.onclick=()=>sheet(`<div class="adcash" style="margin-top:0"><img src="logos/aani.webp" alt=""><div><b>${S.adCredit} ريال</b>رصيد آني وداني</div></div><div class="mut">اعرض الكود عند الكاشير</div><div class="code">AD-${sig(S.name+S.adCredit).slice(0,6).toUpperCase()}</div><button class="btn ghost" data-a="wallet">إغلاق</button>`);
   const nu=$('#njUse');if(nu)nu.onclick=()=>sheet(`<div class="prize" style="margin-top:0"><img src="logos/ninja.webp" alt="" style="border-radius:8px"><div><b>كوبون ٥٠ ريال</b>نينجا</div></div><div class="mut">انسخ الكود واستخدمه في تطبيق نينجا عند الدفع</div><div class="code">NJ-${sig(S.name+'nj'+(S.njUsed||0)).slice(0,6).toUpperCase()}</div><button class="btn" data-a="njused">تم الاستخدام</button><button class="btn ghost" data-a="wallet" style="margin-top:10px">إغلاق</button>`);
   const mu=$('#mcUse');if(mu)mu.onclick=()=>sheet(`<div class="prize" style="margin-top:0"><img src="logos/mcd.webp" alt="" style="border-radius:8px"><div><b>وجبة مجانية</b>ماكدونالدز</div></div><div class="mut">اعرض الكود للكاشير</div><div class="code">MC-${sig(S.name+'mc'+(S.mcUsed||0)).slice(0,6).toUpperCase()}</div><button class="btn" data-a="mcused">تم الاستخدام</button><button class="btn ghost" data-a="wallet" style="margin-top:10px">إغلاق</button>`);
+  const caU=$('#caUse');if(caU)caU.onclick=()=>sheet(`<div class="prize" style="margin-top:0"><img src="logos/coffee.webp" alt="" style="border-radius:8px"><div><b>قهوة مختصة مجانية</b>عنوان القهوة</div></div><div class="mut">اعرض الكود للكاشير</div><div class="code">TCA-${sig(S.name+'ca'+(S.caUsed||0)).slice(0,6).toUpperCase()}</div><button class="btn" data-a="caused">تم الاستخدام</button><button class="btn ghost" data-a="wallet" style="margin-top:10px">إغلاق</button>`);
   const tu=$('#thUse');if(tu)tu.onclick=()=>sheet(`<div class="prize" style="margin-top:0"><img src="logos/tims.webp" alt="" style="background:#fff"><div><b>قهوة مجانية</b>تيم هورتنز</div></div><div class="mut">اعرض الكود للكاشير</div><div class="code">TH-${sig(S.name+'th'+(S.thUsed||0)).slice(0,6).toUpperCase()}</div><button class="btn" data-a="thused">تم الاستخدام</button><button class="btn ghost" data-a="wallet" style="margin-top:10px">إغلاق</button>`);
   $('#hist').innerHTML=S.hist.slice(0,6).map(h=>`<div><span>${esc(h[0])}</span><span class="plus">${esc(h[1])}</span></div>`).join('');
   const r=$('#redeem');if(r)r.onclick=()=>sheet(`<div class="prize" style="margin-top:0"><img src="${MA}" alt=""><div><b>بيتزا لارج مجانية</b>مايسترو بيتزا</div></div><div class="mut">اعرض الكود للكاشير أو استخدمه في تطبيق مايسترو</div><div class="code">VS-PZ-7Q4K</div><button class="btn" data-a="used">تم الاستخدام</button><button class="btn ghost" data-a="wallet" style="margin-top:10px">إغلاق</button>`);
 }
-$('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-a=njused]')){S.njCoupon=Math.max(0,(S.njCoupon||0)-1);S.njUsed=(S.njUsed||0)+1;S.hist.unshift(['استخدام كوبون نينجا','✓']);save();closeSheet();renderWallet();toast('بالعافية!');return}if(e.target.closest('[data-a=mcused]')){S.mcMeal=Math.max(0,(S.mcMeal||0)-1);S.mcUsed=(S.mcUsed||0)+1;S.hist.unshift(['استخدام وجبة ماكدونالدز','✓']);save();closeSheet();renderWallet();toast('بالعافية!');return}if(e.target.closest('[data-a=thused]')){S.thCoffee=Math.max(0,(S.thCoffee||0)-1);S.thUsed=(S.thUsed||0)+1;S.hist.unshift(['استخدام قهوة تيم هورتنز','✓']);save();closeSheet();renderWallet();toast('بالعافية!');return}const a=e.target.closest('[data-a=used]');if(a){S.used=true;S.hist.unshift(['استخدام بيتزا لارج','✓']);save();renderWallet();toast('بالعافية!')}},true);
+$('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-a=caused]')){S.caFree=Math.max(0,(S.caFree||0)-1);S.caUsed=(S.caUsed||0)+1;S.hist.unshift(['استخدام قهوة عنوان القهوة','✓']);save();closeSheet();renderWallet();toast('بالعافية!');return}if(e.target.closest('[data-a=njused]')){S.njCoupon=Math.max(0,(S.njCoupon||0)-1);S.njUsed=(S.njUsed||0)+1;S.hist.unshift(['استخدام كوبون نينجا','✓']);save();closeSheet();renderWallet();toast('بالعافية!');return}if(e.target.closest('[data-a=mcused]')){S.mcMeal=Math.max(0,(S.mcMeal||0)-1);S.mcUsed=(S.mcUsed||0)+1;S.hist.unshift(['استخدام وجبة ماكدونالدز','✓']);save();closeSheet();renderWallet();toast('بالعافية!');return}if(e.target.closest('[data-a=thused]')){S.thCoffee=Math.max(0,(S.thCoffee||0)-1);S.thUsed=(S.thUsed||0)+1;S.hist.unshift(['استخدام قهوة تيم هورتنز','✓']);save();closeSheet();renderWallet();toast('بالعافية!');return}const a=e.target.closest('[data-a=used]');if(a){S.used=true;S.hist.unshift(['استخدام بيتزا لارج','✓']);save();renderWallet();toast('بالعافية!')}},true);
 
 /* rank */
 const RK=[['فيصل','b',1240],['لمى','r',1185],['عبدالله','b',1120],['سارة','r',1060],['نوف','r',990],['خالد','b',955],['ماجد','b',910],['هيا','r',870],['سعود','b',845],['دانة','r',815],['سلمان','b',760],['ريم','r',720]];
