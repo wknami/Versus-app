@@ -110,9 +110,11 @@ button.cd:active{box-shadow:0 1px 0 #0006}
 #clock span{display:block;font-size:46px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr}
 #clock small{font-size:12px;color:#7a5a44;font-weight:700}
 #clock.hid span{color:#c8102e}
-#cupw{position:relative;width:min(70vw,260px);flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-#cup{width:100%;height:100%;max-height:300px;overflow:visible}
-#leaf{position:absolute;left:50%;top:62%;width:44px;height:44px;transform:translate(-50%,-50%);background:#fff center/86% no-repeat;border-radius:50%;box-shadow:0 2px 6px #0005;pointer-events:none}
+#cups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%;flex:1;align-items:center}
+.cw{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cl{font-weight:800;font-size:15px}.me .cl{color:#8fb8ff}.op .cl{color:#ff9aa2}
+.cs{width:100%;max-width:200px}.cs svg{width:100%;height:auto;overflow:visible;display:block}
+.ct{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;direction:ltr}.me .ct{color:#8fb8ff}.op .ct{color:#ff9aa2}
 #res{display:flex;gap:10px;justify-content:center;min-height:34px;font-weight:800;font-size:17px}
 #res span{background:#ffffff12;border-radius:10px;padding:3px 12px;direction:rtl}
 #res .b{color:#8fb8ff}#res .r{color:#ff9aa2}
@@ -129,22 +131,12 @@ button.cd:active{box-shadow:0 1px 0 #0006}
   <div id="hud"><div>الجولة <b id="hr">1</b></div><div>المرحلة <b id="hl">1 من 3</b></div><div>أفضل وقت <b id="hb">-</b></div></div>
   <div id="stage">
     <div id="clock" aria-live="off"><span id="tm">0.00</span><small>الهدف 5.00 ثانية</small></div>
-    <div id="cupw">
-      <svg id="cup" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><clipPath id="cc"><path d="M40 70 L160 70 L148 168 Q146 178 136 178 L64 178 Q54 178 52 168 Z"/></clipPath></defs>
-        <path d="M158 92 q30 0 30 26 q0 26 -34 30" fill="none" stroke="#f3efe6" stroke-width="12"/>
-        <path d="M40 70 L160 70 L148 168 Q146 178 136 178 L64 178 Q54 178 52 168 Z" fill="#f3efe6"/>
-        <g clip-path="url(#cc)"><rect id="fill" x="30" y="178" width="140" height="0" fill="#6b3a1f"/><rect id="crema" x="30" y="178" width="140" height="6" fill="#c98a4b"/></g>
-        <path d="M40 70 L160 70 L148 168 Q146 178 136 178 L64 178 Q54 178 52 168 Z" fill="none" stroke="#c8102e" stroke-width="6"/>
-        <line x1="44" y1="84" x2="156" y2="84" stroke="#2f7cf6" stroke-width="3" stroke-dasharray="8 6"/>
-        <rect x="20" y="180" width="160" height="10" rx="5" fill="#c9bfae"/>
-        <rect id="stream" x="96" y="0" width="8" height="0" fill="#6b3a1f"/>
-        <g id="smoke" opacity="0"><path d="M80 60 q-12 -18 0 -34 q12 -16 0 -30" fill="none" stroke="#9a9a9a" stroke-width="8" stroke-linecap="round"/><path d="M120 60 q-12 -18 0 -34 q12 -16 0 -30" fill="none" stroke="#9a9a9a" stroke-width="8" stroke-linecap="round"/></g>
-      </svg>
-      <div id="leaf"></div>
+    <div id="cups">
+      <div class="cw me"><div class="cl">أنت</div><div class="cs" id="cup_m"></div><div class="ct" id="t_m">-</div></div>
+      <div class="cw op"><div class="cl" id="ol">الخصم</div><div class="cs" id="cup_o"></div><div class="ct" id="t_o">-</div></div>
     </div>
     <div id="res"></div>
-    <button class="pri" id="go" disabled>ابدأ الاستخلاص</button>
+    <button class="pri" id="go" disabled>املأ الفنجان</button>
   </div>
   <div id="rule">أوقف عند 5.00 أو قبلها بشوي · فوق 5 تحترق · الفوز بفارق جولتين · برعاية<img id="rw" alt="Tim Hortons"></div>
   <div id="ov"></div>
@@ -172,23 +164,34 @@ const OP=[{m:4.82,s:.18},{m:4.78,s:.24},{m:4.75,s:.3}];
 const f2=x=>x.toFixed(2);
 let S=null,run=null,raf=0;
 function hud(){$('#hr').textContent=S?S.round:1;const li=S?Math.min(S.round,3):1;$('#hl').textContent=li+' من 3';const b=ls('vs_tm_best');$('#hb').textContent=b?f2(+b):'-';$('#sm').textContent=S?S.w[0]:0;$('#so').textContent=S?S.w[1]:0}
-function setCup(t){const k=Math.min(t/T,1.12),h=Math.min(94*k,104),y=178-h;$('#fill').setAttribute('y',y);$('#fill').setAttribute('height',h);$('#crema').setAttribute('y',y);
- const burnt=t>T;$('#fill').setAttribute('fill',burnt?'#1d0d08':'#6b3a1f');$('#crema').setAttribute('fill',burnt?'#2b1a12':'#c98a4b');$('#smoke').setAttribute('opacity',burnt?Math.min(1,(t-T)*2):0)}
-function frame(){if(!run)return;const t=(performance.now()-run.t0)/1000;run.t=t;
- $('#tm').textContent=t<run.hide?f2(t):'?.??';$('#clock').classList.toggle('hid',t>=run.hide);setCup(t);
- $('#stream').setAttribute('height',t<T+1?70:0);
- if(t>8){stop();return}raf=requestAnimationFrame(frame)}
-function startRun(){const L=LV[Math.min(S.round,3)-1];run={t0:performance.now(),t:0,hide:L.hide};$('#go').textContent='وقّف';$('#res').textContent='';snd(330,.1,'sine');frame()}
-function stop(){if(!run)return;cancelAnimationFrame(raf);const t=Math.min(run.t,8);run=null;$('#stream').setAttribute('height',0);$('#tm').textContent=f2(t);$('#clock').classList.remove('hid');setCup(t);$('#go').disabled=true;$('#go').textContent='ابدأ الاستخلاص';
- const r=roundR;roundR=null;r&&r(t)}
+const cupSVG=(id,col)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="cc_${id}"><path d="M40 70 L160 70 L148 168 Q146 178 136 178 L64 178 Q54 178 52 168 Z"/></clipPath></defs>
+ <path d="M158 92 q30 0 30 26 q0 26 -34 30" fill="none" stroke="#f3efe6" stroke-width="12"/><path d="M40 70 L160 70 L148 168 Q146 178 136 178 L64 178 Q54 178 52 168 Z" fill="#f3efe6"/>
+ <g clip-path="url(#cc_${id})"><rect class="fl" x="30" y="178" width="140" height="0" fill="#6b3a1f"/><rect class="cr" x="30" y="178" width="140" height="6" fill="#c98a4b"/></g>
+ <path d="M40 70 L160 70 L148 168 Q146 178 136 178 L64 178 Q54 178 52 168 Z" fill="none" stroke="${col}" stroke-width="7"/>
+ <line x1="44" y1="84" x2="156" y2="84" stroke="#ffd24a" stroke-width="3" stroke-dasharray="8 6"/><rect x="20" y="180" width="160" height="10" rx="5" fill="#c9bfae"/>
+ <rect class="st" x="96" y="0" width="8" height="0" fill="#6b3a1f"/>
+ <g class="sm" opacity="0"><path d="M80 60 q-12 -18 0 -34 q12 -16 0 -30" fill="none" stroke="#9a9a9a" stroke-width="8" stroke-linecap="round"/><path d="M120 60 q-12 -18 0 -34 q12 -16 0 -30" fill="none" stroke="#9a9a9a" stroke-width="8" stroke-linecap="round"/></g>
+ <image href="${LEAF}" x="78" y="112" width="44" height="44"/></svg>`;
+$('#cup_m').innerHTML=cupSVG('m','#2f7cf6');$('#cup_o').innerHTML=cupSVG('o','#ec3b47');
+function setCup(w,t,pour){const g=$('#cup_'+w),k=Math.min(t/T,1.12),h=Math.min(94*k,104),y=178-h,fl=g.querySelector('.fl'),cr=g.querySelector('.cr'),burnt=t>T;
+ fl.setAttribute('y',y);fl.setAttribute('height',h);cr.setAttribute('y',y);fl.setAttribute('fill',burnt?'#1d0d08':'#6b3a1f');cr.setAttribute('fill',burnt?'#2b1a12':'#c98a4b');
+ g.querySelector('.sm').setAttribute('opacity',burnt?Math.min(1,(t-T)*2):0);g.querySelector('.st').setAttribute('height',pour?70:0)}
+function resetCups(){setCup('m',0);setCup('o',0);$('#t_m').textContent='-';$('#t_o').textContent='-'}
+function frame(){if(!run)return;const t=(performance.now()-run.t0)/1000;
+ if(!run.meDone){run.t=t;$('#tm').textContent=t<run.hide?f2(t):'?.??';$('#clock').classList.toggle('hid',t>=run.hide);setCup('m',t,true);if(t>8)stopMe()}
+ const ot=Math.min(t,run.op);setCup('o',ot,t<run.op);if(t>=run.op&&!run.opDone){run.opDone=true;snd(260,.06,'sine',.06)}
+ if(run.meDone&&run.opDone){const me=run.me,r=roundR;run=null;roundR=null;r&&r(me);return}
+ raf=requestAnimationFrame(frame)}
+function startRun(op){const L=LV[Math.min(S.round,3)-1];run={t0:performance.now(),t:0,hide:L.hide,op,meDone:false,opDone:false};$('#go').textContent='وقّف';$('#res').textContent='';snd(330,.1,'sine');frame()}
+function stopMe(){if(!run||run.meDone)return;run.meDone=true;run.me=Math.min(run.t,8);setCup('m',run.me);$('#tm').textContent=f2(run.me);$('#clock').classList.remove('hid');$('#go').disabled=true;$('#go').textContent='املأ الفنجان';$('#t_m').textContent=f2(run.me)}
 let roundR=null;
-$('#go').addEventListener('click',()=>{if($('#go').disabled)return;if(run)stop();else startRun()});
+$('#go').addEventListener('click',()=>{if($('#go').disabled)return;if(run)stopMe();else if(S&&S.nextOp!=null)startRun(S.nextOp)});
 addEventListener('keydown',e=>{if(e.code==='Space'&&ov.hidden&&!$('#go').disabled){e.preventDefault();$('#go').click()}});
 
-function menu(){S=null;hud();setCup(0);$('#tm').textContent='0.00';$('#res').textContent='';$('#go').disabled=true;$('#go').textContent='ابدأ الاستخلاص';const s=+ls('vs_tims_streak')||0;
+function menu(){S=null;hud();resetCups();$('#tm').textContent='0.00';$('#res').textContent='';$('#go').disabled=true;$('#go').textContent='املأ الفنجان';const s=+ls('vs_tims_streak')||0;
  show(`<div class="card"><img class="brand" alt="Tim Hortons" src="${IMG_WM}"><p class="sub">تحدي Versus · واحد ضد واحد</p><h1>٥ ثواني</h1>
- <p>استخلاص الإسبريسو المثالي ياخذ ٥ ثواني بالضبط. ابدأ الاستخلاص ووقّفه أقرب ما تقدر لـ 5.00 ثانية.</p>
- <div class="how"><span class="n">1</span><span>اضغط "ابدأ الاستخلاص" والقهوة تبدأ تنصب</span>
+ <p>استخلاص الإسبريسو المثالي ياخذ ٥ ثواني بالضبط. املأ الفنجان ووقّفه أقرب ما تقدر لـ 5.00 ثانية.</p>
+ <div class="how"><span class="n">1</span><span>اضغط "املأ الفنجان" والقهوة تبدأ تنصب</span>
  <span class="n">2</span><span>اضغط "وقّف" لما تحس إنها وصلت ٥ ثواني</span>
  <span class="n">3</span><span>فوق 5.00 تحترق القهوة وتخسر الجولة. تحت ٥، الأقرب لها يفوز</span>
  <span class="n">4</span><span>العداد يختفي أسرع مع كل مرحلة، والتحدي يكمل لين واحد يتقدم بفارق جولتين</span></div>
@@ -201,14 +204,14 @@ async function start(){const name=NAMES[rnd()*NAMES.length|0];S={round:0,w:[0,0]
  while(Math.abs(S.w[0]-S.w[1])<2)await round();
  result()}
 
-async function round(){S.round++;hud();const li=Math.min(S.round,3)-1,L=LV[li];setCup(0);$('#tm').textContent='0.00';$('#res').textContent='';$('#go').textContent='ابدأ الاستخلاص';
+async function round(){S.round++;hud();const li=Math.min(S.round,3)-1,L=LV[li];resetCups();$('#ol').textContent=S.name;$('#tm').textContent='0.00';$('#res').textContent='';$('#go').textContent='املأ الفنجان';
  const prev=S.log[S.log.length-1];
  await ask(`<div class="card"><p class="sub">الجولة ${S.round} · الجولات ${S.w[0]} - ${S.w[1]}</p><h2>${prev&&prev.tie?'جولة إعادة':L.n}</h2>
- <div class="facts"><div><b>5.00</b>الهدف</div><div><b>${L.hide?L.hide+'ث':'مخفي'}</b>العداد يبان</div><div><b>+5</b>تحترق</div></div><p>${L.x}.</p>
+ <div class="facts"><div><b>5.00</b>الهدف</div><div><b>${L.hide?L.hide+'ث':'مخفي'}</b>عدادك يبان</div><div><b>+5</b>تحترق</div></div><p>${L.x}.</p>
  <button class="pri" data-a="ok">جاهز</button></div>`);
+ const O=OP[li];let op=O.m+gauss()*O.s;op=Math.max(3.2,Math.min(6.4,op));op=Math.round(op*100)/100;S.nextOp=op;
  $('#go').disabled=false;
- const me=await new Promise(r=>roundR=r);
- const O=OP[li];let op=O.m+gauss()*O.s;op=Math.max(3.2,Math.min(6.4,op));op=Math.round(op*100)/100;
+ const me=await new Promise(r=>roundR=r);S.nextOp=null;$('#t_o').textContent=f2(op);
  const mb=me>T,ob=op>T;let win=null;
  if(mb&&ob)win=null;else if(mb)win=false;else if(ob)win=true;else if(Math.abs(me-op)<.005)win=null;else win=me>op;
  if(!mb){const b=ls('vs_tm_best');if(!b||Math.abs(T-me)<Math.abs(T-+b))ls('vs_tm_best',me)}
@@ -233,7 +236,7 @@ function result(){const w=S.w[0]>S.w[1];let s=+ls('vs_tims_streak')||0,v='';
  <div class="facts" style="grid-template-columns:repeat(${Math.min(S.log.length,4)},minmax(0,1fr))">${rows}</div>
  ${v}<p class="sub">انتصارات متتالية</p><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<shown?'on':''}"></i>`).join('')}</div>
  <button class="pri" data-a="go">تحدي جديد</button><button class="alt" data-a="menu">القائمة</button></div>`)}
-$('#rw').src=IMG_WM;$('#leaf').style.backgroundImage=`url(${LEAF})`;
+$('#rw').src=IMG_WM;
 menu();
 }
 </script>
