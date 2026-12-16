@@ -355,7 +355,7 @@ nav button[aria-current=page] svg{color:var(--y)}
 <p class="mut">اختر تحدي الراعي، صوّر الكيو آر اللي على كرتك، وابدأ.</p>
 <button class="ch act th" data-hub="th"><span class="st"><i></i>نشط الحين</span><span class="lg" style="background:#fff"><img src="logos/tims.webp" alt=""></span><span class="tx"><b>تيم هورتنز</b><span class="amt">٣ ألعاب قهوة</span><span class="mut">باريستا طاير · ترتيب الأكواب · ٥ ثواني</span><span class="mut">٤ انتصارات ورا بعض = قهوة مجانية + كرت Versus</span><span class="mut thHub"></span></span><span class="go">ادخل</span></button>
 <button class="ch act mcd" data-hub="mcd"><span class="st"><i></i>جديد</span><span class="lg" style="background:#da291c"><img src="logos/mcd.webp" alt=""></span><span class="tx"><b>ماكدونالدز</b><span class="amt">٥ ثواني · بيبسي</span><span class="mut">املأ كوب البيبسي ووقّفه عند ٥ ثواني بالضبط</span><span class="mut">٤ انتصارات ورا بعض = وجبة مجانية + كرت Versus</span></span><span class="go">ادخل</span></button>
-<button class="ch act nj" data-hub="nj"><span class="st"><i></i>جديد</span><span class="lg" style="background:#39c1cb"><img src="logos/ninja.webp" alt=""></span><span class="tx"><b>نينجا</b><span class="amt">٣ ألعاب نينجا</span><span class="mut">جهّز الطلب · الكابتن · مبارزة النينجا</span><span class="mut">٤ انتصارات ورا بعض = كوبون ٥٠ ريال + كرت Versus</span></span><span class="go">ادخل</span></button>
+<button class="ch act nj" data-hub="nj"><span class="st"><i></i>جديد</span><span class="lg" style="background:#39c1cb"><img src="logos/ninja.webp" alt=""></span><span class="tx"><b>نينجا</b><span class="amt">٤ ألعاب نينجا</span><span class="mut">جهّز الطلب · الكابتن · مبارزة النينجا · عبّي الكيس</span><span class="mut">٤ انتصارات ورا بعض = كوبون ٥٠ ريال + كرت Versus</span></span><span class="go">ادخل</span></button>
 <button class="ch act nn" data-hub="nn"><span class="st"><i></i>جديد</span><span class="lg" style="background:#feee00"><img src="logos/noon.webp" alt=""></span><span class="tx"><b>نون سوبر مول</b><span class="amt">سباق قائمة المشتريات</span><span class="mut">لف على أقسام المول واجمع قائمتك قبل خصمك</span><span class="mut">٤ انتصارات ورا بعض = قسيمة ١٠٠ ريال + كرت Versus</span></span><span class="go">ادخل</span></button>
 <button class="ch act" data-hub="maestro">
 <span class="st"><i></i>نشط الحين</span>
@@ -543,7 +543,7 @@ nav button[aria-current=page] svg{color:var(--y)}
 <section class="screen" id="s-nj">
 <div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#39c1cb;color:#fff"><img src="logos/ninja.webp" alt="" style="width:20px;height:20px;border-radius:5px">نينجا × Versus</span></div>
 <div class="njbar"><span>السلسلة <b class="njStk">0</b>/4</span><div class="streak" id="njStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
-<div class="thsw njsw" role="group" aria-label="اختر اللعبة"><button data-njg="games/ninja.html?v=5" aria-pressed="true">جهّز الطلب</button><button data-njg="games/captain.html?v=5" aria-pressed="false">الكابتن</button><button data-njg="games/duel.html?v=5" aria-pressed="false">مبارزة النينجا</button></div>
+<div class="thsw njsw" role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-njg="games/ninja.html?v=5" aria-pressed="true">جهّز الطلب</button><button data-njg="games/captain.html?v=5" aria-pressed="false">الكابتن</button><button data-njg="games/duel.html?v=5" aria-pressed="false">مبارزة النينجا</button><button data-njg="games/bag.html?v=5" aria-pressed="false">عبّي الكيس</button></div>
 <iframe id="njFrame" title="لعبة نينجا" src="games/ninja.html?v=5" loading="lazy"></iframe>
 </section>
 
@@ -1276,7 +1276,7 @@ addEventListener('message',e=>{const d=e.data;if(!d||d.vs!=='th'||e.source!==$('
   else{save();renderTh()}});
 function renderNj(){const k=S.njStreak||0;$('#njStk').innerHTML=[0,1,2,3].map(i=>`<i class="${i<k?'on':''}"></i>`).join('');$$('.njStk').forEach(e=>e.textContent=k);$$('.vsCnt').forEach(e=>e.textContent=vsCnt())}
 addEventListener('message',e=>{const d=e.data;if(!d||d.vs!=='ninja'||e.source!==$('#njFrame').contentWindow)return;
-  S.njStreak=d.streak;if(d.win){S.bal+=10;S.hist.unshift([(d.game=='captain'?'فوز الكابتن':d.game=='duel'?'فوز مبارزة النينجا':'فوز جهّز الطلب')+' · نينجا','+١٠'])}
+  S.njStreak=d.streak;if(d.win){S.bal+=10;S.hist.unshift([(d.game=='captain'?'فوز الكابتن':d.game=='duel'?'فوز مبارزة النينجا':d.game=='bag'?'فوز عبّي الكيس':'فوز جهّز الطلب')+' · نينجا','+١٠'])}
   if(d.reward){S.njCoupon=(S.njCoupon||0)+1;if(!Array.isArray(S.vsAlb)||S.vsAlb.length!==VC.length)S.vsAlb=Array(VC.length).fill(0);const i=vsDraw(),isNew=!S.vsAlb[i];S.vsAlb[i]++;
     S.hist.unshift(['كوبون ٥٠ ريال + كرت Versus · نينجا','🎁']);save();renderNj();
     setTimeout(()=>sheet(`<div class="mut">٤ انتصارات ورا بعض في نينجا</div><div class="big" style="color:var(--y)">${isNew?'كرت جديد!':'كرت مكرر'}</div>${vcHTML(i,true)}<div class="prize" style="margin-top:4px"><img src="logos/ninja.webp" alt="" style="border-radius:8px"><div><b>كوبون ٥٠ ريال</b>انضاف لمحفظتك</div></div><div class="mut">ألبوم Versus: ${vsCnt()}/8</div><button class="btn" data-th="play" style="margin-top:12px">كمّل اللعب</button><button class="btn ghost" data-th="album" style="margin-top:10px">افتح الألبوم</button>`),1200)}

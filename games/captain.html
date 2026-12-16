@@ -160,7 +160,7 @@ function draw(){g.setTransform(dpr,0,0,dpr,0,0);const W=cv.width/dpr,H=cv.height
  if(M){
   // cones
   g.font=`${cs*.5}px system-ui`;g.textAlign='center';g.textBaseline='middle';
-  for(const k of M.cones){const x=k%C,y=k/C|0;g.fillStyle='#ff8a0033';g.fillRect(x*cs+cs*.2,y*cs+cs*.2,cs*.6,cs*.6);g.fillText('🚧',(x+.5)*cs,(y+.53)*cs)}
+  for(const k of M.cones){const x=k%C,y=k/C|0;g.fillStyle='#ff8a0033';g.fillRect(x*cs+cs*.2,y*cs+cs*.2,cs*.6,cs*.6);g.fillStyle='#000';g.fillText('🚧',(x+.5)*cs,(y+.53)*cs)}
   // pins
   const t=performance.now()/1000;
   for(const p of M.pins){const cx=(p.x+.5)*cs,cy=(p.y+.5)*cs;if(p.done){g.fillStyle='#2ecc8f';g.beginPath();g.arc(cx,cy,cs*.32,0,7);g.fill();g.fillStyle='#fff';g.font=`800 ${cs*.4}px Cairo,system-ui`;g.fillText('✓',cx,cy+1);continue}
