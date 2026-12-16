@@ -12,6 +12,10 @@
   #ui button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 20px;font-size:15px;cursor:pointer;backdrop-filter:blur(6px)}
   #ui button:hover{background:rgba(255,255,255,.16)}
   body.render #ui,body.app #ui{display:none}
+  #tap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18vh;gap:10px;background:#05071acc;cursor:pointer;z-index:5;font-family:Cairo,system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+  #tap b{font-size:26px;font-weight:800;padding:14px 34px;border-radius:99px;background:linear-gradient(90deg,#2f7cf6,#ec3b47);box-shadow:0 0 30px #2f7cf688,0 0 30px #ec3b4788;animation:tp 1.2s ease-in-out infinite}
+  #tap span{font-size:14px;opacity:.75}
+  @keyframes tp{50%{transform:scale(1.08)}}
 </style>
 </head>
 <body>
@@ -280,8 +284,11 @@ window.renderAt=(t)=>{resize();draw(t)};
 document.getElementById('replay').onclick=()=>play(true);
 const APP=/[?&]app/.test(location.search);
 if(APP){document.body.classList.add('app');let sent=false;const done=()=>{if(sent)return;sent=true;try{parent.postMessage({vs:'intro-done'},'*')}catch(e){}};
- addEventListener('pointerdown',done);setTimeout(done,(T.end+0.2)*1000);}
-if(!location.hash.includes('render'))window.ready.then(()=>play(false));
+ const tap=document.createElement('div');tap.id='tap';tap.setAttribute('role','button');tap.setAttribute('aria-label','اضغط للبدء');tap.innerHTML='<b>اضغط للبدء</b><span>🔊 شغّل الصوت</span>';document.body.appendChild(tap);
+ window.ready.then(()=>{resize();draw(T.end)});
+ let go=false;tap.addEventListener('pointerdown',e=>{e.preventDefault();if(go)return;go=true;tap.remove();try{parent.postMessage({vs:'intro-start'},'*')}catch(e){}play(true);
+  setTimeout(()=>addEventListener('pointerdown',done),600);setTimeout(done,(T.end+0.3)*1000)});}
+if(!APP&&!location.hash.includes('render'))window.ready.then(()=>play(false));
 else document.body.classList.add('render');
 </script>
 </body>
