@@ -461,7 +461,7 @@ nav button[aria-current=page] svg{color:var(--y)}
 <svg id="jkBoard" viewBox="0 0 100 124" role="img" aria-label="لوحة جاكارو"></svg>
 <div class="opts" id="jkOpts"></div>
 <div class="hand" id="hand"></div>
-<button class="btn ghost" id="jkQuit">انسحاب</button>
+<div style="display:flex;gap:8px"><button class="btn ghost" id="jkSnd" style="flex:0 0 64px;font-size:22px" aria-label="كتم الصوت">🔊</button><button class="btn ghost" id="jkQuit" style="flex:1">انسحاب</button></div>
 <p class="note">٤ قطع لكل لاعب و٤ كروت كل توزيعة. A أو K تطلّع قطعة، K تمشي ١٣ وتقتل كل اللي في طريقها، Q تحرق ورقة من خصمك، J تبديل، ١٠ تمشي ١٠ أو تخطي دور خصمك، ٧ تنقسم على قطعتين، ٥ تحرك أي قطعة، ٤ ترجع لورا. القطعة اللي على خانة بدايتها محمية وما ينعدّاها أحد، وما تقدر تتعدى قطعك. ⚡ إذا وقفت قطعتك بالضبط على البوابة اللي بلونك تنتقل فورًا للجهة الثانية وتختصر طريق خصمك.</p>
 </section>
 
@@ -800,6 +800,27 @@ $('#sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;closeS
   if(v=='again')S.hearts>0?go('match'):noHearts();else if(v=='grand')showGrand();else go(v=='used'?'wallet':v)};
 
 /* jakaro */
+/* jakaro sounds */
+const JA={ctx:null,on:(()=>{try{return localStorage.getItem('jkMute')!='1'}catch(e){return true}})(),
+  ac(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(this.ctx.state=='suspended')this.ctx.resume();return this.ctx},
+  tone(f,d,{type='sine',v=.25,f2=null,at=0,q=0}={}){const c=this.ac();if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)},
+  noise(d,{v=.2,f=2000,f2=null,at=0,type='bandpass',Q=1}={}){const c=this.ac();if(!c)return;const t=c.currentTime+at,n=Math.ceil(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=b;fl.type=type;fl.Q.value=Q;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(c.destination);s.start(t);s.stop(t+d)},
+  play(k,i=0){if(!this.on)return;const T=this;switch(k){
+    case 'step':{const f=[1180,1250,1320,1400][i%4];T.tone(f,.05,{type:'triangle',v:.16});T.noise(.03,{v:.12,f:3200,Q:2});break}
+    case 'tap':T.tone(660,.06,{v:.12});break;
+    case 'pick':T.tone(520,.08,{type:'triangle',v:.14,f2:780});break;
+    case 'card':T.noise(.16,{v:.22,f:900,f2:4200,Q:.7});T.tone(240,.05,{type:'triangle',v:.1,at:.1});break;
+    case 'exit':T.tone(330,.09,{type:'triangle',v:.2,f2:520});T.tone(660,.12,{v:.16,at:.08});break;
+    case 'eat':T.tone(180,.28,{type:'sawtooth',v:.18,f2:60});T.noise(.18,{v:.3,f:600,type:'lowpass'});break;
+    case 'kill':for(let j=0;j<3;j++){T.tone(200-j*30,.22,{type:'sawtooth',v:.16,f2:50,at:j*.09});T.noise(.12,{v:.25,f:700,type:'lowpass',at:j*.09})}break;
+    case 'zap':T.tone(300,.4,{type:'sawtooth',v:.12,f2:2400});T.noise(.35,{v:.12,f:1500,f2:7000,Q:3});T.tone(1800,.25,{v:.1,at:.32,f2:900});break;
+    case 'home':[523,659,784,1047].forEach((f,j)=>T.tone(f,.22,{type:'triangle',v:.16,at:j*.08}));break;
+    case 'swap':T.tone(500,.12,{v:.14,f2:900});T.tone(900,.12,{v:.14,f2:500,at:.1});break;
+    case 'skip':T.tone(440,.12,{type:'square',v:.08});T.tone(330,.16,{type:'square',v:.08,at:.12});break;
+    case 'burn':T.noise(.45,{v:.25,f:400,f2:3000,Q:.5});T.tone(150,.3,{type:'sawtooth',v:.08,f2:80});break;
+    case 'win':[523,659,784,1047,1319].forEach((f,j)=>T.tone(f,.3,{type:'triangle',v:.18,at:j*.11}));break;
+    case 'lose':[392,330,262,196].forEach((f,j)=>T.tone(f,.32,{type:'triangle',v:.16,at:j*.14}));break}}};
+function jkSndBtn(){const b=$('#jkSnd');if(b){b.textContent=JA.on?'🔊':'🔇';b.setAttribute('aria-label',JA.on?'كتم الصوت':'تشغيل الصوت')}}
 const LOOP=56,ENT=54,JT=100,JH=4,JN=4,JS={me:0,op:28},JMOVE=15,PIN=19,POUT=33;
 let J;
 const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUITS=['♠','♥','♦','♣'];
@@ -869,7 +890,7 @@ function jkStart(){
   J={deck:mkDeck(),me:Array(JN).fill(-1),op:Array(JN).fill(-1),hand:{me:[],op:[]},turn:Math.random()<.5?'me':'op',sel:null,acts:[],pend:null,choose:null,last:null,over:false,skip:{me:false,op:false},tps:[],vis:null,tok:{}};
   deal();
   $('#jkOpAv').textContent=opp[1];$('#jkOpAv').className='av '+(S.side=='b'?'r':'b');$('#jkOpNm').textContent=opp[0];
-  jkBoardInit();
+  jkBoardInit();jkSndBtn();
   jkTurn();
 }
 function hl(){const myT=J.turn=='me'&&!J.over,s=new Set();if(!myT||J.sel==null)return s;
@@ -927,9 +948,9 @@ function mbAnimate(){let tot=0;
     const tp=J.tps.includes(w+i),seq=mbPath(w,i,from,to,tp),tok=(J.tok[w+i]||0)+1;J.tok[w+i]=tok;J.vis[w][i]=to;
     const g=$('#jkm'+w+i);
     if(to<0){mbPut(w,i,posXY(w,i),550);g.classList.add('hit');setTimeout(()=>g.classList.remove('hit'),600);tot=Math.max(tot,600);continue}
-    if(!seq){mbPut(w,i,posXY(w,i),450);tot=Math.max(tot,450);continue}
-    const st=110;seq.forEach((p,k)=>setTimeout(()=>{if(J.tok[w+i]==tok)mbPut(w,i,p,st-10)},k*st));let t=seq.length*st;
-    if(tp){setTimeout(()=>{if(J.tok[w+i]!=tok)return;g.classList.add('zap');mbPut(w,i,posXY(w,i),520);setTimeout(()=>g.classList.remove('zap'),700)},t+120);t+=700}
+    if(!seq){mbPut(w,i,posXY(w,i),450);if(from<0&&to>=0)JA.play('exit');tot=Math.max(tot,450);continue}
+    const st=110;seq.forEach((p,k)=>setTimeout(()=>{if(J.tok[w+i]==tok){mbPut(w,i,p,st-10);JA.play('step',k)}},k*st));let t=seq.length*st;
+    if(tp){setTimeout(()=>{if(J.tok[w+i]!=tok)return;g.classList.add('zap');JA.play('zap');mbPut(w,i,posXY(w,i),520);setTimeout(()=>g.classList.remove('zap'),700)},t+120);t+=700}
     tot=Math.max(tot,t)}
   J.tps=[];J.jump=false;return tot}
 function jkRender(){
@@ -973,11 +994,11 @@ const EV={eat:'أكل! رجعت قطعة للبيت',kill:'الشايب قتل �
 function jkPlay(w,ci,a){
   if(J.over)return;jkClockStop();
   const c=J.hand[w].splice(ci,1)[0];J.last={w,c};
-  const ev=a?doAct(w,a):'none';
-  J.sel=null;J.pend=null;J.choose=null;J.acts=[];const anim=jkRender();
+  const ev=a?doAct(w,a):'none';JA.play('card');
+  J.sel=null;J.pend=null;J.choose=null;J.acts=[];const anim=jkRender();{const sk={eat:'eat',kill:'kill',tpeat:'eat',swap:'swap',skip:'skip',burn:'burn',none:'burn'}[ev];if(sk)setTimeout(()=>JA.play(sk),ev=='eat'||ev=='kill'||ev=='tpeat'?Math.max(150,anim-200):120);if(ev=='home')setTimeout(()=>JA.play('home'),anim)}
   const who=w=='me'?'أنت':opp[0];
   jkMsg(who+': '+c.r+c.s+(EV[ev]?' · '+((ev=='eat'||ev=='kill'||ev=='tpeat')&&w=='op'?'أكلت قطعتك!':ev=='burn'&&w=='op'?'حرقت ورقة من يدك':ev=='skip'&&w=='op'?'دورك الجاي ينتخطى':EV[ev]):''));
-  for(const x of [w,oth(w)])if(J[x].every(p=>p>=JT)){J.over=true;jkRender();jkMsg(x=='me'?'دخلت كل قطعك البيت! فزت':opp[0]+' دخّلت كل قطعها');return later(()=>endMatch(x=='me'?'w':'l'),1400+anim)}
+  for(const x of [w,oth(w)])if(J[x].every(p=>p>=JT)){J.over=true;jkRender();setTimeout(()=>JA.play(x=='me'?'win':'lose'),anim+200);jkMsg(x=='me'?'دخلت كل قطعك البيت! فزت':opp[0]+' دخّلت كل قطعها');return later(()=>endMatch(x=='me'?'w':'l'),1400+anim)}
   const nx=oth(w);J.turn=null;later(()=>{J.turn=nx;jkTurn()},Math.max(ev=='eat'||ev=='kill'||ev=='tpeat'?1300:800,anim+350));
 }
 function evalState(w){const o=oth(w),v=x=>x<0?-14:x>=JT?ENT+20+(x-JT):x==LOOP-1?-1:x;let s=0;J[w].forEach(p=>s+=v(p));J[o].forEach(p=>s-=v(p));
@@ -992,11 +1013,11 @@ function jkAi(){
   if(best)jkPlay('op',best[0],best[1]);
   else{let lo=0;J.hand.op.forEach((c,i)=>{if((KEEP[c.r]||0)<(KEEP[J.hand.op[lo].r]||0))lo=i});jkPlay('op',lo,null)}
 }
-$('#hand').onclick=e=>{const b=e.target.closest('.cd');if(!b||J.over||J.turn!='me')return;const ci=+b.dataset.c;
+$('#hand').onclick=e=>{const b=e.target.closest('.cd');if(!b||J.over||J.turn!='me')return;JA.play('tap');const ci=+b.dataset.c;
   J.sel=J.sel===ci?null:ci;J.pend=null;J.choose=null;J.acts=J.sel==null?[]:acts('me',J.hand.me[ci]);
   const r=J.sel==null?'':J.hand.me[ci].r,mv=J.acts.some(a=>a.w);
   jkMsg(J.sel==null?'دورك. اختر كرت':!J.acts.length?'هالكرت ما له حركة':r=='Q'?'الملكة: احرق ورقة عشوائية من يد خصمك':r=='10'&&mv?'تمشي ١٠ أو تخلي خصمك يفقد دوره':r=='10'?'تقدر تخلي خصمك يفقد دوره':r=='J'?'اختر قطعتك اللي تبي تبدلها':r=='5'?'الخمسة تحرك أي قطعة، حقك أو حق خصمك':r=='7'?'اختر قطعة، وتقدر تقسم السبعة على قطعتين':'اختر القطعة اللي تبي تحركها');jkRender()};
-$('#jkBoard').onclick=e=>{const m=e.target.closest('.mb');if(!m||J.over||J.turn!='me'||J.sel==null)return;const w=m.dataset.w,i=+m.dataset.i;
+$('#jkBoard').onclick=e=>{const m=e.target.closest('.mb');if(!m||J.over||J.turn!='me'||J.sel==null)return;JA.play('pick');const w=m.dataset.w,i=+m.dataset.i;
   if(J.pend&&J.pend.k=='swap'){if(w!='op')return;const a=J.acts.find(a=>a.t=='swap'&&a.i==J.pend.i&&a.o==i);if(a)jkPlay('me',J.sel,a);return}
   if(J.pend&&J.pend.k=='seven2'){if(w!='me')return;const a=J.acts.find(a=>a.t=='split'&&a.i==J.pend.i&&a.a==J.pend.a&&a.j==i);if(a)jkPlay('me',J.sel,a);return}
   const isBase=J[w][i]<0;
@@ -1014,7 +1035,7 @@ $('#jkOpts').onclick=e=>{const b=e.target.closest('button');if(!b||J.turn!='me'|
     if(n==7){const a=J.acts.find(a=>a.t=='move'&&a.w=='me'&&a.i==i);if(a)jkPlay('me',J.sel,a);return}
     J.pend={k:'seven2',i,a:n};jkMsg('اختر القطعة الثانية تمشي '+(7-n));return jkRender()}
   jkPlay('me',J.sel,J.acts[+b.dataset.k])};
-$('#jkQuit').onclick=()=>{J.over=true;endMatch('l',true)};
+$('#jkSnd').onclick=()=>{JA.on=!JA.on;try{localStorage.setItem('jkMute',JA.on?'0':'1')}catch(e){}jkSndBtn();JA.play('tap')};$('#jkQuit').onclick=()=>{J.over=true;endMatch('l',true)};
 
 /* game night */
 const TIERS=[{k:'c',n:'عادي',col:'#22c55e',c2:'#22c55e55'},{k:'b',n:'برونزي',col:'#f08a3c',c2:'#f08a3c55'},{k:'s',n:'فضي',col:'#dfe6f3',c2:'#dfe6f344'},{k:'g',n:'ذهبي نادر',col:'#ffc824',c2:'#ffc82466'},{k:'d',n:'ماسي أسطوري',col:'#a78bff',c2:'#6ea8ff77'}];
