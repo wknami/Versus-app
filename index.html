@@ -158,7 +158,7 @@ h3{font-size:17px;margin:20px 0 10px;font-weight:700}
 .meter{height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden;margin:8px 0 4px}
 .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--r))}
 #jkBoard{width:100%;aspect-ratio:100/124;display:block;margin:0 auto 10px;max-height:56vh;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
-.mb{cursor:pointer}.mb .rg{stroke:transparent;stroke-width:.7}.mb.can .rg{stroke:#ffd23d;animation:pulse 1s infinite}.mb.tg .rg{stroke:#ffd23d;stroke-dasharray:1.2 .8}.mb.sl .rg{stroke:#ffd23d;stroke-width:1}.mb.zap .tpm{animation:jkzap .7s ease-out}.mb.hit{opacity:.5}@keyframes jkzap{0%{opacity:1;stroke-width:2;r:2.1}100%{opacity:0;stroke-width:.2;r:6}}.cd.dl{animation:jkdeal .38s cubic-bezier(.2,.8,.3,1.2) both}@keyframes jkdeal{from{opacity:0;transform:translate(0,-220px) rotate(-14deg) scale(.6)}}.jkArc{animation:jkdash 1.2s linear infinite}@keyframes jkdash{to{stroke-dashoffset:-4.2}}.jkGlow{animation:pulse 1.6s infinite}
+.mb{cursor:pointer}.mb .rg{stroke:transparent;stroke-width:.7}.mb.can .rg{stroke:#ffd23d;animation:pulse 1s infinite}.mb.tg .rg{stroke:#ffd23d;stroke-dasharray:1.2 .8}.mb.sl .rg{stroke:#ffd23d;stroke-width:1}.mb.zap .tpm{animation:jkzap .7s ease-out}.mb.hit{opacity:.5}@keyframes jkzap{0%{opacity:1;stroke-width:2;r:2.1}100%{opacity:0;stroke-width:.2;r:6}}.cd.dl{animation:jkdeal .38s cubic-bezier(.2,.8,.3,1.2) both}@keyframes jkdeal{from{opacity:0;transform:translate(0,-220px) rotate(-14deg) scale(.6)}}.jkBurn{width:100%;text-align:center}.jkBurn b{display:block;margin-bottom:8px;font-size:14px}.jkBurn div{display:flex;gap:8px;justify-content:center}.opts .jkBurn button{width:52px;height:74px;padding:0;min-height:0;border-radius:9px;background:repeating-linear-gradient(45deg,#ff3326 0 6px,#c4170d 6px 12px);border:3px solid #fff;box-shadow:0 4px 10px #0008;animation:pulse 1.2s infinite}.jkArc{animation:jkdash 1.2s linear infinite}@keyframes jkdash{to{stroke-dashoffset:-4.2}}.jkGlow{animation:pulse 1.6s infinite}
 .hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .cd{background:#fff;color:#0b1124;border-radius:12px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid transparent;font-weight:900;line-height:1.1;transition:transform .15s}
 .cd .cr{font-size:24px}.cd .cs{font-size:18px}.cd .cl{font-size:11px;font-weight:700;color:#55607f;margin-top:4px}
@@ -462,7 +462,7 @@ nav button[aria-current=page] svg{color:var(--y)}
 <div class="opts" id="jkOpts"></div>
 <div class="hand" id="hand"></div>
 <div style="display:flex;gap:8px"><button class="btn ghost" id="jkSnd" style="flex:0 0 64px;font-size:22px" aria-label="كتم الصوت">🔊</button><button class="btn ghost" id="jkQuit" style="flex:1">انسحاب</button></div>
-<p class="note">٤ قطع لكل لاعب و٤ كروت كل توزيعة. A أو K تطلّع قطعة، K تمشي ١٣ وتقتل كل اللي في طريقها، Q تحرق ورقة من خصمك، J تبديل، ١٠ تمشي ١٠ أو تخطي دور خصمك، ٧ تنقسم على قطعتين، ٥ تحرك أي قطعة، ٤ ترجع لورا. القطعة اللي على خانة بدايتها محمية وما ينعدّاها أحد، وما تقدر تتعدى قطعك. ⚡ إذا وقفت قطعتك بالضبط على البوابة اللي بلونك تنتقل فورًا للجهة الثانية وتختصر طريق خصمك.</p>
+<p class="note">٤ قطع لكل لاعب و٤ كروت كل توزيعة. A أو K تطلّع قطعة، K تمشي ١٣ وتقتل كل اللي في طريقها، Q تختار ورقة من يد خصمك وتحرقها، J تبديل، ١٠ تمشي ١٠ أو تخطي دور خصمك، ٧ تنقسم على قطعتين، ٥ تحرك أي قطعة (قطعة خصمك ما تدخل بيتها، تكمل لفة ثانية)، ٤ ترجع لورا. القطعة اللي على خانة بدايتها محمية وما ينعدّاها أحد، وما تقدر تتعدى قطعك. ⚡ إذا وقفت قطعتك بالضبط على البوابة اللي بلونك تنتقل فورًا للجهة الثانية وتختصر طريق خصمك.</p>
 </section>
 
 <!-- album -->
@@ -854,13 +854,13 @@ const snap=()=>({me:J.me.slice(),op:J.op.slice()});
 const restore=s=>{J.me=s.me;J.op=s.op};
 const rel=p=>p>=JT?ENT+1+(p-JT):p==LOOP-1?-1:p;
 function at(c){for(const w of ['me','op'])for(let i=0;i<JN;i++){const p=J[w][i];if(p>=0&&p<JT&&absC(w,p)==c)return {w,i,p}}return null}
-function fwd(w,i,n,kill){const p=J[w][i];if(p<0)return null;const ks=[],r0=rel(p);
+function fwd(w,i,n,kill,lap){const p=J[w][i];if(p<0||(lap&&p>=JT))return null;const ks=[],r0=rel(p);
   for(let s=1;s<=n;s++){const rr=r0+s;
-    if(rr>ENT){const h=rr-ENT-1;if(h>=JH)return null;if(J[w].some((x,k)=>k!=i&&x==JT+h))return null;continue}
+    if(rr>ENT&&!lap){const h=rr-ENT-1;if(h>=JH)return null;if(J[w].some((x,k)=>k!=i&&x==JT+h))return null;continue}
     const m=at(absC(w,rr));if(!m)continue;
     if(m.w==w||m.p==0)return null;
     if(s==n||kill)ks.push(m)}
-  const rr=r0+n;let q=rr>ENT?JT+rr-ENT-1:rr,tp=false;
+  const rr=r0+n;let q=lap?rr%LOOP:rr>ENT?JT+rr-ENT-1:rr,tp=false;
   if(q==PIN){const m=at(absC(w,POUT));if(!m||(m.w!=w&&m.p!=0)){if(m&&!ks.some(k=>k.w==m.w&&k.i==m.i))ks.push(m);q=POUT;tp=true}}
   return {q,ks,tp}}
 function bk(w,i){const p=J[w][i];if(p<0||p>=JT)return null;const ks=[],r0=rel(p);
@@ -875,7 +875,7 @@ function acts(w,c){const r=c.r,a=[],o=oth(w),me=J[w];
   if(r=='J')me.forEach((p,i)=>{if(p>0&&p<JT)J[o].forEach((q,k)=>{if(q>0&&q<JT)a.push({t:'swap',w,i,o:k,lbl:'تبديل'})})});
   const steps=r=='A'?[1,11]:r=='K'?[13]:(r=='4'||r=='J'||r=='Q')?[]:[val(r)];
   const movers=[0,1,2,3].map(i=>[w,i]).concat(r=='5'?[0,1,2,3].map(i=>[o,i]):[]);
-  for(const n of steps)for(const [mw,i] of movers){const f=fwd(mw,i,n,r=='K');if(f)a.push({t:'move',w:mw,i,n,q:f.q,ks:f.ks,tp:f.tp,lbl:'+'+n+(f.tp?' ⚡':'')})}
+  for(const n of steps)for(const [mw,i] of movers){const f=fwd(mw,i,n,r=='K',mw!=w);if(f)a.push({t:'move',w:mw,i,n,q:f.q,ks:f.ks,tp:f.tp,lbl:'+'+n+(f.tp?' ⚡':'')})}
   if(r=='4')me.forEach((p,i)=>{const b=bk(w,i);if(b)a.push({t:'move',w,i,n:-4,q:b.q,ks:b.ks,lbl:'رجوع ٤'})});
   if(r=='7')for(let x=1;x<7;x++)for(let i=0;i<JN;i++){const f1=fwd(w,i,x,false);if(!f1)continue;for(let j=0;j<JN;j++){if(j==i)continue;const sv=snap();apply1({w,i,q:f1.q,ks:f1.ks});const f2=J[w][j]<0?null:fwd(w,j,7-x,false);restore(sv);if(f2)a.push({t:'split',w,i,a:x,j,b:7-x,lbl:x+' + '+(7-x)})}}
   return a}
@@ -885,7 +885,7 @@ function doAct(w,a){const o=oth(w);
   if(a.t=='split'){const f1=fwd(w,a.i,a.a,false);apply1({w,i:a.i,q:f1.q,ks:f1.ks,tp:f1.tp});const f2=fwd(w,a.j,a.b,false);if(f2)apply1({w,i:a.j,q:f2.q,ks:f2.ks,tp:f2.tp});return f1.ks.length||(f2&&f2.ks.length)?'eat':f1.tp||(f2&&f2.tp)?'tp':'split'}
   if(a.t=='swap'){const c1=absC(w,J[w][a.i]),c2=absC(o,J[o][a.o]);J[w][a.i]=(c2-JS[w]+LOOP)%LOOP;J[o][a.o]=(c1-JS[o]+LOOP)%LOOP;J.jump=true;return 'swap'}
   if(a.t=='skip'){J.skip[o]=true;return 'skip'}
-  if(a.t=='burn'){const h=J.hand[o];if(h.length)h.splice(Math.floor(Math.random()*h.length),1);return 'burn'}}
+  if(a.t=='burn'){const h=J.hand[o];if(h.length){const k=a.k!=null&&a.k<h.length?a.k:Math.floor(Math.random()*h.length);J.burnt=h.splice(k,1)[0]}else J.burnt=null;return 'burn'}}
 function deal(){if(J.deck.length<8)J.deck=mkDeck();J.hand.me=[0,0,0,0].map(()=>J.deck.pop());J.hand.op=[0,0,0,0].map(()=>J.deck.pop());J.dealAnim=true;for(let k=0;k<8;k++)setTimeout(()=>JA.play('deal'),120+k*110)}
 function jkStart(){
   J={deck:mkDeck(),me:Array(JN).fill(-1),op:Array(JN).fill(-1),hand:{me:[],op:[]},turn:Math.random()<.5?'me':'op',sel:null,acts:[],pend:null,choose:null,last:null,over:false,skip:{me:false,op:false},tps:[],vis:null,tok:{}};
@@ -940,7 +940,9 @@ function mbPut(w,i,[x,y],ms){const g=$('#jkm'+w+i);if(!g)return;g.style.transiti
 function mbPath(w,i,from,to,tp){
   if(from<0||to<0||J.jump)return null;const r0=rel(from);let r1=rel(to),out=[];
   if(tp){r1=PIN}
-  if(r1>r0&&r1-r0<=13){for(let r=r0+1;r<=r1;r++)out.push(r>ENT?homeXY(w,r-ENT-1):JP[absC(w,r)])}
+  const df=((r1-r0)%LOOP+LOOP)%LOOP;
+  if(from<JT&&to<JT&&df>0&&df<=13){for(let k=1;k<=df;k++)out.push(JP[absC(w,r0+k)])}
+  else if(r1>r0&&r1-r0<=13){for(let r=r0+1;r<=r1;r++)out.push(r>ENT?homeXY(w,r-ENT-1):JP[absC(w,r)])}
   else if(((r0-r1)%LOOP+LOOP)%LOOP==4&&from<JT){for(let s=1;s<=4;s++)out.push(JP[absC(w,r0-s)])}
   else return null;
   return out}
@@ -969,7 +971,8 @@ function jkRender(){
   if(myT&&!any)o=`<button data-burn>ما عندك حركة · احرق ${J.sel!=null?'الكرت المختار':'كرت'}</button>`;
   else if(myT&&J.pend&&J.pend.k=='seven')o=J.pend.opts.map(n=>`<button data-seven="${n}">${n==7?'٧ كاملة':n+' هنا'}</button>`).join('');
   else if(myT&&J.choose)o=J.choose.map(k=>`<button data-k="${k}">${J.acts[k].lbl}</button>`).join('');
-  else if(myT&&J.sel!=null&&!J.pend)o=J.acts.map((a,k)=>a.t=='skip'||a.t=='burn'?`<button data-k="${k}">${a.lbl}</button>`:'').join('');
+  else if(myT&&J.pend&&J.pend.k=='burn')o=`<div class="jkBurn"><b>اختر ورقة من يد ${esc(opp[0])} تحرقها</b><div>${J.hand.op.map((c,k)=>`<button data-bk="${k}" aria-label="ورقة ${k+1}"></button>`).join('')}</div></div>`;
+  else if(myT&&J.sel!=null&&!J.pend)o=J.acts.map((a,k)=>a.t=='skip'?`<button data-k="${k}">${a.lbl}</button>`:a.t=='burn'?`<button data-bq="${k}">${a.lbl}</button>`:'').join('');
   $('#jkOpts').innerHTML=o;
   $('#jkMe').classList.toggle('turn',J.turn=='me');$('#jkOp').classList.toggle('turn',J.turn=='op');
   $('#jkScore').textContent=J.me.filter(p=>p>=JT).length+' - '+J.op.filter(p=>p>=JT).length;
@@ -998,7 +1001,7 @@ function jkPlay(w,ci,a){
   const ev=a?doAct(w,a):'none';JA.play('card');
   J.sel=null;J.pend=null;J.choose=null;J.acts=[];const anim=jkRender();{const sk={eat:'eat',kill:'kill',tpeat:'eat',swap:'swap',skip:'skip',burn:'burn',none:'burn'}[ev];if(sk)setTimeout(()=>JA.play(sk),ev=='eat'||ev=='kill'||ev=='tpeat'?Math.max(150,anim-200):120);if(ev=='home')setTimeout(()=>JA.play('home'),anim)}
   const who=w=='me'?'أنت':opp[0];
-  jkMsg(who+': '+c.r+c.s+(EV[ev]?' · '+((ev=='eat'||ev=='kill'||ev=='tpeat')&&w=='op'?'أكلت قطعتك!':ev=='burn'&&w=='op'?'حرقت ورقة من يدك':ev=='skip'&&w=='op'?'دورك الجاي ينتخطى':EV[ev]):''));
+  jkMsg(who+': '+c.r+c.s+(EV[ev]?' · '+((ev=='eat'||ev=='kill'||ev=='tpeat')&&w=='op'?'أكلت قطعتك!':ev=='burn'&&w=='op'?'حرقت ورقتك '+(J.burnt?J.burnt.r+J.burnt.s:'')+' وراحت عليك لعبتها':ev=='burn'&&J.burnt?'حرقت ورقتها '+J.burnt.r+J.burnt.s:ev=='skip'&&w=='op'?'دورك الجاي ينتخطى':EV[ev]):''));
   for(const x of [w,oth(w)])if(J[x].every(p=>p>=JT)){J.over=true;jkRender();setTimeout(()=>JA.play(x=='me'?'win':'lose'),anim+200);jkMsg(x=='me'?'دخلت كل قطعك البيت! فزت':opp[0]+' دخّلت كل قطعها');return later(()=>endMatch(x=='me'?'w':'l'),1400+anim)}
   const nx=oth(w);J.turn=null;later(()=>{J.turn=nx;jkTurn()},Math.max(ev=='eat'||ev=='kill'||ev=='tpeat'?1300:800,anim+350));
 }
@@ -1014,6 +1017,10 @@ function jkAi(){
   if(best)jkPlay('op',best[0],best[1]);
   else{let lo=0;J.hand.op.forEach((c,i)=>{if((KEEP[c.r]||0)<(KEEP[J.hand.op[lo].r]||0))lo=i});jkPlay('op',lo,null)}
 }
+
+$('#jkOpts').addEventListener('click',e=>{const b=e.target.closest('[data-bq],[data-bk]');if(!b||!J||J.turn!='me'||J.over)return;e.stopImmediatePropagation();
+  if(b.dataset.bq!=null){const a=J.acts[+b.dataset.bq];if(!J.hand.op.length)return jkPlay('me',J.sel,a);JA.play('tap');J.pend={k:'burn',a};jkMsg('اختر ورقة من يد '+opp[0]);return jkRender()}
+  const a=Object.assign({},J.pend.a,{k:+b.dataset.bk});jkPlay('me',J.sel,a)},true);
 $('#hand').onclick=e=>{const b=e.target.closest('.cd');if(!b||J.over||J.turn!='me')return;JA.play('tap');const ci=+b.dataset.c;
   J.sel=J.sel===ci?null:ci;J.pend=null;J.choose=null;J.acts=J.sel==null?[]:acts('me',J.hand.me[ci]);
   const r=J.sel==null?'':J.hand.me[ci].r,mv=J.acts.some(a=>a.w);
