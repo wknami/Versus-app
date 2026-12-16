@@ -251,7 +251,7 @@ h3{font-size:17px;margin:20px 0 10px;font-weight:700}
 #s-tca.on{display:flex;flex-direction:column}#caFrame{flex:1;width:100%;min-height:520px;border:0;border-radius:20px;background:#211912}
 .cabar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#a0785a22;border:1px solid #eea87c66;border-radius:16px;padding:8px 12px;margin-bottom:10px;font-size:13px}.cabar .streak{margin:0;flex:1;max-width:130px}.cabar b{color:#fff}
 .ch.th{background:linear-gradient(120deg,#c8102e,#0b1124 74%);border-color:#ff4b5f;box-shadow:0 0 26px #c8102e44}
-#s-th.on{display:flex;flex-direction:column}.thsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.thsw button{border-radius:12px;padding:10px;font-weight:900;background:#ffffff10;color:#fff;border:1px solid #ffffff22}.sbsw button[aria-pressed=true]{background:#00704a!important;border-color:#00a862!important}.thsw button[aria-pressed=true]{background:#c8102e;border-color:#ff4b5f}#thFrame{flex:1;width:100%;min-height:520px;border:0;border-radius:20px;background:#2e1512}
+#s-th.on{display:flex;flex-direction:column}.thsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.thsw button{border-radius:12px;padding:10px;font-weight:900;background:#ffffff10;color:#fff;border:1px solid #ffffff22}.sbsw button[aria-pressed=true]{background:#00704a!important;border-color:#00a862!important}.casw button[aria-pressed=true]{background:#a0785a!important;border-color:#eea87c!important}.thsw button[aria-pressed=true]{background:#c8102e;border-color:#ff4b5f}#thFrame{flex:1;width:100%;min-height:520px;border:0;border-radius:20px;background:#2e1512}
 .thbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#c8102e1f;border:1px solid #c8102e66;border-radius:16px;padding:8px 12px;margin-bottom:10px;font-size:13px}
 .thbar .streak{margin:0;flex:1;max-width:130px}.thbar b{color:#fff}
 .vsec{margin-top:22px}.vsec h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}.vsec h3 span{margin-inline-start:auto;font-size:13px;color:#cfd7ff}
@@ -365,7 +365,7 @@ nav button[aria-current=page] svg{color:var(--y)}
 </button>
 <button class="ch act ad" data-hub="ad"><span class="st"><i></i>نشط الحين</span><span class="lg" style="background:#542c6e"><img src="logos/aani.webp" alt=""></span><span class="tx"><b>آني وداني</b><span class="amt">الجائزة الكبرى: سيارة</span><span class="mut">لعبة آخر ورقة · ٤ انتصارات = ٥٠ ريال</span></span><span class="go">ادخل</span></button>
 <button class="ch act sb" data-hub="sb"><span class="st"><i></i>نشط الحين</span><span class="lg" style="background:#fff"><img src="logos/sbux.webp" alt=""></span><span class="tx"><b>ستاربكس</b><span class="amt">لعبتين</span><span class="mut">وين الكورة؟ · توصيل الطلب</span><span class="mut">٣ انتصارات = مشروب مجاني</span></span><span class="go">ادخل</span></button>
-<button class="ch act tca" data-hub="tca"><span class="st"><i></i>جديد</span><span class="lg" style="background:#fff"><img src="logos/coffee.webp" alt=""></span><span class="tx"><b>عنوان القهوة</b><span class="amt">٥ ثواني</span><span class="mut">املأ الفنجان ووقّفه عند ٥ ثواني بالضبط</span><span class="mut">٤ انتصارات ورا بعض = قهوة مختصة مجانية + كرت Versus</span></span><span class="go">ادخل</span></button>
+<button class="ch act tca" data-hub="tca"><span class="st"><i></i>جديد</span><span class="lg" style="background:#fff"><img src="logos/coffee.webp" alt=""></span><span class="tx"><b>عنوان القهوة</b><span class="amt">لعبتين</span><span class="mut">٥ ثواني · القفز فوق الأسطح</span><span class="mut">٤ انتصارات ورا بعض = قهوة مختصة مجانية + كرت Versus</span></span><span class="go">ادخل</span></button>
 <p class="note">تبي تكون راعي تحدي؟ تواصل مع فريق Versus</p>
 </section>
 
@@ -557,7 +557,8 @@ nav button[aria-current=page] svg{color:var(--y)}
 <section class="screen" id="s-tca">
 <div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#a0785a;color:#fff"><img src="logos/coffee.webp" alt="" style="width:20px;height:20px;border-radius:5px">عنوان القهوة × Versus</span></div>
 <div class="cabar"><span>السلسلة <b class="caStk">0</b>/4</span><div class="streak" id="caStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
-<iframe id="caFrame" title="٥ ثواني" src="games/coffee.html?v=5" loading="lazy"></iframe>
+<div class="thsw casw" role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-cag="games/coffee.html?v=5" aria-pressed="true">٥ ثواني</button><button data-cag="games/roofs.html?v=5" aria-pressed="false">القفز فوق الأسطح</button></div>
+<iframe id="caFrame" title="لعبة عنوان القهوة" src="games/coffee.html?v=5" loading="lazy"></iframe>
 </section>
 
 <section class="screen" id="s-sb">
@@ -1257,6 +1258,7 @@ function renderAd(){sync();$('#adStk').innerHTML=[0,1,2,3].map(i=>`<i class="${i
  $('#introSkip').onclick=hide;addEventListener('message',e=>{if(!e.data)return;if(e.data.vs==='intro-done')hide();if(e.data.vs==='intro-start')setTimeout(hide,7000)});setTimeout(hide,60000)}
 /* tim hortons + versus album */
 document.querySelectorAll('[data-sbg]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-sbg]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=$('#sbFrame');if(!f.src.endsWith(b.dataset.sbg))f.src=b.dataset.sbg});
+document.querySelectorAll('[data-cag]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cag]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=$('#caFrame');if(!f.src.endsWith(b.dataset.cag))f.src=b.dataset.cag});
 document.querySelectorAll('[data-thg]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-thg]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=$('#thFrame');if(!f.src.endsWith(b.dataset.thg))f.src=b.dataset.thg});
 document.querySelectorAll('[data-njg]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-njg]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=$('#njFrame');if(!f.src.endsWith(b.dataset.njg))f.src=b.dataset.njg});
 document.querySelectorAll('[data-nng]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-nng]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=$('#nnFrame');if(!f.src.endsWith(b.dataset.nng))f.src=b.dataset.nng});
@@ -1299,7 +1301,7 @@ addEventListener('message',e=>{const d=e.data;if(!d||d.vs!=='mcd'||e.source!==$(
   else{save();renderMc()}});
 function renderCa(){const k=S.caStreak||0;$('#caStk').innerHTML=[0,1,2,3].map(i=>`<i class="${i<k?'on':''}"></i>`).join('');$$('.caStk').forEach(e=>e.textContent=k);$$('.vsCnt').forEach(e=>e.textContent=vsCnt())}
 addEventListener('message',e=>{const d=e.data;if(!d||d.vs!=='tca'||e.source!==$('#caFrame').contentWindow)return;
-  S.caStreak=d.streak;if(d.win){S.bal+=10;S.hist.unshift(['فوز ٥ ثواني · عنوان القهوة','+١٠'])}
+  S.caStreak=d.streak;if(d.win){S.bal+=10;S.hist.unshift([(d.game==='roofs'?'فوز القفز فوق الأسطح':'فوز ٥ ثواني')+' · عنوان القهوة','+١٠'])}
   if(d.reward){S.caFree=(S.caFree||0)+1;if(!Array.isArray(S.vsAlb)||S.vsAlb.length!==VC.length)S.vsAlb=Array(VC.length).fill(0);const i=vsDraw(),isNew=!S.vsAlb[i];S.vsAlb[i]++;
     S.hist.unshift(['قهوة مختصة مجانية + كرت Versus · عنوان القهوة','🎁']);save();renderCa();
     setTimeout(()=>sheet(`<div class="mut">٤ انتصارات ورا بعض في عنوان القهوة</div><div class="big" style="color:var(--y)">${isNew?'كرت جديد!':'كرت مكرر'}</div>${vcHTML(i,true)}<div class="prize" style="margin-top:4px"><img src="logos/coffee.webp" alt="" style="border-radius:8px"><div><b>قهوة مختصة مجانية</b>انضافت لمحفظتك</div></div><div class="mut">ألبوم Versus: ${vsCnt()}/8</div><button class="btn" data-th="play" style="margin-top:12px">كمّل اللعب</button><button class="btn ghost" data-th="album" style="margin-top:10px">افتح الألبوم</button>`),1200)}
