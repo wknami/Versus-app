@@ -355,6 +355,17 @@ nav button[aria-current=page] svg{color:var(--y)}
 .note{font-size:12px;color:var(--mut);text-align:center;margin-top:14px}
 .toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:var(--y);color:#000;font-weight:700;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9;white-space:nowrap}
 .toast.on{display:block;animation:in .2s}
+
+/* sponsor lobby (Maestro-style) */
+.spPlay{display:flex;flex-direction:column;flex:1;min-height:0}.spPlay[hidden],.spLobby[hidden],.thsw[hidden]{display:none!important}
+.spgn{background:linear-gradient(135deg,var(--sc) 0%,#0b1124 58%,#162055)!important;display:block;width:100%;text-align:start}
+.spgn .gnh .m{width:22px;height:22px;border-radius:6px;background:var(--sl,#fff);object-fit:contain}
+.spgn .gnt{font-style:normal;direction:rtl;font-size:26px}
+.sphero{background:linear-gradient(120deg,var(--sc),#162055 55%,#0b1124)!important}
+.games.one{grid-template-columns:1fr}.games.one .game{min-height:0;flex-direction:row;align-items:center;gap:12px}.games.one .game .ic{flex:none}
+.game .ic.em{font-size:30px}
+.sponsor.sps{color:#fff}.sponsor.sps img{width:44px;height:44px;border-radius:12px;object-fit:contain;background:var(--sl,#fff)}
+.sponsor.sps span{color:#ffffffcc}
 </style>
 </head>
 <body>
@@ -568,49 +579,70 @@ nav button[aria-current=page] svg{color:var(--y)}
 
 <!-- starbucks cups -->
 <section class="screen" id="s-th">
-<div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#fff;color:#c8102e"><img src="logos/tims_wm.webp" alt="Tim Hortons" style="height:16px;width:auto">× Versus</span></div>
+<div class="spLobby" id="lb-th"></div>
+<div class="spPlay" hidden>
+<div class="top"><button class="pill" data-splb="th">‹ رجوع</button><span class="pill" style="background:#fff;color:#c8102e"><img src="logos/tims_wm.webp" alt="Tim Hortons" style="height:16px;width:auto">× Versus</span></div>
 <div class="thbar"><span>السلسلة <b class="thStk">0</b>/4</span><div class="streak" id="thStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
-<div class="thsw" role="group" aria-label="اختر اللعبة"><button data-thg="games/tims.html?v=5" aria-pressed="true">باريستا طاير</button><button data-thg="games/stack.html?v=5" aria-pressed="false">ترتيب الأكواب</button><button data-thg="games/timer.html?v=5" aria-pressed="false">٥ ثواني</button></div>
-<iframe id="thFrame" title="لعبة تيم هورتنز" src="games/tims.html?v=5" loading="lazy"></iframe>
+<div class="thsw" hidden role="group" aria-label="اختر اللعبة"><button data-thg="games/tims.html?v=5" aria-pressed="true">باريستا طاير</button><button data-thg="games/stack.html?v=5" aria-pressed="false">ترتيب الأكواب</button><button data-thg="games/timer.html?v=5" aria-pressed="false">٥ ثواني</button></div>
+<iframe id="thFrame" title="لعبة تيم هورتنز" src="about:blank" data-src="games/tims.html?v=5" loading="lazy"></iframe>
+</div>
 </section>
 
 <section class="screen" id="s-mcd">
-<div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#da291c;color:#fff"><img src="logos/mcd.webp" alt="" style="width:20px;height:20px;border-radius:5px">ماكدونالدز × Versus</span></div>
+<div class="spLobby" id="lb-mcd"></div>
+<div class="spPlay" hidden>
+<div class="top"><button class="pill" data-splb="mcd">‹ رجوع</button><span class="pill" style="background:#da291c;color:#fff"><img src="logos/mcd.webp" alt="" style="width:20px;height:20px;border-radius:5px">ماكدونالدز × Versus</span></div>
 <div class="mcbar"><span>السلسلة <b class="mcStk">0</b>/4</span><div class="streak" id="mcStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
-<iframe id="mcFrame" title="٥ ثواني بيبسي" src="games/pepsi.html?v=5" loading="lazy"></iframe>
+<iframe id="mcFrame" title="٥ ثواني بيبسي" src="about:blank" data-src="games/pepsi.html?v=5" loading="lazy"></iframe>
+</div>
 </section>
 
 <section class="screen" id="s-nj">
-<div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#39c1cb;color:#fff"><img src="logos/ninja.webp" alt="" style="width:20px;height:20px;border-radius:5px">نينجا × Versus</span></div>
+<div class="spLobby" id="lb-nj"></div>
+<div class="spPlay" hidden>
+<div class="top"><button class="pill" data-splb="nj">‹ رجوع</button><span class="pill" style="background:#39c1cb;color:#fff"><img src="logos/ninja.webp" alt="" style="width:20px;height:20px;border-radius:5px">نينجا × Versus</span></div>
 <div class="njbar"><span>السلسلة <b class="njStk">0</b>/4</span><div class="streak" id="njStk"></div><button class="pill" data-alb="nj" style="font-size:12px">ألبوم نينجا <b class="njCnt">0</b>/10</button></div>
-<div class="thsw njsw" role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-njg="games/ninja.html?v=5" aria-pressed="true">جهّز الطلب</button><button data-njg="games/captain.html?v=5" aria-pressed="false">الكابتن</button><button data-njg="games/duel.html?v=5" aria-pressed="false">مبارزة النينجا</button><button data-njg="games/bag.html?v=5" aria-pressed="false">عبّي الكيس</button></div>
-<iframe id="njFrame" title="لعبة نينجا" src="games/ninja.html?v=5" loading="lazy"></iframe>
+<div class="thsw njsw" hidden role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-njg="games/ninja.html?v=5" aria-pressed="true">جهّز الطلب</button><button data-njg="games/captain.html?v=5" aria-pressed="false">الكابتن</button><button data-njg="games/duel.html?v=5" aria-pressed="false">مبارزة النينجا</button><button data-njg="games/bag.html?v=5" aria-pressed="false">عبّي الكيس</button></div>
+<iframe id="njFrame" title="لعبة نينجا" src="about:blank" data-src="games/ninja.html?v=5" loading="lazy"></iframe>
+</div>
 </section>
 
 <section class="screen" id="s-nn">
-<div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#2f4a9d;color:#feee00"><img src="logos/noon.webp" alt="" style="width:20px;height:20px;border-radius:5px">نون سوبر مول × Versus</span></div>
+<div class="spLobby" id="lb-nn"></div>
+<div class="spPlay" hidden>
+<div class="top"><button class="pill" data-splb="nn">‹ رجوع</button><span class="pill" style="background:#2f4a9d;color:#feee00"><img src="logos/noon.webp" alt="" style="width:20px;height:20px;border-radius:5px">نون سوبر مول × Versus</span></div>
 <div class="nnbar"><span>السلسلة <b class="nnStk">0</b>/4</span><div class="streak" id="nnStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
-<div class="thsw nnsw" role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-nng="games/noon.html?v=5" aria-pressed="true">سباق المشتريات</button><button data-nng="games/fight.html?v=5" aria-pressed="false">قتال الشوارع</button></div>
-<iframe id="nnFrame" title="سباق قائمة المشتريات" src="games/noon.html?v=5" loading="lazy"></iframe>
+<div class="thsw nnsw" hidden role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-nng="games/noon.html?v=5" aria-pressed="true">سباق المشتريات</button><button data-nng="games/fight.html?v=5" aria-pressed="false">قتال الشوارع</button></div>
+<iframe id="nnFrame" title="سباق قائمة المشتريات" src="about:blank" data-src="games/noon.html?v=5" loading="lazy"></iframe>
+</div>
 </section>
 
 <section class="screen" id="s-tca">
-<div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#a0785a;color:#fff"><img src="logos/coffee.webp" alt="" style="width:20px;height:20px;border-radius:5px">عنوان القهوة × Versus</span></div>
+<div class="spLobby" id="lb-tca"></div>
+<div class="spPlay" hidden>
+<div class="top"><button class="pill" data-splb="tca">‹ رجوع</button><span class="pill" style="background:#a0785a;color:#fff"><img src="logos/coffee.webp" alt="" style="width:20px;height:20px;border-radius:5px">عنوان القهوة × Versus</span></div>
 <div class="cabar"><span>السلسلة <b class="caStk">0</b>/4</span><div class="streak" id="caStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
-<div class="thsw casw" role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-cag="games/coffee.html?v=5" aria-pressed="true">٥ ثواني</button><button data-cag="games/roofs.html?v=6" aria-pressed="false">القفز فوق الأسطح</button></div>
-<iframe id="caFrame" title="لعبة عنوان القهوة" src="games/coffee.html?v=5" loading="lazy"></iframe>
+<div class="thsw casw" hidden role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-cag="games/coffee.html?v=5" aria-pressed="true">٥ ثواني</button><button data-cag="games/roofs.html?v=6" aria-pressed="false">القفز فوق الأسطح</button></div>
+<iframe id="caFrame" title="لعبة عنوان القهوة" src="about:blank" data-src="games/coffee.html?v=5" loading="lazy"></iframe>
+</div>
 </section>
 
 <section class="screen" id="s-dk">
-<div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill" style="background:#ef6a00;color:#fff"><img src="logos/dunkin.webp" alt="" style="width:20px;height:20px;border-radius:5px">دانكن × Versus</span></div>
+<div class="spLobby" id="lb-dk"></div>
+<div class="spPlay" hidden>
+<div class="top"><button class="pill" data-splb="dk">‹ رجوع</button><span class="pill" style="background:#ef6a00;color:#fff"><img src="logos/dunkin.webp" alt="" style="width:20px;height:20px;border-radius:5px">دانكن × Versus</span></div>
 <div class="cabar dkbar"><span>السلسلة <b class="dkStk">0</b>/10</span><div class="streak" id="dkStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
-<iframe id="dkFrame" title="أسئلة كروية · دانكن" src="games/quiz.html?v=6" loading="lazy"></iframe>
+<iframe id="dkFrame" title="أسئلة كروية · دانكن" src="about:blank" data-src="games/quiz.html?v=6" loading="lazy"></iframe>
+</div>
 </section>
 
 <section class="screen" id="s-sb">
-<div class="top"><button class="pill" data-go="hub">رجوع</button><span class="pill"><img src="logos/sbux.webp" alt="" style="width:20px;height:20px;border-radius:50%;background:#fff">ستاربكس × Versus</span></div>
-<div class="thsw sbsw" role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-sbg="games/cups.html?v=5" aria-pressed="true">تحدي الأكواب</button><button data-sbg="games/delivery.html?v=5" aria-pressed="false">توصيل الطلب</button></div>
-<iframe id="sbFrame" title="لعبة ستاربكس" src="games/cups.html?v=5" loading="lazy"></iframe>
+<div class="spLobby" id="lb-sb"></div>
+<div class="spPlay" hidden>
+<div class="top"><button class="pill" data-splb="sb">‹ رجوع</button><span class="pill"><img src="logos/sbux.webp" alt="" style="width:20px;height:20px;border-radius:50%;background:#fff">ستاربكس × Versus</span></div>
+<div class="thsw sbsw" hidden role="group" aria-label="اختر اللعبة" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-sbg="games/cups.html?v=5" aria-pressed="true">تحدي الأكواب</button><button data-sbg="games/delivery.html?v=5" aria-pressed="false">توصيل الطلب</button></div>
+<iframe id="sbFrame" title="لعبة ستاربكس" src="about:blank" data-src="games/cups.html?v=5" loading="lazy"></iframe>
+</div>
 </section>
 
 <!-- aani dani -->
@@ -743,6 +775,7 @@ function go(id){
   if(id=='nj')renderNj();
   if(id=='nn')renderNn();
   if(id=='album')renderAlbum();
+  if(SPX[id])spLobby(id);
   if(id=='admin')renderAdmin();
   if(id=='wallet')renderWallet();
   if(id=='rank')renderRank('all');
@@ -765,6 +798,61 @@ function scanDone(){const c=$('#cam'),code=(S.sp=='ad'?'VS-AD-':S.sp=='th'?'VS-T
   later(()=>{const ad=S.sp=='ad',th=S.sp=='th',nm=ad?'آني وداني':th?'تيم هورتنز':'مايسترو';if(S.registered){S.bal+=5;S.hist.unshift(['كرت دخول من '+nm,'+5']);save();sync();toast('دخلت تحدي '+nm+' · +٥ نقاط');go(ad?'ad':th?'th':'home')}else go('reg')},1300)}
 $('#scanBtn').onclick=()=>{$('#scanBtn').disabled=true;later(scanDone,1500)};
 $('#camIn').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=$('#camShot');im.src=URL.createObjectURL(f);im.hidden=false;later(scanDone,1500)};
+
+/* ===== sponsor lobby: every sponsor page follows the Maestro home layout ===== */
+const SPX={
+ th:{n:'تيم هورتنز',lg:'logos/tims.webp',sl:'#fff',sc:'#8a0c20',t:'Tims Coffee Challenge',p:'٤ انتصارات ورا بعض = <b>قهوة مجانية</b> + كرت Versus',k:'thStreak',need:4,rw:'قهوة مجانية من تيم هورتنز',
+  g:[['games/tims.html','باريستا طاير','☕','وصّل الطلب بين أبراج الأكواب'],['games/stack.html','ترتيب الأكواب','🥤','رتّب الأوراق بالترتيب السري'],['games/timer.html','٥ ثواني','⏱️','وقّف الإسبريسو عند 5.00 ثانية']]},
+ mcd:{n:'ماكدونالدز',lg:'logos/mcd.webp',sl:'#da291c',sc:'#9b1a10',t:'McDonald\u2019s × Pepsi',p:'٤ انتصارات ورا بعض = <b>وجبة مجانية</b> + كرت Versus',k:'mcStreak',need:4,rw:'وجبة مجانية من ماكدونالدز',
+  g:[['games/pepsi.html','٥ ثواني · بيبسي','🥤','املأ كوب البيبسي ووقّفه عند 5.00 ثانية بالضبط']]},
+ nj:{n:'نينجا',lg:'logos/ninja.webp',sl:'#39c1cb',sc:'#147880',t:'Ninja Challenge',p:'كمّل الألبوم واربح <b>5,000</b> ريال رصيد نينجا',k:'njStreak',need:4,rw:'كوبون ٥٠ ريال من نينجا',alb:'nj',
+  g:[['games/ninja.html','جهّز الطلب','🛒','جهّز طلب العميل قبل خصمك'],['games/captain.html','الكابتن','🛵','وصّل كل الطلبات للبيوت'],['games/duel.html','مبارزة النينجا','🥷','ارمِ نجومك وتفادى نجومه'],['games/bag.html','عبّي الكيس','🛍️','عبّي الكيس وابعد عن المنتجات الخربانة']]},
+ nn:{n:'نون سوبر مول',lg:'logos/noon.webp',sl:'#feee00',sc:'#2f4a9d',t:'noon Super Mall',p:'٤ انتصارات ورا بعض = <b>قسيمة ١٠٠ ريال</b> + كرت Versus',k:'nnStreak',need:4,rw:'قسيمة ١٠٠ ريال من نون',
+  g:[['games/noon.html','سباق المشتريات','🛒','اجمع قائمتك ووصل الكاشير أول'],['games/fight.html','قتال الشوارع','🥊','لكمة، ركلة، دفاع، والأقوى يفوز']]},
+ tca:{n:'عنوان القهوة',lg:'logos/coffee.webp',sl:'#fff',sc:'#7a563c',t:'The Coffee Address',p:'٤ انتصارات ورا بعض = <b>قهوة مختصة مجانية</b> + كرت Versus',k:'caStreak',need:4,rw:'قهوة مختصة مجانية من عنوان القهوة',
+  g:[['games/coffee.html','٥ ثواني','⏱️','استخلص الإسبريسو بـ 5.00 ثانية بالضبط'],['games/roofs.html','القفز فوق الأسطح','🏙️','وصّل القهوة من سطح لسطح']]},
+ dk:{n:'دانكن',lg:'logos/dunkin.webp',sl:'#fff',sc:'#c45500',t:'Dunkin\u2019 Football Quiz',p:'١٠ انتصارات ورا بعض = <b>شهر قهوة مجاناً</b> + كرت Versus',k:'dkStreak',need:10,rw:'شهر قهوة مجاناً من دانكن',
+  g:[['games/quiz.html','أسئلة كروية','⚽','جاوب صح وأسرع من خصمك']]},
+ sb:{n:'ستاربكس',lg:'logos/sbux.webp',sl:'#fff',sc:'#00704a',t:'Starbucks Challenge',p:'٣ انتصارات = <b>مشروب مجاني</b>',need:3,rw:'مشروب مجاني من ستاربكس',
+  g:[['games/cups.html','تحدي الأكواب','🥤','وين الكورة؟ تابع الكوب الصح'],['games/delivery.html','توصيل الطلب','🛵','وصّل القهوة للعميل قبل خصمك']]}
+};
+const spNames=[['خالد','b'],['نوف','r'],['سارة','r'],['فيصل','b'],['عبدالله','b'],['لمى','r'],['ريم','r'],['تركي','b'],['هيا','r'],['ماجد','b']];
+function spFrame(x){return $('#s-'+x+' iframe')}
+function spUrl(x,f){const sw=$$('#s-'+x+' .thsw button').map(b=>Object.values(b.dataset)[0]).find(u=>u&&u.split('?')[0]==f);if(sw)return sw;const d=spFrame(x).dataset.src||'';return d.split('?')[0]==f?d:f}
+function spLobby(x){const c=SPX[x],sec=$('#s-'+x),lb=$('#lb-'+x),pl=sec.querySelector('.spPlay');
+ const fr=spFrame(x);if(fr&&fr.getAttribute('src')!='about:blank')fr.src='about:blank';
+ pl.hidden=true;lb.hidden=false;$('#nav').classList.add('on');
+ const k=c.k?Math.min(S[c.k]||0,c.need):0,left=c.need-k;
+ const ac=c.alb=='nj'?[njCnt(),10,'ألبوم نينجا']:[vsCnt(),8,'ألبوم Versus'];
+ const sty=`--sc:${c.sc};--sl:${c.sl}`;
+ const seed=x.length+x.charCodeAt(0);const lv=[0,1,2].map(i=>{const a=spNames[(seed+i*3)%spNames.length],b=spNames[(seed+i*3+1)%spNames.length];return [a[0],a[1],b[0],a[1]=='b'?'r':'b',c.g[i%c.g.length][1]]});
+ lb.innerHTML=`<div class="top"><button class="pill" data-go="hub">‹ التحديات</button><button class="pill" data-go="wallet"><span class="dot"></span><span class="balTxt">${S.bal}</span> نقطة</button></div>
+<button class="gn spgn" style="${sty}" ${c.alb?`data-alb="${c.alb}"`:'data-go="album"'}>
+<div class="gnh"><img src="${FACE}" alt="">Versus <span>×</span> <img class="m" src="${c.lg}" alt="">${esc(c.n)}</div>
+<div class="gnt">${c.t}</div>
+<div class="gns">${c.p}</div>
+<div class="gnrow"><span>${ac[2]} <b>${ac[0]}</b>/${ac[1]}</span><span class="mut" style="color:#cfd7ff">${c.g.length>1?c.g.length+' ألعاب':'لعبة وحدة'} · ١ ضد ١</span></div>
+<div class="meter"><i style="width:${Math.round(ac[0]/ac[1]*100)}%"></i></div>
+</button>
+<div class="hero sphero" style="${sty}">
+<div class="row"><div><div class="mut" style="color:#cfd7ff">هلا <span class="pname">${esc(S.name)}</span></div><div style="font-weight:900;font-size:20px">سلسلة الانتصارات</div></div><div class="big">${c.k?k+'/'+c.need:'🏆'}</div></div>
+<div class="streak">${Array.from({length:c.need},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div>
+<div class="mut" style="color:#cfd7ff">${!c.k?c.need+' انتصارات ورا بعض وتاخذ '+c.rw:left<=0?'كمّلت السلسلة! جائزتك في المحفظة':(left==1?'فوز واحد':(left==2?'فوزين':left+' انتصارات'))+' وتاخذ '+c.rw}</div>
+</div>
+<h3>التحديات</h3>
+<div class="games${c.g.length==1?' one':''}">${c.g.map((g,i)=>`<button class="game" data-spg="${x}:${i}"><span class="tag">${i==0?'متاح':'جديد'}</span><span class="ic em" style="background:${c.sc}33">${g[2]}</span><span style="display:flex;flex-direction:column;gap:4px"><b>${esc(g[1])}</b><span class="mut">${esc(g[3])}</span></span></button>`).join('')}</div>
+<h3>مواجهات شغالة الحين</h3>
+<div class="live">${lv.map(d=>`<div class="lv"><span class="av ${d[1]}">${esc(d[0][0])}</span>${esc(d[0])} <span class="vs">VS</span> ${esc(d[2])}<span class="av ${d[3]}">${esc(d[2][0])}</span><span class="g">${esc(d[4])}</span></div>`).join('')}</div>
+<div class="sponsor sps" style="margin-top:16px;background:linear-gradient(120deg,${c.sc},#162055);${sty}"><img src="${c.lg}" alt=""><div><b>جائزة الأسبوع من ${esc(c.n)}</b><span>أعلى ١٠ لاعبين يدخلون حلقة الاستوديو</span></div></div>`;
+}
+function spPlay(x,i){const c=SPX[x],sec=$('#s-'+x),g=c.g[i];const u=spUrl(x,g[0]);
+ sec.querySelector('.spLobby').hidden=true;sec.querySelector('.spPlay').hidden=false;$('#nav').classList.remove('on');
+ $$('#s-'+x+' .thsw button').forEach(b=>b.setAttribute('aria-pressed',Object.values(b.dataset)[0]==u));
+ const f=spFrame(x);f.src=u;sec.scrollTop=0}
+document.addEventListener('click',e=>{const lg=e.target.closest('.spLobby [data-go]');if(lg){go(lg.dataset.go);return}
+ const t=e.target.closest('[data-spg]');if(t){const [x,i]=t.dataset.spg.split(':');spPlay(x,+i);return}
+ const b=e.target.closest('[data-splb]');if(b){const x=b.dataset.splb;({th:renderTh,mcd:renderMc,nj:renderNj,nn:renderNn,tca:renderCa,dk:renderDk}[x]||(()=>{}))();spLobby(x)}});
+
 $$('[data-hub]').forEach(b=>b.onclick=()=>{const h=b.dataset.hub;if(h=='soon')return toast('تحدي '+b.dataset.n+' قريباً');if(h=='sb')return go('sb');if(h=='tca')return go('tca');if(h=='dk')return go('dk');if(h=='mcd')return go('mcd');if(h=='nj')return go('nj');if(h=='nn')return go('nn');S.sp=h=='ad'?'ad':h=='th'?'th':'m';go('scan')});
 /* highlights (stories) */
 const HL=[{k:'maestro',n:'مايسترو',lg:MA,cv:'stories/maestro-1.jpg',st:[{v:'stories/maestro-1.mp4?v=1',p:'stories/maestro-1.jpg'},{v:'stories/maestro-2.mp4?v=1',p:'stories/maestro-2.jpg'}]},{k:'dunkin',n:'دانكن',lg:'logos/dunkin.webp',st:[{v:'stories/dunkin-1.mp4?v=1',p:'stories/dunkin-1.jpg'}]}];
