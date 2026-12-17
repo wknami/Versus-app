@@ -33,6 +33,7 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch
 #dirs button,.pri,.alt{font:inherit;font-weight:900;font-size:17px;border:3px solid #000;box-shadow:0 4px 0 #000;min-height:52px;cursor:pointer;color:#fff}
 #dirs button{background:#2f7cf6}
 #dirs button:active,.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+#hint{position:absolute;top:10px;left:10px;right:10px;z-index:3;text-align:center;font:900 clamp(18px,5.4vw,24px)/1.35 Cairo,sans-serif;color:#fff;padding:8px 10px;border:3px solid #000;box-shadow:4px 4px 0 #000;animation:hp 1s steps(2) infinite}#hint[hidden]{display:none}@keyframes hp{50%{transform:scale(1.03)}}
 #rule{text-align:center;font-size:11px;opacity:.75}
 #rule img{height:14px;vertical-align:middle;background:#fff;padding:1px 4px;margin-inline-start:4px}
 #ov{position:absolute;inset:0;background:#05031099;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
@@ -89,7 +90,7 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch
     <div class="mid"><div class="score"><span class="r" id="so">0</span> - <span class="b" id="sm">0</span></div><button id="mute" aria-label="الموسيقى">♪ ON</button></div>
     <div class="side op"><div class="nm" id="on">الخصم</div><div class="kk" id="ko"></div></div>
   </header>
-  <div id="stage"><canvas id="cv" width="192" height="240" aria-label="ملعب ضربات الجزاء"></canvas></div>
+  <div id="stage"><div id="hint" hidden></div><canvas id="cv" width="192" height="240" aria-label="ملعب ضربات الجزاء"></canvas></div>
   <div id="ctl">
     <div id="tip">جاهز؟</div>
     <div id="dirs" hidden><button data-d="0" aria-label="اقفز يسار">⬅︎ يسار</button><button data-d="1" aria-label="اثبت بالوسط">⬆︎ وسط</button><button data-d="2" aria-label="اقفز يمين">يمين ➡︎</button></div>
@@ -162,8 +163,12 @@ function drawBG(){
  R(GL-3,GT-3,3,GB-GT+3,'#fff');R(GR,GT-3,3,GB-GT+3,'#fff');R(GL-3,GT-3,GR-GL+6,3,'#fff');
  R(GL-3,GT-3,1,GB-GT+3,'#bbb');R(GL-3,GB,GR-GL+6,1,'#e8ffe8');
 }
-function zones(){if(!scene.aim)return;for(let c=0;c<3;c++)for(let r=0;r<2;r++){const x=GL+c*40,y=GT+r*24,h=scene.hover&&scene.hover[0]==c&&scene.hover[1]==r;g.strokeStyle=h?'#ffd23f':'#ffffff90';g.lineWidth=1;g.setLineDash([2,2]);g.strokeRect(x+1.5,y+1.5,37,21);g.setLineDash([]);if(h){g.fillStyle='#ffd23f40';g.fillRect(x+2,y+2,36,20)}
- if((T*2|0)%2==0&&!h){R(x+19,y+11,2,2,'#ffd23f')}}}
+function zones(){if(!scene.aim)return;const kp=scene.kShirt==='#2f7cf6',col=kp?'#ec3b47':'#ffd23f',pul=Math.sin(T*6)>0;
+ for(let c=0;c<3;c++)for(let r=0;r<2;r++){const cx=COLX[c],cy=ROWY[r],h=scene.hover&&scene.hover[0]==c&&scene.hover[1]==r,rad=h?7:(pul?6:5);
+  g.fillStyle='#000';g.beginPath();g.arc(cx,cy+1,rad+1.5,0,7);g.fill();
+  g.fillStyle=h?'#fff':col;g.beginPath();g.arc(cx,cy,rad+1,0,7);g.fill();
+  g.fillStyle=h?col:'#fff';g.beginPath();g.arc(cx,cy,rad-2.5,0,7);g.fill();
+  g.fillStyle=h?'#fff':col;g.beginPath();g.arc(cx,cy,2,0,7);g.fill()}}
 function person(x,y,shirt,dir,pose){ // y = feet
  const sk='#f0c39a',sh=shirt,dk='#000';
  if(pose==='dive'){g.save();g.translate(x,y-10);g.rotate(dir*1.25);
@@ -177,7 +182,7 @@ function shooter(x,y,shirt,run){const l=run?(Math.sin(T*20)>0?2:-2):0;
  R(x-3,y-26,6,6,'#3a2414');R(x-5,y-20,10,10,shirt);R(x-5,y-20,10,1,'#fff5');R(x-7,y-19,2,8,shirt);R(x+5,y-19,2,8,shirt);R(x-4,y-10,8,4,'#111');R(x-4,y-6+l,3,6,'#f0c39a');R(x+1,y-6-l,3,6,'#f0c39a');
  g.fillStyle='#fff';g.font='6px "Press Start 2P",monospace';g.textAlign='center';g.fillText('10',x,y-12)}
 function ball(x,y,r){g.fillStyle='#000';g.beginPath();g.arc(x|0,(y|0)+1,r+.6,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x|0,y|0,r,0,7);g.fill();R(x-1,y-1,Math.max(1,r*.6),Math.max(1,r*.6),'#222')}
-function meter(){const m=scene.meter;if(!m)return;const x=24,y=222,w=144,h=9;R(x-2,y-2,w+4,h+4,'#000');R(x,y,w,h,'#5a1f2a');const gw=w*m.green*2;R(x+w/2-gw/2,y,gw,h,'#2f9a3e');R(x+w/2-w*.05,y,w*.1,h,'#ffd23f');
+function meter(){const m=scene.meter;if(!m)return;const x=24,y=222,w=144,h=9;R(x-2,y-2,w+4,h+4,'#000');R(x,y,w,h,'#5a1f2a');const gw=w*m.green*2;R(x+w/2-gw/2,y,gw,h,'#2f9a3e');if(!m.noY)R(x+w/2-w*.05,y,w*.1,h,'#ffd23f');
  const px=x+m.v*w;R(px-1,y-4,3,h+8,'#fff');R(px-2,y-5,5,2,'#fff')}
 function banner(){const b=scene.banner;if(!b)return;const a=Math.min(1,(performance.now()-b.t)/180);g.fillStyle='#000c';g.fillRect(0,150,W,30*a);g.fillStyle=b.c;g.font='14px "Press Start 2P",monospace';g.textAlign='center';g.fillText(b.s,W/2,171);}
 const scene={aim:false,hover:null,meter:null,cheer:false,banner:null,kp:{x:96,dir:0,pose:'ready',y:GB,col:1},kShirt:'#ec3b47',sShirt:'#2f7cf6',sx:108,sy:222,run:false,b:{x:SPOT.x,y:SPOT.y-2,r:4}};
@@ -217,41 +222,37 @@ function hud(){const k=(arr)=>{const n=Math.max(5,arr.length);let h='';for(let i
  $('#km').innerHTML=k(S?S.me:[]);$('#ko').innerHTML=k(S?S.op:[]);$('#sm').textContent=S?S.me.filter(x=>x).length:0;$('#so').textContent=S?S.op.filter(x=>x).length:0}
 const tip=t=>$('#tip').innerHTML=t;
 
-async function myShot(){resetScene(true);tip('سدّد! اختر مكان التسديدة في المرمى 🎯');scene.aim=true;sfx.whistle();
+function hint(t,c){const h=$('#hint');h.innerHTML=t;h.style.background=c;h.hidden=!t}
+async function myShot(){resetScene(true);sfx.whistle();scene.aim=true;
+ hint('⚽ دورك تسدد','#2f7cf6');tip('١) اضغط على نقطة في المرمى');
  const z=await ask_('aim');scene.aim=false;sfx.tick();
- const high=z[1]===0,corner=high&&z[0]!==1,sd=Math.max(0,S.me.length-5);
- const green=high?.17:.27,spd=(1.15+sd*.12)*(high?1.2:1);
- tip(high?'الزاوية العالية خطيرة: وقّف المؤشر بالأخضر، وبالأصفر ما تنصد':'وقّف المؤشر بالمنطقة الخضرا');
- scene.meter={v:0,green};const t0=performance.now();let run=true;
+ const high=z[1]===0,sd=Math.max(0,S.me.length-5),green=high?.18:.27,spd=(1.1+sd*.1)*(high?1.15:1);
+ tip('٢) وقّف المؤشر على الأخضر'+(high?' (العالية أصعب)':''));
+ scene.meter={v:0,green,noY:1};const t0=performance.now();let run=true;
  (function mv(){if(!run)return;const t=(performance.now()-t0)/1000*spd;scene.meter.v=Math.abs((t%2)-1);requestAnimationFrame(mv)})();
- await ask_('meter');run=false;const v=scene.meter.v,off=Math.abs(v-.5);await wait(250);scene.meter=null;
- const onT=off<=green,perfect=corner&&off<=.05;
- // keeper AI guess, slightly biased to your favourite column
- const hist=S.myCols;let kc=rnd()*3|0;if(hist.length>=2&&rnd()<.3){const f=[0,1,2].map(c=>hist.filter(x=>x===c).length);kc=f.indexOf(Math.max(...f))}
- if(rnd()<.18)kc=1;
- S.myCols.push(z[0]);
- return shotAnim({z,onT,perfect,kc,err:v<.5?-1:1,mine:true})}
+ await ask_('meter');run=false;const off=Math.abs(scene.meter.v-.5),err=scene.meter.v<.5?-1:1;await wait(250);scene.meter=null;hint('');
+ const onT=off<=green;
+ let k=[rnd()*3|0,rnd()*2|0];const h=S.myCols;if(h.length>=3&&rnd()<.25){const c={};h.forEach(x=>c[x]=(c[x]||0)+1);k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0].split(',').map(Number)}
+ S.myCols.push(z.join(','));
+ return shotAnim({z,kc:k[0],kr:k[1],onT,err,mine:true})}
 
-async function opShot(){resetScene(false);$('#dirs').hidden=false;sfx.whistle();
- const sd=Math.max(0,S.op.length-5),lim=Math.max(1.6,3-sd*.25);
- // AI picks zone; tends to corners
- const r=rnd(),zc=r<.42?0:r<.84?2:1,zr=rnd()<.55?1:0,z=[zc,zr];const high=zr===0;
- const onT=rnd()>(high?.16:.07),perfect=high&&zc!==1&&onT&&rnd()<.22;
- let left=lim;tip(`احرس! اختر جهة القفز · <span class="pi">${left.toFixed(1)}</span>`);
- const t0=performance.now();let timer=setInterval(()=>{left=Math.max(0,lim-(performance.now()-t0)/1000);tip(`احرس! اختر جهة القفز · <span class="pi">${left.toFixed(1)}</span>`)},100);
- const d=await Promise.race([ask_('dir'),wait(lim*1000).then(()=>1)]);pend=null;clearInterval(timer);$('#dirs').hidden=true;
- tip(d===1?'ثبتّ بالوسط':d===0?'قفزت يسار':'قفزت يمين');
- return shotAnim({z,onT,perfect,kc:d,err:rnd()<.5?-1:1,mine:false})}
+async function opShot(){resetScene(false);sfx.whistle();scene.aim=true;
+ const z=[rnd()*3|0,rnd()*2|0],lim=4;let left=lim;
+ const kt=()=>tip(`اضغط النقطة اللي تبي تصدها · <span class="pi">${left.toFixed(1)}</span>`);hint('🧤 دورك تصد','#ec3b47');kt();
+ const t0=performance.now();let timer=setInterval(()=>{left=Math.max(0,lim-(performance.now()-t0)/1000);kt()},100);
+ const k=await Promise.race([ask_('aim'),wait(lim*1000).then(()=>[1,1])]);pend=null;clearInterval(timer);scene.aim=false;hint('');
+ tip('قفزت!');
+ return shotAnim({z,kc:k[0],kr:k[1],mine:false})}
 
-async function shotAnim(o){const {z,onT,perfect,kc}=o;
+async function shotAnim(o){const {z,kc}=o,onT=o.onT!==false,perfect=false;
  // run-up
  scene.run=true;await tween(500,p=>{scene.sx=108-8*p;scene.sy=222-14*p});scene.run=false;sfx.kick();
  // target
  let tx=COLX[z[0]]+(rnd()*10-5),ty=ROWY[z[1]]+(rnd()*6-3);let out=null;
  if(!onT){if(z[1]===0&&rnd()<.6){ty=GT-14;out='over'}else{tx=z[0]===1?(o.err<0?GL-14:GR+14):(z[0]===0?GL-14:GR+14);out='wide'}if(rnd()<.25){out='post';tx=z[0]===0?GL-1:z[0]===2?GR+1:tx;ty=out&&z[1]===0?GT-2:ty}}
- const saved=onT&&!perfect&&kc===z[0];
+ const saved=onT&&kc===z[0]&&o.kr===z[1];
  // keeper dive
- const kx=COLX[kc],dir=kc===0?-1:kc===2?1:0,hy=z[1]===0&&kc===z[0]?-10:0;
+ const kx=COLX[kc],dir=kc===0?-1:kc===2?1:0,hy=o.kr===0?-12:0;
  const bx0=scene.b.x,by0=scene.b.y;
  const dur=onT?420:480;
  const kp=tween(260,p=>{scene.kp.x=96+(kx-96)*ease(p);if(dir){scene.kp.pose='dive';scene.kp.dir=dir*ease(p);scene.kp.y=GB+hy*Math.sin(p*Math.PI/2)-4*Math.sin(p*Math.PI)}else{scene.kp.pose=hy?'dive':'stand';scene.kp.dir=0;scene.kp.y=GB+hy*p}});
@@ -259,9 +260,9 @@ async function shotAnim(o){const {z,onT,perfect,kc}=o;
  await tween(dur,p=>{const e=p;scene.b.x=bx0+(ex-bx0)*e;scene.b.y=by0+(ey-by0)*e-Math.sin(p*Math.PI)*(z[1]===0?14:6);scene.b.r=4-1.6*p});
  await kp;
  let res;
- if(saved){sfx.save();res=0;const rx=ex+(rnd()<.5?-30:30);await tween(380,p=>{scene.b.x=ex+(rx-ex)*p;scene.b.y=ey+30*p;scene.b.r=2.4+1*p});scene.banner={s:'SAVED!',c:o.mine?'#ff9aa2':'#8fb8ff',t:performance.now()};tip(o.mine?'الحارس صدّها!':'صدّيتها! 🧤')}
+ if(saved){sfx.save();res=0;const rx=ex+(rnd()<.5?-30:30);await tween(380,p=>{scene.b.x=ex+(rx-ex)*p;scene.b.y=ey+30*p;scene.b.r=2.4+1*p});scene.banner={s:'SAVED!',c:o.mine?'#ff9aa2':'#8fb8ff',t:performance.now()};tip(o.mine?'الحارس اختار نفس نقطتك وصدّها!':'صدّيتها! 🧤 اخترت نفس النقطة')}
  else if(!onT){out==='post'?sfx.post():sfx.miss();res=0;scene.banner={s:out==='post'?'POST!':out==='over'?'OVER!':'WIDE!',c:'#ffd23f',t:performance.now()};tip(o.mine?(out==='post'?'ضربت القائم!':out==='over'?'طلعت فوق العارضة':'طلعت برا المرمى'):(out==='post'?'الخصم ضرب القائم!':'الخصم ضيّعها!'))}
- else{sfx.goal();res=1;scene.b.inNet=true;scene.cheer=o.mine;await tween(200,p=>{scene.b.y=ey-2*p});scene.banner={s:'GOAL!',c:o.mine?'#8fb8ff':'#ff9aa2',t:performance.now()};tip(o.mine?(perfect?'في الزاوية! ما لها حل 🔥':'قوووول! ⚽'):'الخصم سجّل')}
+ else{sfx.goal();res=1;scene.b.inNet=true;scene.cheer=o.mine;await tween(200,p=>{scene.b.y=ey-2*p});scene.banner={s:'GOAL!',c:o.mine?'#8fb8ff':'#ff9aa2',t:performance.now()};tip(o.mine?'قوووول! ⚽ الحارس راح لنقطة ثانية':'الخصم سجّل، اخترت نقطة ثانية')}
  buzz(res?(o.mine?40:[30,30,30]):(o.mine?[30,30,30]:40));
  await wait(1500);scene.b.inNet=false;return res}
 
@@ -273,15 +274,16 @@ function menu(){S=null;started=false;seqStop();hud();resetScene(true);tip('جا�
  const s=+ls('vs_dk_streak')||0;
  show(`<div class="card"><img class="brand" alt="Dunkin'" src="${IMG_WM}"><p class="sub">تحدي Versus · واحد ضد واحد</p><h1>PENALTY<br>SHOOTOUT</h1><h2>ضربات الجزاء</h2>
  <div class="how"><span class="n">1</span><span>تسدد مرة وتحرس مرة، ٥ ضربات لكل واحد</span>
- <span class="n">2</span><span>لما تسدد: اختر مكان من ٦ في المرمى، وبعدها وقّف المؤشر بالأخضر. الزوايا العالية أصعب، لكن لو وقّفته بالأصفر ما تنصد</span>
- <span class="n">3</span><span>لما تحرس: اختر يسار أو وسط أو يمين قبل ما يخلص الوقت</span>
- <span class="n">4</span><span>إذا تعادلتوا بعد الخمس، موت مفاجئ لين واحد يتقدم</span></div>
+ <span class="n">2</span><span>⚽ دورك تسدد: اضغط نقطة في المرمى، وبعدها وقّف المؤشر على الأخضر وإلا تطلع برا</span>
+ <span class="n">3</span><span>🧤 دورك تصد: اضغط النقطة اللي تتوقع الخصم يسدد عليها</span>
+ <span class="n">4</span><span>نفس النقطة = صدّة · نقطة ثانية = قول</span></div>
  <p class="sub">انتصاراتك المتتالية ${s}/10 في تحدي دانكن، والعاشرة تعطيك كوبون ١٠ أكواب قهوة وكرت لألبوم Versus</p>
  <button class="pri" data-a="go">ابدأ ▶</button><p class="small">نسخة تجريبية. الخصم محاكاة وليس لاعب حقيقي.</p></div>`)}
 
 async function start(){started=true;A();if(musOn)seqStart();const name=NAMES[rnd()*NAMES.length|0];S={me:[],op:[],myCols:[],name};$('#on').textContent=name;hud();
  show(`<div class="card"><h2>نبحث عن خصم</h2><div class="spin"></div><p class="sub" id="mm">لحظة...</p></div>`);
  await wait(1100);const m=$('#mm');if(m)m.textContent='لقينا خصمك: '+name+' من الفريق الأحمر';await wait(900);ov.hidden=true;
+ await ask(`<div class="card"><h2>كيف تلعب؟</h2><div class="how" style="font-size:16px"><span class="n">⚽</span><span><b>دورك تسدد:</b> اضغط نقطة، ووقّف المؤشر على الأخضر</span><span class="n">🧤</span><span><b>دورك تصد:</b> اضغط النقطة اللي تبي تصدها</span><span class="n">=</span><span>نفس النقطة = <b>صدّة</b> · نقطة ثانية = <b>قول</b></span></div><button class="pri" data-a="ok">فهمت، يلا ▶</button></div>`);
  let res=0;
  while(!(res=decided())){
   if(S.me.length===5&&S.op.length===5&&!S.sd){S.sd=1;await ask(`<div class="card"><h1>SUDDEN<br>DEATH</h1><h2>موت مفاجئ</h2><p>تعادل ${S.me.filter(x=>x).length} - ${S.op.filter(x=>x).length}. ضربة لكل واحد، واللي يسجّل والثاني يضيّع يفوز.</p><button class="pri" data-a="ok">يلا</button></div>`)}
