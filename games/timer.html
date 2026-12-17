@@ -6,7 +6,7 @@
 <title>٥ ثواني · تيم هورتنز</title>
 <meta name="claude:search" content="لعبة ٥ ثواني من تحديات Versus بثيم تيم هورتنز، واحد ضد واحد. تعبّي كوب آيس كوفي شفاف وتوقفه أقرب ما تقدر لخمس ثواني، فوق الخمس يفيض القهوة وتخسر، وتحتها الأقرب يفوز. العداد يختفي أسرع مع كل مرحلة. شبيهة بألعاب إيقاف المؤقت.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--th:#c8102e;--blue:#2f7cf6;--red:#ec3b47;--cream:#f6ead8;--esp:#1d120c}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -119,6 +119,25 @@ button.cd:active{box-shadow:0 1px 0 #0006}
 #res span{background:#ffffff12;border-radius:10px;padding:3px 12px;direction:rtl}
 #res .b{color:#8fb8ff}#res .r{color:#ff9aa2}
 #go{max-width:420px;min-height:64px;font-size:22px}
+
+/* retro manager intro (16-bit) */
+.retro{position:relative;width:min(430px,100%);max-height:100%;overflow:auto;background:#000;border:4px solid #000;box-shadow:6px 6px 0 #000;color:#fff}
+.retro .top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#000;font-family:"Press Start 2P",monospace;font-size:10px;letter-spacing:1px}
+.retro .top .st{color:#ffd24a;animation:rblink 1s steps(2) infinite}
+.retro .top .ar{font-family:Cairo,sans-serif;font-weight:800;font-size:14px;color:#fff}
+@keyframes rblink{50%{opacity:.35}}
+.retro canvas{position:static;inset:auto;cursor:default;touch-action:auto;display:block;width:100%;height:auto;aspect-ratio:160/112;image-rendering:pixelated;image-rendering:crisp-edges;background:#000}
+.retro .snd{position:absolute;top:40px;inset-inline-end:8px;width:34px;height:30px;min-height:0;padding:0;font-size:15px;background:#000a;color:#fff;border:2px solid #fff;box-shadow:none;border-radius:0}
+.rbox{margin:6px;background:#5a1410;border:4px double #fff;outline:3px solid #000;padding:8px 10px 24px;min-height:112px;position:relative;cursor:pointer}
+.rbox .who{font-family:"Press Start 2P",Cairo,monospace;font-size:10px;color:#ffd24a;margin-bottom:4px}
+.rbox .tx{font-weight:800;font-size:16px;line-height:1.6;min-height:52px;text-shadow:2px 2px 0 #000;text-align:start}
+.rbox .pg{position:absolute;bottom:6px;inset-inline-start:10px;font-family:"Press Start 2P",monospace;font-size:8px;color:#ffffff99}
+.rbox .cur{position:absolute;bottom:6px;inset-inline-end:10px;color:#ffd24a;font-size:12px;animation:rblink .7s steps(2) infinite}
+.retro .rgo{display:block;width:calc(100% - 12px);margin:8px 6px 6px;background:#c8102e;color:#fff;border:3px solid #fff;box-shadow:0 4px 0 #6e0818;font-weight:800;border-radius:0}
+.retro .rgo:disabled{opacity:.35}
+.retro .rgo small{display:block;font-family:"Press Start 2P",monospace;font-size:9px;color:#ffd24a;margin-top:2px}
+.retro .skip{display:block;margin:0 auto 8px;background:none;border:0;box-shadow:none;color:#ffffffaa;font-size:12px;text-decoration:underline;min-height:0;padding:4px}
+@media(prefers-reduced-motion:reduce){.retro *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -156,7 +175,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let btnR=null;
 function show(h){ov.innerHTML=h;ov.hidden=false;const b=ov.querySelector('button');if(b)b.focus({preventScroll:true})}
 const ask=h=>{show(h);return new Promise(r=>btnR=r)};
-ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;snd(520,.04);ov.hidden=true;const k=a.dataset.a;if(k==='go'){start();return}if(k==='menu'){menu();return}if(btnR){const r=btnR;btnR=null;r(k)}});
+ov.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;snd(520,.04);ov.hidden=true;const k=a.dataset.a;if(MUS.timer){musStop();if(k==='go')mJingle()}if(k==='go'){start();return}if(k==='menu'){menu();return}if(btnR){const r=btnR;btnR=null;r(k)}});
 
 // stages: how long the clock stays visible
 const LV=[{n:'المرحلة 1',hide:3,x:'العداد يبان أول 3 ثواني وبعدها يختفي'},{n:'المرحلة 2',hide:1.5,x:'العداد يختفي بعد ثانية ونص'},{n:'المرحلة 3',hide:0,x:'العداد مخفي من البداية، اعتمد على إحساسك'}];
@@ -206,7 +225,80 @@ let roundR=null;
 $('#go').addEventListener('click',()=>{if($('#go').disabled)return;if(run)stopMe();else if(S&&S.nextOp!=null)startRun(S.nextOp)});
 addEventListener('keydown',e=>{if(e.code==='Space'&&ov.hidden&&!$('#go').disabled){e.preventDefault();$('#go').click()}});
 
-function menu(){S=null;hud();resetCups();$('#tm').textContent='0.00';$('#res').textContent='';$('#go').disabled=true;$('#go').textContent='املأ الكوب';const s=+ls('vs_tims_streak')||0;
+
+/* ===== retro 16-bit intro: the manager explains the job inside the café ===== */
+const MGR_LINES=['هلا والله! أنا المدير، ومرحبا فيك في الفريق.','أول يوم لك هنا... لا تجيب العيد 😅','شغلتك سهلة: تعبّي كوب الآيس كوفي الشفاف لين الخط الأصفر بالضبط بـ ٥ ثواني.','لو زدت ولو جزء من الثانية الكوب يفيض على الكاونتر... وأنا اللي بمسح! ولو وقّفت بدري يطلع الكوب ناقص.','ومعك باريستا ثاني ينافسك. اللي أقرب لـ 5.00 ياخذ الجولة، والعداد يختفي كل ما تقدمت. يلا ورّني شغلك!'];
+const MGR_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220">
+<path d="M30 220 Q28 150 80 144 Q132 150 130 220Z" fill="#c8102e" stroke="#000" stroke-width="4"/>
+<path d="M56 152 L80 176 L104 152 L104 220 L56 220Z" fill="#6b3a1f" stroke="#000" stroke-width="3.5"/><path d="M62 186 h36" stroke="#d9a066" stroke-width="3"/>
+<rect x="104" y="170" width="20" height="10" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M107 175 h14" stroke="#c8102e" stroke-width="2"/>
+<path d="M134 190 Q156 164 144 130" fill="none" stroke="#000" stroke-width="15" stroke-linecap="round"/><path d="M134 190 Q156 164 144 130" fill="none" stroke="#c8102e" stroke-width="9" stroke-linecap="round"/>
+<path d="M136 134 l4 -18 l8 2 l-1 18z" fill="#d9a070" stroke="#000" stroke-width="3"/><circle cx="143" cy="130" r="9" fill="#d9a070" stroke="#000" stroke-width="3.5"/>
+<ellipse cx="38" cy="100" rx="7" ry="10" fill="#d9a070" stroke="#000" stroke-width="3.5"/><ellipse cx="122" cy="100" rx="7" ry="10" fill="#d9a070" stroke="#000" stroke-width="3.5"/>
+<circle cx="80" cy="98" r="42" fill="#d9a070" stroke="#000" stroke-width="4"/>
+<path d="M40 86 Q40 48 80 46 Q120 48 120 86 Q100 70 80 70 Q60 70 40 86Z" fill="#2a1a12" stroke="#000" stroke-width="3.5"/>
+<path d="M36 72 Q80 40 124 72 L126 80 Q80 62 34 80Z" fill="#1a1a1a" stroke="#000" stroke-width="3.5"/><path d="M34 78 Q80 62 126 78 L150 88 Q120 82 34 86Z" fill="#c8102e" stroke="#000" stroke-width="3"/>
+<path d="M54 88 q9 -6 18 0 M88 88 q9 -6 18 0" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="64" cy="100" rx="6" ry="8" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="96" cy="100" rx="6" ry="8" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="65" cy="102" r="3.5"/><circle cx="97" cy="102" r="3.5"/>
+<path d="M58 118 Q70 110 80 116 Q90 110 102 118 Q92 126 80 120 Q68 126 58 118Z" fill="#2a1a12" stroke="#000" stroke-width="2.5"/>
+<path d="M68 128 Q80 138 92 128" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M50 132 Q54 150 80 150 Q106 150 110 132" fill="none" stroke="#2a1a12" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+</svg>`;
+let MGR_SPR=null,mgrSeen=false;
+function mgrPix(){if(MGR_SPR)return Promise.resolve(MGR_SPR);return new Promise(res=>{const im=new Image();im.onload=()=>{const w=56,hh=77,c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d');x.drawImage(im,0,0,w,hh);const d=x.getImageData(0,0,w,hh),a=d.data;for(let k=0;k<a.length;k+=4){if(a[k+3]<120)a[k+3]=0;else{a[k+3]=255;for(let q=0;q<3;q++)a[k+q]=Math.round(a[k+q]/36)*36}}x.putImageData(d,0,0);MGR_SPR=c;res(c)};im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MGR_SVG)})}
+mgrPix();
+/* original chiptune loop: square lead, triangle bass, noise hats (mute shared with other retro games: vs_bg_mute) */
+const MUS={on:ls('vs_bg_mute')!=='1',timer:0,step:0,next:0,nb:null};
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+const MLEAD=[72,0,76,79,77,76,74,0, 71,0,74,77,76,74,72,0, 72,76,79,84,83,79,81,79, 77,76,74,76,72,0,0,0,
+             69,72,76,0,74,72,71,0, 72,74,76,77,79,0,79,0, 81,79,77,76,74,77,76,74, 72,71,72,0,72,0,0,0];
+const MBASS=[48,55,48,55, 43,50,43,50, 45,52,45,52, 41,48,43,47];
+function mtone(type,f,t0,d,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(v,t0);g.gain.setValueAtTime(v,t0+d*.7);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+d+.02)}
+function mhat(t0,v){if(!MUS.nb){const b=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.nb=b}const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=6000;s.buffer=MUS.nb;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.04);s.connect(f).connect(g).connect(ac.destination);s.start(t0)}
+function musStart(){if(!MUS.on)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){return}musStop();MUS.step=0;MUS.next=ac.currentTime+.05;const E=60/132/2;
+ MUS.timer=setInterval(()=>{while(MUS.next<ac.currentTime+.15){const i=MUS.step,n=MLEAD[i%MLEAD.length];if(n)mtone('square',NOTE(n),MUS.next,E*.9,.04);if(i%2===0)mtone('triangle',NOTE(MBASS[(i/2|0)%MBASS.length]),MUS.next,E*1.8,.12);mhat(MUS.next,i%2?.018:.045);MUS.next+=E;MUS.step++}},40)}
+function musStop(){clearInterval(MUS.timer);MUS.timer=0}
+function mJingle(){if(!MUS.on)return;try{const t0=ac.currentTime+.02;[72,76,79,84,88].forEach((n,k)=>mtone('square',NOTE(n),t0+k*.07,.12,.055));mtone('square',NOTE(91),t0+.36,.35,.055);mtone('triangle',NOTE(48),t0,.6,.14)}catch(e){}}
+const mblip=()=>{if(MUS.on)snd(700+Math.random()*120,.025,'square',.03)};
+function cafeDraw(x,st){const P=(c,a,b,w,hh)=>{x.fillStyle=c;x.fillRect(a,b,w,hh)};
+ P('#6e1a14',0,0,160,72);for(let i=0;i<160;i+=10)P('#7d2219',i,0,5,72);P('#3a1c10',0,52,160,20);for(let i=0;i<160;i+=12)P('#4a2614',i,52,2,20);P('#d9a066',0,50,160,2);
+ // menu board
+ P('#1a1210',58,6,62,30);P('#000',58,6,62,2);P('#fff',62,10,14,2);P('#d9a066',62,14,10,2);P('#fff',62,18,16,2);P('#d9a066',62,22,12,2);P('#fff',62,26,14,2);
+ P('#c8102e',84,9,10,12);P('#fff',85,10,8,2);P('#7a4424',86,13,6,7);P('#e9c08a',86,13,6,2);P('#c8102e',98,9,8,12);P('#fff',99,10,6,2);P('#3a1c10',100,13,4,7);
+ P('#ffffff55',109,10,8,12);P('#7a4424',110,15,6,6);P('#e9c08a',110,15,6,1);P('#ffd24a',62,32,54,1);
+ // window
+ P('#2a1a10',6,8,40,34);P('#9fd8ff',9,11,34,28);P('#c6ecff',9,11,34,6);P('#2a1a10',25,11,2,28);P('#2a1a10',9,24,34,2);P('#fff',12,30,6,2);
+ // shelf with cups
+ P('#4a2614',126,26,30,3);for(let i=0;i<3;i++){P('#c8102e',128+i*9,18,7,8);P('#fff',128+i*9,20,7,2)}
+ // floor
+ for(let y=72;y<112;y+=6)for(let i=0;i<160;i+=6)P(((i+y)/6)%2?'#d8c3a0':'#b89a74',i,y,6,6);
+ // manager
+ const sp=MGR_SPR;if(sp)x.drawImage(sp,Math.round(st.x-sp.width/2),Math.round(98-sp.height+st.hop));
+ if(st.bang){const ty=Math.max(1,98-(sp?sp.height:70)-12);P('#ffd24a',st.x+16,ty,4,8);P('#ffd24a',st.x+16,ty+10,4,3)}
+ // counter + espresso machine + clear cup
+ P('#000',0,86,160,2);P('#c8102e',0,88,160,24);P('#fff',0,92,160,2);P('#8a0c20',0,104,160,8);
+ P('#b9b9b9',8,68,30,18);P('#000',8,68,30,2);P('#7d7d7d',12,72,22,6);P('#3a3a3a',16,78,4,5);P('#3a3a3a',26,78,4,5);P('#e53935',33,72,3,3);
+ const cx=124;P('#ffffff66',cx,72,12,14);P('#ffffffcc',cx,72,1,14);P('#ffffffcc',cx+11,72,1,14);P('#ffffffcc',cx,85,12,1);const lv=Math.round(st.fill*11);P('#7a4424',cx+1,85-lv,10,lv);if(lv)P('#e9c08a',cx+1,85-lv,10,1);P('#ffd24a',cx-1,75,14,1);P('#fff',cx-1,71,14,2)}
+function mgrIntro(){let page=0,typed=0,lastB=0,done=false,t0=performance.now(),tS=0;
+ show(`<div class="retro" role="dialog" aria-label="المدير يشرح التحدي"><div class="top"><span class="st">DAY 1</span><span class="ar">أول يوم دوام</span></div>
+ <canvas width="160" height="112" aria-hidden="true"></canvas><button class="snd" aria-label="الصوت">${MUS.on?'🔊':'🔇'}</button>
+ <div class="rbox"><div class="who">المدير · MANAGER</div><div class="tx" aria-live="polite"></div><span class="pg"></span><span class="cur">▼</span></div>
+ <button class="rgo" data-a="go" disabled>ابدأ الشغل<small>PRESS START</small></button><button class="skip" data-a="menu">عرض القوانين بدون المشهد</button></div>`);
+ const box=ov.querySelector('.retro'),cv=box.querySelector('canvas'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
+ const tx=box.querySelector('.tx'),pg=box.querySelector('.pg'),go=box.querySelector('.rgo'),st={x:176,hop:0,bang:0,fill:0};
+ box.querySelector('.snd').onclick=e=>{e.stopPropagation();MUS.on=!MUS.on;ls('vs_bg_mute',MUS.on?'0':'1');e.currentTarget.textContent=MUS.on?'🔊':'🔇';MUS.on?musStart():musStop()};
+ const setPg=()=>{pg.textContent=(page+1)+'/'+MGR_LINES.length};setPg();
+ const fin=()=>{done=true;tx.textContent=MGR_LINES[page];if(page===MGR_LINES.length-1){go.disabled=false;go.focus({preventScroll:true})}};
+ box.querySelector('.rbox').addEventListener('click',()=>{if(!tS)return;if(!done){fin();return}if(page<MGR_LINES.length-1){page++;typed=0;lastB=0;done=false;tS=performance.now();setPg();snd(990,.04,'square',.04)}});
+ musStart();
+ mgrPix().then(()=>{const fr=()=>{if(!cv.isConnected){musStop();return}const T=(performance.now()-t0)/1000;
+  const k=Math.min(1,T/1.3);st.x=176-96*k;st.hop=k<1?-((Math.floor(T*8))%2):0;st.bang=T>1.35&&T<2.1?1:0;
+  if(T>1.5&&!tS)tS=performance.now();
+  if(tS&&!done){const n=Math.min(MGR_LINES[page].length,Math.floor((performance.now()-tS)/1000*30));if(n>typed){typed=n;tx.textContent=MGR_LINES[page].slice(0,n);if(n-lastB>=2){lastB=n;mblip()}}if(n>=MGR_LINES[page].length)fin()}
+  st.fill=page>=2?Math.min(1,((performance.now()-(tS||0))/1000)%3/2):0;
+  x.clearRect(0,0,160,112);cafeDraw(x,st);requestAnimationFrame(fr)};fr()})}
+
+function menu(first){S=null;hud();resetCups();$('#tm').textContent='0.00';$('#res').textContent='';$('#go').disabled=true;$('#go').textContent='املأ الكوب';const s=+ls('vs_tims_streak')||0;
  show(`<div class="card"><img class="brand" alt="Tim Hortons" src="${IMG_WM}"><p class="sub">تحدي Versus · واحد ضد واحد</p><h1>٥ ثواني</h1>
  <p>كوب الآيس كوفي الشفاف يتعبى لين الخط بالضبط بـ ٥ ثواني. املأ الكوب ووقّفه أقرب ما تقدر لـ 5.00 ثانية.</p>
  <div class="how"><span class="n">1</span><span>اضغط "املأ الكوب" والقهوة تبدأ تنصب</span>
@@ -255,7 +347,7 @@ function result(){const w=S.w[0]>S.w[1];let s=+ls('vs_tims_streak')||0,v='';
  ${v}<p class="sub">انتصارات متتالية</p><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<shown?'on':''}"></i>`).join('')}</div>
  <button class="pri" data-a="go">تحدي جديد</button><button class="alt" data-a="menu">القائمة</button></div>`)}
 $('#rw').src=IMG_WM;
-menu();
+mgrIntro();
 }
 </script>
 </body>
