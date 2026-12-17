@@ -229,7 +229,7 @@ function menu(){S=null;R=null;hud();$('#q').textContent='جاهز؟';$('#qn').te
  <span class="n">2</span><span>أول واحد يختار الصح ياخذ الجولة، والغلط يطلعك من السؤال ويخلي الفرصة لخصمك</span>
  <span class="n">3</span><span>إذا غلطتوا الاثنين أو خلص الوقت، سؤال جديد</span>
  <span class="n">4</span><span>الأسئلة تصعب والوقت يقصر مع كل مرحلة، والتحدي يكمل لين واحد يتقدم بفارق جولتين</span></div>
- <p class="sub">انتصاراتك المتتالية ${s}/10 في تحدي دانكن، والعاشرة تعطيك شهر قهوة مجاناً وكرت لألبوم Versus</p>
+ <p class="sub">انتصاراتك المتتالية ${s}/10 في تحدي دانكن، والعاشرة تعطيك كوبون ١٠ أكواب قهوة وكرت لألبوم Versus</p>
  <button class="pri" data-a="go">ابدأ التحدي</button><p class="small">نسخة تجريبية. الخصم محاكاة وليس لاعب حقيقي.</p></div>`)}
 
 async function start(){const name=NAMES[rnd()*NAMES.length|0];S={round:0,w:[0,0],name,log:[],pool:[shuf(QB[0]),shuf(QB[1]),shuf(QB[2])]};$('#on').textContent=name;hud();snd(440,.05);
@@ -267,7 +267,7 @@ async function round(){S.round++;hud();const li=lvOf(S.round),L=LV[li];const pre
  <button class="pri" data-a="ok">${d>=2?'النتيجة النهائية':'السؤال التالي'}</button></div>`)}
 
 function result(){const w=S.w[0]>S.w[1];let s=+ls('vs_dk_streak')||0,v='';
- if(w){s++;if(s>=NEED){v=`<div class="voucher">أضفنا لمحفظتك<b>شهر قهوة مجاناً + كرت Versus</b>كود DK-${(1e5+rnd()*9e5|0)}</div>`;s=0}}else s=0;ls('vs_dk_streak',s);const shown=v?NEED:s;
+ if(w){s++;if(s>=NEED){v=`<div class="voucher">أضفنا لمحفظتك<b>كوبون ١٠ أكواب قهوة + كرت Versus</b>كود DK-${(1e5+rnd()*9e5|0)}</div>`;s=0}}else s=0;ls('vs_dk_streak',s);const shown=v?NEED:s;
  try{if(EMB)parent.postMessage({vs:'dk',game:'quiz',win:w,streak:s,reward:!!v,score:S.w.join('-'),name:S.name},'*')}catch(e){}
  w?[523,659,784,1046].forEach((x,k)=>setTimeout(()=>snd(x,.15),k*110)):snd(196,.4);
  const right=S.log.filter(r=>r.me&&r.me.ok).length;
