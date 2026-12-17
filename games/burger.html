@@ -154,8 +154,8 @@ const TX={
   wrongs:'غلط',drops:'طاح',sec:'ث',score:'النتيجة',one:'برجر كمان وتفوز',must:'لازم تاخذ البرجر الجاي',
   final:'النتيجة النهائية',nextR:'البرجر التالي',wonM:'فزت بالتحدي',lostM:'خسرت التحدي',vsN:n=>'أنت ضد '+n+' · برجر ١٠٠٪',
   avg:'متوسط دقتك',inrow:'انتصارات متتالية',again:'تحدي جديد',menu:'القائمة',voucher:'أضفنا لمحفظتك',vprize:'وجبة مجانية + كرت Versus',code:'كود',
-  ordN:i=>'الطلب '+['الأول','الثاني','الثالث'][i-1],door:'زبون جديد',go3:'يلا نجهّزه!',cust:['ولد','بنت','أبو سعد'],
-  says:['أبي برجر بشريحتين! ولا تنسى الجبن… الجبن أهم شي بالدنيا!','ثلاث شرائح لو سمحت، وأبيه مرتب بالمسطرة… بصوّره للسناب 📸','أربع شرائح يا بطل! والدايت… يبدأ بكرة إن شاء الله 😄'],
+  ordN:i=>'الطلب '+['الأول','الثاني','الثالث'][i-1],door:'زبون جديد',go3:'يلا نجهّزه!',cust:['ولد','بنت','أبو سعد','الجد أبو محمد','القيمر','المشجّع','كابتن التوصيل','كابتن الجيم','الجدة أم محمد'],
+  says:['أبي برجر فيه {n}! ولا تنسى الجبن… الجبن أهم شي بالدنيا!','أبي {n} لو سمحت، وخلّه مرتب بالمسطرة… بصوّره للسناب 📸','{N} يا بطل! والدايت… يبدأ بكرة إن شاء الله 😄','يا ولدي أبي برجر فيه {n}، وخلّه طري… أسناني مو مثل أول 😁','{N} بسرعة! خويي ينتظرني في القيم 🎮','{N} وزيد الخس الأخضر! ولو طلع مضبوط أشجّعك مثل المنتخب 📣','{N} على السريع… عادةً أنا اللي أوصّل، اليوم دوري آكل 🛵','{N} ورا بعض! بروتين يا كابتن… اليوم يوم الصدر 💪','يا وليدي أبي {n}، وخلّه مرتب مثل سفرتي يوم العيد 👵'],pn:['','','شريحتين','ثلاث شرائح','أربع شرائح'],
   again:'تعادل؟ عادي سوّوه مرة ثانية، أنا مو مستعجل!',fxw:['يا هلا!','واو!','يمّي!'],
   rx:['يا سلااام! مثل الصورة بالضبط 😍','حلو! بالعافية عليّ 😋','ممم… ماشي، بس شكله مايل شوي','هذا برجر ولا برج بيزا؟ 😅'],
   names:['فهد','نورة','سلمان','ريم','ماجد','لمى','تركي','سارة','بدر','هيا']},
@@ -175,8 +175,8 @@ const TX={
   wrongs:'wrong',drops:'fell',sec:'s',score:'Score',one:'One more burger and you win',must:'You must take the next burger',
   final:'Final result',nextR:'Next burger',wonM:'You won the challenge',lostM:'You lost the challenge',vsN:n=>'You vs '+n+' · Burger 100%',
   avg:'Your average accuracy',inrow:'Win streak',again:'New challenge',menu:'Menu',voucher:'Added to your wallet',vprize:'Free meal + Versus card',code:'Code',
-  ordN:i=>'Order '+i,door:'New customer',go3:"Let's make it!",cust:['KID','GIRL','ABU SAAD'],
-  says:["Two patties please! And don't forget the cheese… cheese is life!","Three patties please, and make it perfectly neat… it's going on my Snap 📸","Four patties, champ! The diet… starts tomorrow 😄"],
+  ordN:i=>'Order '+i,door:'New customer',go3:"Let's make it!",cust:['KID','GIRL','ABU SAAD','GRANDPA','GAMER','SUPER FAN','DELIVERY GUY','GYM GUY','GRANDMA'],
+  says:["A burger with {n}! And don't forget the cheese… cheese is life!","{N} please, and make it perfectly neat… it's going on my Snap 📸","{N}, champ! The diet… starts tomorrow 😄","Son, a burger with {n}, and keep it soft… my teeth aren't what they used to be 😁","{N}, quick! My buddy's waiting for me in the game 🎮","{N} and extra green lettuce! Nail it and I'll cheer like it's the national team 📣","{N}, fast… I usually deliver, today it's my turn to eat 🛵","{N}, back to back! Protein, coach… it's chest day 💪","Dear, {n} please, and make it as neat as my Eid table 👵"],pn:['','','two patties','three patties','four patties'],
   again:"A tie? No worries, make it again, I'm in no rush!",fxw:['Hey!','Wow!','Yum!'],
   rx:['Wow! Exactly like the picture 😍','Nice! Looks tasty 😋','Hmm… okay, but it leans a bit','Is this a burger or the Leaning Tower? 😅'],
   names:['Fahad','Noura','Salman','Reem','Majed','Lama','Turki','Sarah','Badr','Haya']}
@@ -304,7 +304,7 @@ function miniDraw(c,stack){const r=c.getBoundingClientRect(),d=Math.min(2,device
 
 
 /* ---------- comic customers: boy, girl, big friendly guy ---------- */
-function custSVG(i){
+function custSVG0(i){
  if(i===0)return `<svg viewBox="0 0 160 220"><path d="M38 220 Q36 150 80 146 Q124 150 122 220Z" fill="#2f7cf6" stroke="#000" stroke-width="4"/><path d="M62 160 L80 176 L98 160" fill="none" stroke="#fff" stroke-width="5"/>
  <path d="M40 176 Q18 150 30 118" fill="none" stroke="#000" stroke-width="15" stroke-linecap="round"/><path d="M40 176 Q18 150 30 118" fill="none" stroke="#2f7cf6" stroke-width="9" stroke-linecap="round"/><circle cx="30" cy="112" r="11" fill="#f1c27d" stroke="#000" stroke-width="3.5"/>
  <circle cx="80" cy="98" r="44" fill="#f1c27d" stroke="#000" stroke-width="4"/><circle cx="36" cy="100" r="8" fill="#f1c27d" stroke="#000" stroke-width="3.5"/><circle cx="124" cy="100" r="8" fill="#f1c27d" stroke="#000" stroke-width="3.5"/>
@@ -335,11 +335,59 @@ function custSVG(i){
  <path d="M72 134 Q100 168 128 134 Q120 162 100 162 Q80 162 72 134Z" fill="#3b2314" stroke="#000" stroke-width="3"/><path d="M80 130 Q100 158 120 130 Z" fill="#7a1010" stroke="#000" stroke-width="3.5"/><path d="M86 131 h28 v6 h-28z" fill="#fff"/>
  <path d="M74 126 Q100 116 126 126 Q112 132 100 128 Q88 132 74 126Z" fill="#2b170c" stroke="#000" stroke-width="2.5"/></svg>`}
 
+
+function person(o){const ears=o.ears===false?'':`<circle cx="38" cy="100" r="8" fill="${o.skin}" stroke="#000" stroke-width="3.5"/><circle cx="122" cy="100" r="8" fill="${o.skin}" stroke="#000" stroke-width="3.5"/>`;
+ const eyes=o.eyes||`<ellipse cx="64" cy="98" rx="7" ry="9" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="96" cy="98" rx="7" ry="9" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="65" cy="100" r="4"/><circle cx="97" cy="100" r="4"/>`;
+ const mouth=o.mouth||`<path d="M64 118 Q80 136 96 118 Z" fill="#7a1010" stroke="#000" stroke-width="3.5"/>`;
+ return `<svg viewBox="0 0 160 220">${o.back||''}${o.arms||''}<path d="${o.torso||'M36 220 Q34 150 80 146 Q126 150 124 220Z'}" fill="${o.shirt}" stroke="#000" stroke-width="4"/>${o.body||''}${ears}<circle cx="80" cy="98" r="42" fill="${o.skin}" stroke="#000" stroke-width="4"/>${o.hair||''}${eyes}${o.face||''}${mouth}${o.top||''}</svg>`}
+const GLASSES=`<circle cx="63" cy="99" r="11" fill="#ffffff55" stroke="#000" stroke-width="3.5"/><circle cx="97" cy="99" r="11" fill="#ffffff55" stroke="#000" stroke-width="3.5"/><path d="M74 99h12" stroke="#000" stroke-width="3"/><circle cx="64" cy="100" r="3.5"/><circle cx="98" cy="100" r="3.5"/>`;
+const CUSTX=[
+ // 3 grandpa: white ghutra, white beard, glasses, cane
+ ()=>person({skin:'#c98d5f',shirt:'#fbfbf7',ears:false,
+  back:`<path d="M42 74 Q36 140 46 196 L70 196 Q64 160 70 120 L130 120 Q136 160 130 196 L154 196 Q164 140 158 74 Q100 34 42 74Z" fill="#fff" stroke="#000" stroke-width="4"/><path d="M146 120 L150 220" stroke="#6b3a1e" stroke-width="7"/><path d="M146 120 Q146 108 136 110" fill="none" stroke="#6b3a1e" stroke-width="7" stroke-linecap="round"/>`,
+  hair:`<path d="M40 94 Q40 50 80 48 Q120 50 120 94 Q100 76 80 74 Q60 76 40 94Z" fill="#fff" stroke="#000" stroke-width="4"/><ellipse cx="80" cy="60" rx="40" ry="8" fill="none" stroke="#111" stroke-width="6"/>
+   <path d="M44 106 Q46 152 80 152 Q114 152 116 106 Q104 126 80 126 Q56 126 44 106Z" fill="#f4f4f4" stroke="#000" stroke-width="3.5"/><path d="M62 118 Q80 110 98 118 Q88 122 80 120 Q72 122 62 118Z" fill="#f4f4f4" stroke="#000" stroke-width="2.5"/>`,
+  eyes:GLASSES,mouth:`<path d="M68 130 Q80 140 92 130" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>`}),
+ // 4 gamer: purple hoodie, green headphones
+ ()=>person({skin:'#e7b183',shirt:'#6a3fc8',
+  body:`<path d="M70 150 v22 M90 150 v22" stroke="#fff" stroke-width="3"/><circle cx="70" cy="174" r="3" fill="#fff"/><circle cx="90" cy="174" r="3" fill="#fff"/>`,
+  hair:`<path d="M40 92 Q40 50 80 50 Q120 50 120 92 Q114 70 96 66 Q90 76 80 70 Q66 78 56 68 Q44 76 40 92Z" fill="#1a1a1a" stroke="#000" stroke-width="3.5"/>`,
+  top:`<path d="M34 98 Q34 38 80 38 Q126 38 126 98" fill="none" stroke="#000" stroke-width="12"/><path d="M34 98 Q34 38 80 38 Q126 38 126 98" fill="none" stroke="#2bd96b" stroke-width="6"/><rect x="26" y="86" width="18" height="28" rx="6" fill="#2bd96b" stroke="#000" stroke-width="3.5"/><rect x="116" y="86" width="18" height="28" rx="6" fill="#2bd96b" stroke="#000" stroke-width="3.5"/>`,
+  mouth:`<path d="M62 116 Q80 138 98 116 Z" fill="#fff" stroke="#000" stroke-width="3.5"/><path d="M62 116 L98 116" stroke="#000" stroke-width="2"/>`}),
+ // 5 super fan: green shirt, green/white scarf, face paint, shouting, fist up
+ ()=>person({skin:'#d9a070',shirt:'#0a7a3d',
+  arms:`<path d="M44 176 Q16 150 26 108" fill="none" stroke="#000" stroke-width="15" stroke-linecap="round"/><path d="M44 176 Q16 150 26 108" fill="none" stroke="#0a7a3d" stroke-width="9" stroke-linecap="round"/><rect x="16" y="90" width="20" height="20" rx="6" fill="#d9a070" stroke="#000" stroke-width="3.5"/>`,
+  body:`<rect x="46" y="142" width="68" height="14" fill="#fff" stroke="#000" stroke-width="3"/><path d="M56 142v14M68 142v14M80 142v14M92 142v14M104 142v14" stroke="#0a7a3d" stroke-width="5"/><path d="M98 156 l8 34 l10 -4 l-6 -30z" fill="#0a7a3d" stroke="#000" stroke-width="3"/>`,
+  hair:`<path d="M40 90 Q40 52 80 52 Q120 52 120 90 Q100 66 80 66 Q60 66 40 90Z" fill="#1a1a1a" stroke="#000" stroke-width="3.5"/>`,
+  face:`<path d="M48 108h12M48 114h12" stroke="#0a7a3d" stroke-width="4"/><path d="M48 111h12" stroke="#fff" stroke-width="2"/><path d="M100 108h12M100 114h12" stroke="#0a7a3d" stroke-width="4"/><path d="M100 111h12" stroke="#fff" stroke-width="2"/>`,
+  eyes:`<path d="M55 90 q9 -9 18 0 M87 90 q9 -9 18 0" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/><circle cx="64" cy="102" r="4.5"/><circle cx="96" cy="102" r="4.5"/>`,
+  mouth:`<ellipse cx="80" cy="126" rx="13" ry="12" fill="#7a1010" stroke="#000" stroke-width="3.5"/><path d="M72 132 Q80 128 88 132" fill="#ff7b8a"/>`}),
+ // 6 delivery rider: orange jacket + helmet, visor up
+ ()=>person({skin:'#c98d5f',shirt:'#ff7a00',ears:false,
+  body:`<path d="M38 186 H122" stroke="#e8e8e8" stroke-width="6"/><path d="M80 148 V220" stroke="#000" stroke-width="3"/>`,
+  hair:`<path d="M32 104 Q30 40 80 38 Q130 40 128 104 L116 106 Q114 70 80 68 Q46 70 44 106Z" fill="#ff7a00" stroke="#000" stroke-width="4"/><path d="M46 70 Q80 54 114 70 L112 60 Q80 44 48 60Z" fill="#26303a" stroke="#000" stroke-width="3"/><path d="M64 46 h32" stroke="#fff" stroke-width="5"/>`,
+  mouth:`<path d="M64 120 Q80 134 96 120" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>`,face:`<path d="M66 122 h-6 M94 122 h6" stroke="#000" stroke-width="3"/>`}),
+ // 7 gym guy: black tank top, huge arms, red headband
+ ()=>person({skin:'#b9774a',shirt:'#1a1a1a',torso:'M48 220 Q46 152 80 148 Q114 152 112 220Z',
+  arms:`<path d="M48 160 Q16 160 18 130 Q22 104 40 112" fill="#b9774a" stroke="#000" stroke-width="4"/><ellipse cx="28" cy="140" rx="16" ry="14" fill="#b9774a" stroke="#000" stroke-width="4"/><path d="M112 160 Q144 160 142 130 Q138 104 120 112" fill="#b9774a" stroke="#000" stroke-width="4"/><ellipse cx="132" cy="140" rx="16" ry="14" fill="#b9774a" stroke="#000" stroke-width="4"/><circle cx="40" cy="110" r="9" fill="#b9774a" stroke="#000" stroke-width="3.5"/><circle cx="120" cy="110" r="9" fill="#b9774a" stroke="#000" stroke-width="3.5"/>`,
+  body:`<path d="M62 150 Q80 166 98 150" fill="#b9774a" stroke="#000" stroke-width="3"/>`,
+  hair:`<path d="M42 82 Q44 54 80 54 Q116 54 118 82 Q80 70 42 82Z" fill="#1a1a1a" stroke="#000" stroke-width="3.5"/><rect x="38" y="76" width="84" height="10" fill="#e53935" stroke="#000" stroke-width="3"/>`,
+  mouth:`<path d="M60 116 Q80 138 100 116 Z" fill="#fff" stroke="#000" stroke-width="3.5"/>`,face:`<path d="M56 90 l14 3 M104 90 l-14 3" stroke="#000" stroke-width="4" stroke-linecap="round"/>`}),
+ // 8 grandma: black abaya and shayla, glasses, warm smile
+ ()=>person({skin:'#e0a878',shirt:'#151515',ears:false,
+  back:`<path d="M30 70 Q22 150 40 170 L120 170 Q138 150 130 70 Q80 26 30 70Z" fill="#151515" stroke="#000" stroke-width="4"/>`,
+  hair:`<path d="M38 96 Q38 50 80 48 Q122 50 122 96 Q108 68 80 66 Q52 68 38 96Z" fill="#151515" stroke="#000" stroke-width="4"/><path d="M44 74 Q80 56 116 74" fill="none" stroke="#3a3a3a" stroke-width="2"/>`,
+  eyes:GLASSES,face:`<ellipse cx="52" cy="116" rx="7" ry="4" fill="#ff8fab" opacity=".8"/><ellipse cx="108" cy="116" rx="7" ry="4" fill="#ff8fab" opacity=".8"/><path d="M60 128 q4 4 8 0 M92 128 q4 4 8 0" stroke="#a0602f" stroke-width="2" fill="none"/>`,
+  mouth:`<path d="M66 120 Q80 134 94 120" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>`})];
+function custSVG(i){return i<3?custSVG0(i):CUSTX[i-3]()}
+const NCUST=3+CUSTX.length;
+function pickCust(){const a=[...Array(NCUST).keys()];for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,3)}
+function sayLine(c,n){let L=t('says')[c];const w=t('pn')[n]||'';return L.replace('{n}',w).replace('{N}',w.charAt(0).toUpperCase()+w.slice(1))}
 /* ---------- 16-bit look: sprites rasterised to low-res pixels ---------- */
 const SPR=[],HEAD=[];let sprReady=null;
 function pixelate(svg,w,h,vb){return new Promise(res=>{const im=new Image();const src=vb?svg.replace(/viewBox="[^"]+"/,'viewBox="'+vb+'"'):svg;im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h),a=d.data;
   for(let k=0;k<a.length;k+=4){if(a[k+3]<120){a[k+3]=0}else{a[k+3]=255;for(let q=0;q<3;q++)a[k+q]=Math.round(a[k+q]/36)*36}}x.putImageData(d,0,0);res(c)};im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))})}
-function loadSprites(){if(sprReady)return sprReady;sprReady=Promise.all([0,1,2].map(async i=>{const svg=custSVG(i);const [w,h]=i===2?[80,88]:i===1?[60,83]:[57,78];SPR[i]=await pixelate(svg,w,h);HEAD[i]=await pixelate(svg,24,24,i===2?'44 40 112 112':'32 44 96 96')}));return sprReady}
+function loadSprites(){if(sprReady)return sprReady;sprReady=Promise.all([...Array(NCUST).keys()].map(async i=>{const svg=custSVG(i);const [w,h]=i===2?[80,88]:i===0?[57,78]:[60,83];SPR[i]=await pixelate(svg,w,h);HEAD[i]=await pixelate(svg,24,24,i===2?'44 40 112 112':'32 44 96 96')}));return sprReady}
 loadSprites();
 /* ---------- original chiptune loop (square lead, triangle bass, noise hats) ---------- */
 const MUS={on:ls('vs_bg_mute')!=='1',timer:0,step:0,next:0,nb:null};
@@ -369,15 +417,15 @@ function sceneDraw(x,st){const P=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)
  P('#000',0,86,160,2);P('#da291c',0,88,160,24);P('#ffc72c',0,92,160,3);P('#a81d12',0,104,160,8);
  P('#bdbdbd',118,74,22,12);P('#000',118,74,22,2);P('#4caf50',122,78,6,4);P('#ffc72c',130,78,6,4)}
 function comic(ri,replay){const R=RD[ri];snd(1320,.08,'square',.05);setTimeout(()=>snd(1760,.12,'square',.05),90);
- const txt=replay?t('again'):t('says')[ri];
+ const ci=S.cust[ri],txt=replay?t('again'):sayLine(ci,R.p);
  const p=ask(`<div class="retro" role="dialog" aria-label="${t('door')}"><div class="top"><span class="st">STAGE ${S.round}</span><span class="ar">${t('ordN',S.round)}</span></div>
  <canvas width="160" height="112" aria-hidden="true"></canvas><button class="snd" aria-label="sound">${MUS.on?'🔊':'🔇'}</button>
- <div class="rbox"><div class="who">${t('cust')[ri]}</div><div class="tx" aria-live="polite"></div><div class="ord">${G.order.map(k=>`<img src="${ICON[k]}" alt="${t(k)}" title="${t(k)}">`).join('')}</div><span class="cur">▼</span></div>
+ <div class="rbox"><div class="who">${t('cust')[ci]}</div><div class="tx" aria-live="polite"></div><div class="ord">${G.order.map(k=>`<img src="${ICON[k]}" alt="${t(k)}" title="${t(k)}">`).join('')}</div><span class="cur">▼</span></div>
  <div class="chips"><span>${R.p} ${t('pattiesL')}</span><span>${G.order.length} ${t('layers')}</span><span>${t('speed')} ×${(R.sp/RD[0].sp).toFixed(1)}</span></div>
  <button class="rgo" data-a="ok" disabled>${t('go3')}<small>PRESS START</small></button></div>`);
  const box=ov.querySelector('.retro'),cv2=box.querySelector('canvas'),x=cv2.getContext('2d');x.imageSmoothingEnabled=false;
  const tx=box.querySelector('.tx'),ord=box.querySelector('.ord'),go=box.querySelector('.rgo');
- const st={i:ri,x:20,hop:0,door:0,bang:0};let t0=performance.now(),typed=0,lastB=0,done=false;
+ const st={i:ci,x:20,hop:0,door:0,bang:0};let t0=performance.now(),typed=0,lastB=0,done=false;
  box.querySelector('.snd').onclick=e=>{e.stopPropagation();MUS.on=!MUS.on;ls('vs_bg_mute',MUS.on?'0':'1');e.currentTarget.textContent=MUS.on?'🔊':'🔇';MUS.on?musStart():musStop()};
  const finish=()=>{done=true;tx.textContent=txt;ord.classList.add('on');go.disabled=false;go.focus({preventScroll:true})};
  box.addEventListener('click',e=>{if(!e.target.closest('button')&&!done){st.x=80;finish()}});
@@ -388,7 +436,7 @@ function comic(ri,replay){const R=RD[ri];snd(1320,.08,'square',.05);setTimeout((
   if(T>1.95&&!done){const n=Math.min(txt.length,Math.floor((T-1.95)*28));if(n>typed){typed=n;tx.textContent=txt.slice(0,n);if(n-lastB>=2){lastB=n;blip()}}if(n>=txt.length)finish()}
   x.clearRect(0,0,160,112);sceneDraw(x,st);requestAnimationFrame(fr)};fr()});
  return p.then(v=>{musStop();jingle();return v})}
-function reactHTML(ri,pct){const k=pct>=97?0:pct>=90?1:pct>=80?2:3;return `<div class="react"><canvas class="rh" data-i="${ri}" width="24" height="24"></canvas><div class="sb">${t('rx')[k]}</div></div>`}
+function reactHTML(ri,pct){const k=pct>=97?0:pct>=90?1:pct>=80?2:3;return `<div class="react"><canvas class="rh" data-i="${S.cust[ri]}" width="24" height="24"></canvas><div class="sb">${t('rx')[k]}</div></div>`}
 function paintHeads(){ov.querySelectorAll('canvas.rh').forEach(c=>{const h=HEAD[+c.dataset.i];if(h){const x=c.getContext('2d');x.drawImage(h,0,0)}})}
 /* ---------- overlay flow ---------- */
 let btnR=null;
@@ -406,7 +454,7 @@ function menu(){musStop();S=null;G=null;hudUp();ticket();$('#go').disabled=true;
  <p class="sub">${t('streak',s)}</p>
  <button class="pri" data-a="go">${t('start')}</button><p class="small">${t('demo')}</p></div>`)}
 
-async function start(){S={round:0,w:[0,0],ni:rnd()*10|0,log:[],op:null};$('#on').textContent=oName();$('#opn').textContent=oName();hudUp();snd(440,.05);
+async function start(){S={round:0,w:[0,0],ni:rnd()*10|0,log:[],op:null,cust:pickCust()};$('#on').textContent=oName();$('#opn').textContent=oName();hudUp();snd(440,.05);
  show(`<div class="card" style="text-align:center"><h2>${t('find')}</h2><div class="spin"></div><p class="sub" id="mm">${t('moment')}</p></div>`);
  await wait(1100);const m=$('#mm');if(m)m.textContent=t('found',oName());snd(660,.1);await wait(1000);ov.hidden=true;
  while(S.w[0]<2&&S.w[1]<2)await round();
