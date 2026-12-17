@@ -238,7 +238,7 @@ h3{font-size:17px;margin:20px 0 10px;font-weight:700}
 #story.on{display:flex}
 #story .sw{position:relative;width:100%;max-width:480px;height:100%;max-height:100dvh;background:#000;overflow:hidden}
 #story video{width:100%;height:100%;object-fit:cover;display:block}
-#story .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3;direction:rtl}
+#story .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3;direction:ltr}
 #story .bars i{flex:1;height:3px;border-radius:2px;background:#ffffff55;overflow:hidden}
 #story .bars i b{display:block;height:100%;width:0;background:#fff}
 #story .hd{position:absolute;top:22px;left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:3;color:#fff;font-weight:800;text-shadow:0 1px 4px #000a}
@@ -246,7 +246,7 @@ h3{font-size:17px;margin:20px 0 10px;font-weight:700}
 #story .hd .sp{flex:1}
 #story .hd button{background:#0006;border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;display:grid;place-items:center}
 #story .tap{position:absolute;top:70px;bottom:0;width:50%;z-index:2;background:none;border:0;cursor:pointer}
-#story .tap.prv{right:0}#story .tap.nxt{left:0}
+#story .tap.prv{left:0}#story .tap.nxt{right:0}
 .ch{display:flex;align-items:center;gap:14px;width:100%;text-align:start;border-radius:22px;padding:16px 14px;margin-bottom:12px;position:relative;overflow:hidden;min-height:104px}
 .ch .lg{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;flex:none;overflow:hidden}
 .ch .lg img{max-width:88%;max-height:88%;object-fit:contain}
@@ -902,7 +902,7 @@ $('#stNxt').onclick=()=>HS&&hlShow(HS.i+1);$('#stPrv').onclick=()=>HS&&hlShow(HS
 $('#stMute').onclick=()=>{if(!HS)return;HS.muted=!HS.muted;stV.muted=HS.muted;$('#stMute').textContent=HS.muted?'🔇':'🔊'};
 ['pointerdown'].forEach(ev=>$('#story').addEventListener(ev,e=>{if(e.target.closest('.tap'))stV.pause()}));
 ['pointerup','pointercancel'].forEach(ev=>$('#story').addEventListener(ev,()=>{if(HS&&stV.paused)stV.play().catch(()=>{})}));
-addEventListener('keydown',e=>{if(!HS)return;if(e.key==='Escape')hlClose();if(e.key==='ArrowLeft')hlShow(HS.i+1);if(e.key==='ArrowRight')hlShow(HS.i-1)});
+addEventListener('keydown',e=>{if(!HS)return;if(e.key==='Escape')hlClose();if(e.key==='ArrowRight')hlShow(HS.i+1);if(e.key==='ArrowLeft')hlShow(HS.i-1)});
 $('#hlRow').onclick=e=>{const b=e.target.closest('[data-hl]');if(b)hlOpen(+b.dataset.hl)};
 renderHl();
 function renderHub(){sync();$$('.thHub').forEach(e=>e.textContent=(S.thStreak||S.thCoffee||vsCnt())?'سلسلتك '+(S.thStreak||0)+'/4 · ألبوم Versus '+vsCnt()+'/8':'');$$('.hubProg').forEach(e=>e.textContent=S.registered?'ألبومك '+owned()+'/14 · قلوبك '+S.hearts:'')}
