@@ -58,6 +58,28 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch
 @keyframes sp{to{transform:rotate(360deg)}}
 .pi{font-family:var(--px);font-size:9px;color:#ffd23f}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+
+#intro{position:absolute;inset:0;z-index:20;overflow:hidden;background:#0a0716;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+#intro[hidden]{display:none}
+#icv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+#intro>*:not(canvas){position:relative;z-index:1}
+.ivs{font-family:var(--px);font-size:13px;color:#fff;letter-spacing:2px;opacity:0;animation:fin .4s .2s forwards;text-shadow:2px 2px 0 #000}
+.ivs b{color:#8fb8ff}.ivs i{font-style:normal;color:#ff9aa2}
+.iwm{display:flex;gap:2px;direction:ltr;font-family:var(--px);font-size:clamp(30px,10vw,46px);color:#ef6a00;text-shadow:3px 3px 0 #000,0 0 0 #fff;-webkit-text-stroke:1px #fff3}
+.iwm span{display:inline-block;transform:translateY(-120vh);animation:drop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.iwm span.ap{color:#e0457b}
+.ipen{font-family:var(--px);font-size:clamp(14px,4.6vw,20px);line-height:1.6;color:#ffd23f;text-shadow:3px 3px 0 #000;opacity:0;transform:scale(3);animation:zoomin .35s 1.5s steps(6) forwards}
+.itag{font:900 clamp(22px,7vw,32px)/1.3 Cairo,sans-serif;color:#fff;text-shadow:3px 3px 0 #000,-1px -1px 0 #ef6a00;opacity:0;animation:fin .3s 2.1s forwards;padding:4px 14px;background:#ef6a00;border:3px solid #000;box-shadow:5px 5px 0 #000}
+.ipress{font-family:var(--px);font-size:12px;color:#fff;margin-top:22px;opacity:0;animation:fin .1s 2.6s forwards,blink 1s 2.7s steps(2) infinite;text-shadow:2px 2px 0 #000}
+.ipress small{display:block;font:800 14px Cairo,sans-serif;margin-top:8px}
+.icopy{position:absolute!important;bottom:12px;left:0;right:0;font-family:var(--px);font-size:8px;color:#a99bd6;opacity:.8}
+@keyframes drop{to{transform:translateY(0)}}
+@keyframes fin{to{opacity:1}}
+@keyframes zoomin{to{opacity:1;transform:scale(1)}}
+@keyframes blink{50%{opacity:0}}
+#intro.go{animation:flash .5s steps(4) forwards}
+@keyframes flash{0%{filter:brightness(1)}25%{filter:brightness(3)}50%{filter:brightness(1)}100%{filter:brightness(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.iwm span,.ipen,.itag,.ivs,.ipress{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -74,6 +96,15 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch
     <div id="rule">٥ ضربات لكل لاعب · بعدها موت مفاجئ · برعاية<img id="rw" alt="Dunkin'"></div>
   </div>
   <div id="ov"></div>
+  <div id="intro" role="button" aria-label="اضغط للبدء">
+    <canvas id="icv" width="96" height="160"></canvas>
+    <div class="ivs"><b>VER</b><i>SUS</i> PRESENTS</div>
+    <div class="iwm" aria-label="DUNKIN'"><span style="animation-delay:.5s">D</span><span style="animation-delay:.6s">U</span><span style="animation-delay:.7s">N</span><span style="animation-delay:.8s">K</span><span style="animation-delay:.9s">I</span><span style="animation-delay:1s">N</span><span class="ap" style="animation-delay:1.15s">'</span></div>
+    <div class="ipen">PENALTY<br>SHOOTOUT</div>
+    <div class="itag">شجّع كورة مع دانكن ⚽</div>
+    <div class="ipress">PRESS START<small>اضغط للبدء</small></div>
+    <div class="icopy">© VERSUS × DUNKIN' · 1 PLAYER VS CPU</div>
+  </div>
 </div>
 <script>
 {
@@ -269,7 +300,25 @@ function result(w){seqStop();let s=+ls('vs_dk_streak')||0,v='';
  ${v}<p class="sub">انتصارات متتالية</p><div class="dots">${[...Array(NEED).keys()].map(i=>`<i class="${i<shown?'on':''}"></i>`).join('')}</div>
  <button class="pri" data-a="go">تحدي جديد ▶</button><button class="alt" data-a="menu">القائمة</button></div>`)}
 
-$('#rw').src=IMG_WM;fit();requestAnimationFrame(fit);setTimeout(fit,300);draw();menu();
+
+/* ---------- intro ---------- */
+const ic=$('#icv'),ix=ic.getContext('2d');let introOn=true;
+const stars=[...Array(40)].map(()=>[rnd()*96,rnd()*90,rnd()<.3?2:1,rnd()*3]);
+function introDraw(){if(!introOn)return;const t=performance.now()/1000;ix.fillStyle='#0a0716';ix.fillRect(0,0,96,160);
+ for(const st of stars){const y=(st[1]+t*8*st[2])%90;ix.fillStyle=(Math.sin(t*4+st[3])>0)?'#fff':'#8fb8ff';ix.fillRect(st[0]|0,y|0,1,1)}
+ // pitch scrolling toward viewer
+ for(let i=0;i<10;i++){const y=90+((i*8+t*16)%80);ix.fillStyle=i%2?'#2f9a3e':'#38ad48';ix.fillRect(0,y|0,96,8)}
+ ix.fillStyle='#0a0716';ix.fillRect(0,88,96,3);ix.fillStyle='#ef6a00';ix.fillRect(0,86,96,2);ix.fillStyle='#e0457b';ix.fillRect(0,84,96,2);
+ // bouncing ball
+ const bx=((t*30)%130)-17,by=140-Math.abs(Math.sin(t*4))*30;ix.fillStyle='#000';ix.fillRect(bx-3,150,7,2);ix.fillStyle='#fff';ix.fillRect(bx-3,by-3,6,6);ix.fillRect(bx-2,by-4,4,8);ix.fillRect(bx-4,by-2,8,4);ix.fillStyle='#222';ix.fillRect(bx-1,by-1,2,2);
+ requestAnimationFrame(introDraw)}
+introDraw();
+function jingle(){A();[[60,0],[64,.1],[67,.2],[72,.3],[76,.42],[79,.54],[84,.7]].forEach(([m,t])=>{tone(N(m),.18,'square',.06,t);tone(N(m-12),.2,'triangle',.07,t)});tone(N(84),.6,'square',.05,.85);tone(N(88),.6,'square',.04,.85);noise(.4,.06,3000)}
+let introBusy=false;
+async function introGo(){if(introBusy)return;introBusy=true;jingle();$('#intro').classList.add('go');await wait(520);introOn=false;$('#intro').hidden=true;menu()}
+$('#intro').addEventListener('click',introGo);
+addEventListener('keydown',e=>{if(introOn&&(e.key==='Enter'||e.code==='Space')){e.preventDefault();introGo()}});
+$('#rw').src=IMG_WM;fit();requestAnimationFrame(fit);setTimeout(fit,300);draw();hud();
 }
 </script>
 </body>
