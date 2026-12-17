@@ -182,7 +182,7 @@ function shooter(x,y,shirt,run){const l=run?(Math.sin(T*20)>0?2:-2):0;
  R(x-3,y-26,6,6,'#3a2414');R(x-5,y-20,10,10,shirt);R(x-5,y-20,10,1,'#fff5');R(x-7,y-19,2,8,shirt);R(x+5,y-19,2,8,shirt);R(x-4,y-10,8,4,'#111');R(x-4,y-6+l,3,6,'#f0c39a');R(x+1,y-6-l,3,6,'#f0c39a');
  g.fillStyle='#fff';g.font='6px "Press Start 2P",monospace';g.textAlign='center';g.fillText('10',x,y-12)}
 function ball(x,y,r){g.fillStyle='#000';g.beginPath();g.arc(x|0,(y|0)+1,r+.6,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x|0,y|0,r,0,7);g.fill();R(x-1,y-1,Math.max(1,r*.6),Math.max(1,r*.6),'#222')}
-function meter(){const m=scene.meter;if(!m)return;const x=24,y=222,w=144,h=9;R(x-2,y-2,w+4,h+4,'#000');R(x,y,w,h,'#5a1f2a');const gw=w*m.green*2;R(x+w/2-gw/2,y,gw,h,'#2f9a3e');if(!m.noY)R(x+w/2-w*.05,y,w*.1,h,'#ffd23f');
+function meter(){const m=scene.meter;if(!m)return;const x=24,y=222,w=144,h=9;R(x-2,y-2,w+4,h+4,'#000');R(x,y,w,h,'#111');const yw=w*m.green*2,gw=w*m.perf*2;R(x+w/2-yw/2,y,yw,h,'#ffd23f');R(x+w/2-gw/2,y,gw,h,'#31d36b');R(x,y,w,1,'#fff3');
  const px=x+m.v*w;R(px-1,y-4,3,h+8,'#fff');R(px-2,y-5,5,2,'#fff')}
 function banner(){const b=scene.banner;if(!b)return;const a=Math.min(1,(performance.now()-b.t)/180);g.fillStyle='#000c';g.fillRect(0,150,W,30*a);g.fillStyle=b.c;g.font='14px "Press Start 2P",monospace';g.textAlign='center';g.fillText(b.s,W/2,171);}
 const scene={aim:false,hover:null,meter:null,cheer:false,banner:null,kp:{x:96,dir:0,pose:'ready',y:GB,col:1},kShirt:'#ec3b47',sShirt:'#2f7cf6',sx:108,sy:222,run:false,b:{x:SPOT.x,y:SPOT.y-2,r:4}};
@@ -226,15 +226,15 @@ function hint(t,c){const h=$('#hint');h.innerHTML=t;h.style.background=c;h.hidde
 async function myShot(){resetScene(true);sfx.whistle();scene.aim=true;
  hint('⚽ دورك تسدد','#2f7cf6');tip('١) اضغط على نقطة في المرمى');
  const z=await ask_('aim');scene.aim=false;sfx.tick();
- const high=z[1]===0,sd=Math.max(0,S.me.length-5),green=high?.18:.27,spd=(1.1+sd*.1)*(high?1.15:1);
- tip('٢) وقّف المؤشر على الأخضر'+(high?' (العالية أصعب)':''));
- scene.meter={v:0,green,noY:1};const t0=performance.now();let run=true;
+ const high=z[1]===0,sd=Math.max(0,S.me.length-5),green=high?.2:.28,perf=high?.045:.06,spd=(1.1+sd*.1)*(high?1.15:1);
+ tip('٢) وقّف المؤشر: 🟩 أخضر = قول أكيد · 🟨 أصفر = على المرمى · ⬛ أسود = برا');
+ scene.meter={v:0,green,perf};const t0=performance.now();let run=true;
  (function mv(){if(!run)return;const t=(performance.now()-t0)/1000*spd;scene.meter.v=Math.abs((t%2)-1);requestAnimationFrame(mv)})();
  await ask_('meter');run=false;const off=Math.abs(scene.meter.v-.5),err=scene.meter.v<.5?-1:1;await wait(250);scene.meter=null;hint('');
- const onT=off<=green;
+ const onT=off<=green,perfect=off<=perf;
  let k=[rnd()*3|0,rnd()*2|0];const h=S.myCols;if(h.length>=3&&rnd()<.25){const c={};h.forEach(x=>c[x]=(c[x]||0)+1);k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0].split(',').map(Number)}
  S.myCols.push(z.join(','));
- return shotAnim({z,kc:k[0],kr:k[1],onT,err,mine:true})}
+ return shotAnim({z,kc:k[0],kr:k[1],onT,perfect,err,mine:true})}
 
 async function opShot(){resetScene(false);sfx.whistle();scene.aim=true;
  const z=[rnd()*3|0,rnd()*2|0],lim=4;let left=lim;
@@ -244,13 +244,13 @@ async function opShot(){resetScene(false);sfx.whistle();scene.aim=true;
  tip('قفزت!');
  return shotAnim({z,kc:k[0],kr:k[1],mine:false})}
 
-async function shotAnim(o){const {z,kc}=o,onT=o.onT!==false,perfect=false;
+async function shotAnim(o){const {z,kc}=o,onT=o.onT!==false,perfect=!!o.perfect;
  // run-up
  scene.run=true;await tween(500,p=>{scene.sx=108-8*p;scene.sy=222-14*p});scene.run=false;sfx.kick();
  // target
  let tx=COLX[z[0]]+(rnd()*10-5),ty=ROWY[z[1]]+(rnd()*6-3);let out=null;
  if(!onT){if(z[1]===0&&rnd()<.6){ty=GT-14;out='over'}else{tx=z[0]===1?(o.err<0?GL-14:GR+14):(z[0]===0?GL-14:GR+14);out='wide'}if(rnd()<.25){out='post';tx=z[0]===0?GL-1:z[0]===2?GR+1:tx;ty=out&&z[1]===0?GT-2:ty}}
- const saved=onT&&kc===z[0]&&o.kr===z[1];
+ const saved=onT&&!perfect&&kc===z[0]&&o.kr===z[1];
  // keeper dive
  const kx=COLX[kc],dir=kc===0?-1:kc===2?1:0,hy=o.kr===0?-12:0;
  const bx0=scene.b.x,by0=scene.b.y;
@@ -262,7 +262,7 @@ async function shotAnim(o){const {z,kc}=o,onT=o.onT!==false,perfect=false;
  let res;
  if(saved){sfx.save();res=0;const rx=ex+(rnd()<.5?-30:30);await tween(380,p=>{scene.b.x=ex+(rx-ex)*p;scene.b.y=ey+30*p;scene.b.r=2.4+1*p});scene.banner={s:'SAVED!',c:o.mine?'#ff9aa2':'#8fb8ff',t:performance.now()};tip(o.mine?'الحارس اختار نفس نقطتك وصدّها!':'صدّيتها! 🧤 اخترت نفس النقطة')}
  else if(!onT){out==='post'?sfx.post():sfx.miss();res=0;scene.banner={s:out==='post'?'POST!':out==='over'?'OVER!':'WIDE!',c:'#ffd23f',t:performance.now()};tip(o.mine?(out==='post'?'ضربت القائم!':out==='over'?'طلعت فوق العارضة':'طلعت برا المرمى'):(out==='post'?'الخصم ضرب القائم!':'الخصم ضيّعها!'))}
- else{sfx.goal();res=1;scene.b.inNet=true;scene.cheer=o.mine;await tween(200,p=>{scene.b.y=ey-2*p});scene.banner={s:'GOAL!',c:o.mine?'#8fb8ff':'#ff9aa2',t:performance.now()};tip(o.mine?'قوووول! ⚽ الحارس راح لنقطة ثانية':'الخصم سجّل، اخترت نقطة ثانية')}
+ else{sfx.goal();res=1;scene.b.inNet=true;scene.cheer=o.mine;await tween(200,p=>{scene.b.y=ey-2*p});scene.banner={s:'GOAL!',c:o.mine?'#8fb8ff':'#ff9aa2',t:performance.now()};tip(o.mine?(perfect?'أخضر! قول ما له حل 🔥':'قوووول! ⚽ الحارس راح لنقطة ثانية'):'الخصم سجّل، اخترت نقطة ثانية')}
  buzz(res?(o.mine?40:[30,30,30]):(o.mine?[30,30,30]:40));
  await wait(1500);scene.b.inNet=false;return res}
 
@@ -274,7 +274,7 @@ function menu(){S=null;started=false;seqStop();hud();resetScene(true);tip('جا�
  const s=+ls('vs_dk_streak')||0;
  show(`<div class="card"><img class="brand" alt="Dunkin'" src="${IMG_WM}"><p class="sub">تحدي Versus · واحد ضد واحد</p><h1>PENALTY<br>SHOOTOUT</h1><h2>ضربات الجزاء</h2>
  <div class="how"><span class="n">1</span><span>تسدد مرة وتحرس مرة، ٥ ضربات لكل واحد</span>
- <span class="n">2</span><span>⚽ دورك تسدد: اضغط نقطة في المرمى، وبعدها وقّف المؤشر على الأخضر وإلا تطلع برا</span>
+ <span class="n">2</span><span>⚽ دورك تسدد: اضغط نقطة في المرمى، وبعدها وقّف المؤشر. الأخضر = قول أكيد، الأصفر = على المرمى والحارس ممكن يصدها، الأسود = برا</span>
  <span class="n">3</span><span>🧤 دورك تصد: اضغط النقطة اللي تتوقع الخصم يسدد عليها</span>
  <span class="n">4</span><span>نفس النقطة = صدّة · نقطة ثانية = قول</span></div>
  <p class="sub">انتصاراتك المتتالية ${s}/10 في تحدي دانكن، والعاشرة تعطيك كوبون ١٠ أكواب قهوة وكرت لألبوم Versus</p>
@@ -283,7 +283,7 @@ function menu(){S=null;started=false;seqStop();hud();resetScene(true);tip('جا�
 async function start(){started=true;A();if(musOn)seqStart();const name=NAMES[rnd()*NAMES.length|0];S={me:[],op:[],myCols:[],name};$('#on').textContent=name;hud();
  show(`<div class="card"><h2>نبحث عن خصم</h2><div class="spin"></div><p class="sub" id="mm">لحظة...</p></div>`);
  await wait(1100);const m=$('#mm');if(m)m.textContent='لقينا خصمك: '+name+' من الفريق الأحمر';await wait(900);ov.hidden=true;
- await ask(`<div class="card"><h2>كيف تلعب؟</h2><div class="how" style="font-size:16px"><span class="n">⚽</span><span><b>دورك تسدد:</b> اضغط نقطة، ووقّف المؤشر على الأخضر</span><span class="n">🧤</span><span><b>دورك تصد:</b> اضغط النقطة اللي تبي تصدها</span><span class="n">=</span><span>نفس النقطة = <b>صدّة</b> · نقطة ثانية = <b>قول</b></span></div><button class="pri" data-a="ok">فهمت، يلا ▶</button></div>`);
+ await ask(`<div class="card"><h2>كيف تلعب؟</h2><div class="how" style="font-size:16px"><span class="n">⚽</span><span><b>دورك تسدد:</b> اضغط نقطة ووقّف المؤشر (🟩 قول أكيد · 🟨 على المرمى · ⬛ برا)</span><span class="n">🧤</span><span><b>دورك تصد:</b> اضغط النقطة اللي تبي تصدها</span><span class="n">=</span><span>نفس النقطة = <b>صدّة</b> · نقطة ثانية = <b>قول</b></span></div><button class="pri" data-a="ok">فهمت، يلا ▶</button></div>`);
  let res=0;
  while(!(res=decided())){
   if(S.me.length===5&&S.op.length===5&&!S.sd){S.sd=1;await ask(`<div class="card"><h1>SUDDEN<br>DEATH</h1><h2>موت مفاجئ</h2><p>تعادل ${S.me.filter(x=>x).length} - ${S.op.filter(x=>x).length}. ضربة لكل واحد، واللي يسجّل والثاني يضيّع يفوز.</p><button class="pri" data-a="ok">يلا</button></div>`)}
