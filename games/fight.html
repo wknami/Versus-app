@@ -23,15 +23,28 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align
 .vs{font-weight:800;color:var(--y);font-size:14px;text-align:center;line-height:1.2}
 .vs img{display:block;height:24px;margin:0 auto 3px;border-radius:5px}
 #cv{display:block;width:calc(100% - 16px);margin:0 8px;aspect-ratio:480/400;border-radius:14px;background:#223;box-shadow:0 6px 20px #0008}
-#pad{flex:1;direction:ltr;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));min-height:170px}
-.grp{display:grid;gap:8px}
-.mv{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(2,62px)}
-.ac{grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px)}
-.k{appearance:none;border:0;border-radius:18px;font:inherit;font-weight:800;color:var(--ink);background:#fff;box-shadow:0 5px 0 #0007;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:11px;touch-action:none;cursor:pointer}
-.k span{font-size:24px}
-.k.on{transform:translateY(4px);box-shadow:0 1px 0 #0007;filter:brightness(.9)}
-.k.p{background:var(--y)}.k.kk{background:#ffb020}.k.b{background:#9fb4ff}.k.s{background:#3ccf6a;color:#fff}.k.s.off{background:#55607a;color:#c7cde0}
-.k.j{background:#e8ecff}
+#pad{flex:1;direction:ltr;display:flex;align-items:center;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));min-height:170px}
+.body{position:relative;width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:16px 18px;border-radius:70px;background:linear-gradient(180deg,#e4e4ea,#b9b9c3);box-shadow:inset 0 3px 0 #fff9,inset 0 -6px 0 #0002,0 10px 24px #0009}
+.body::before{content:"";position:absolute;left:50%;top:10px;transform:translateX(-50%);width:34%;height:6px;border-radius:3px;background:#0001}
+.dp{position:relative;display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);flex:none}
+.dp .k{background:#26272e;color:#cfd2dc;border-radius:6px;box-shadow:0 4px 0 #0c0c10;font-size:20px}
+.dp .k span{font-size:18px}
+.dp .c{background:#26272e;position:relative}.dp .c::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#1a1b20;box-shadow:inset 0 2px 3px #000a}
+.dp [data-k=j]{grid-area:1/2;border-radius:6px 6px 0 0}.dp [data-k=l]{grid-area:2/1;border-radius:6px 0 0 6px}.dp .c{grid-area:2/2}.dp [data-k=r]{grid-area:2/3;border-radius:0 6px 6px 0}.dp [data-k=b]{grid-area:3/2;border-radius:0 0 6px 6px}
+.dp::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:#0000000f;z-index:-1}
+.mid{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.mid img{height:22px;border-radius:5px}
+.pill{display:flex;gap:10px}.pill i{display:block;width:30px;height:9px;border-radius:5px;background:#5c5e6a;transform:rotate(-24deg);box-shadow:inset 0 -2px 0 #0004}
+.pill+small{font-size:9px;font-weight:800;color:#5c5e6a;letter-spacing:1px}
+.ab{position:relative;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);flex:none}
+.ab::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:#0000000f}
+.ab .k{border-radius:50%;width:50px;height:50px;font-size:9px;box-shadow:0 4px 0 #0007,inset 0 -3px 0 #0003,inset 0 3px 0 #fff6;position:relative}
+.ab .k span{font-size:19px}
+.ab .k b{position:absolute;top:-4px;right:-2px;font-size:10px;background:#26272e;color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center}
+.ab [data-k=s]{grid-area:1/2}.ab [data-k=b]{grid-area:2/1}.ab [data-k=p]{grid-area:2/3}.ab [data-k=k]{grid-area:3/2}
+.k{appearance:none;border:0;font:inherit;font-weight:800;color:var(--ink);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;touch-action:none;cursor:pointer;padding:0}
+.k.on{transform:translateY(3px);box-shadow:0 1px 0 #0007!important;filter:brightness(.88)}
+.ab .k.p{background:var(--y)}.ab .k.kk{background:#ff9f1c}.ab .k.bb{background:#7f9bff;color:#fff}.ab .k.s{background:#3ccf6a;color:#fff}.ab .k.s.off{background:#8b90a0;color:#e3e6ef}
 #tip{text-align:center;font-size:11px;opacity:.6;margin:4px 0 0}
 #ov{position:absolute;inset:0;background:#0a1030ea;display:flex;align-items:center;justify-content:center;padding:18px;z-index:9}
 #ov[hidden]{display:none}
@@ -55,8 +68,8 @@ button.pri,button.sec{appearance:none;border:0;border-radius:14px;font:inherit;f
 .how .n{width:30px;height:30px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px}
 .dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
 .dots i{width:22px;height:10px;border-radius:5px;background:#14182b22}.dots i.on{background:var(--nb)}
-@media(max-height:700px){.mv{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px)}.ac{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px)}#pad{min-height:130px}.k span{font-size:20px}}
-@media(max-width:360px){.mv{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,52px)}.ac{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,54px)}}
+@media(max-height:700px){.dp{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px)}.ab{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px)}.ab .k{width:44px;height:44px}.body{padding:10px 14px}#pad{min-height:130px}}
+@media(max-width:370px){.dp{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px)}.ab{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px)}.ab .k{width:42px;height:42px}.body{padding:12px 10px}.mid img{height:18px}.pill i{width:22px}}
 </style>
 </head>
 <body>
@@ -67,17 +80,21 @@ button.pri,button.sec{appearance:none;border:0;border-radius:14px;font:inherit;f
  <div class="side op"><span class="nm" id="on">الخصم</span><span class="sc" id="so">0</span></div>
 </header>
 <canvas id="cv" width="960" height="800"></canvas>
-<p id="tip">الكيبورد: الأسهم للحركة والقفز · Z لكمة · X ركلة · C دفاع · V رمية الطرد</p>
-<div id="pad">
- <div class="grp mv">
-  <span></span><button class="k j" data-k="j" aria-label="قفز"><span>⤒</span>قفز</button><span></span>
-  <button class="k" data-k="l" aria-label="يسار"><span>◀</span></button><button class="k b" data-k="b" aria-label="دفاع"><span>🛡️</span>دفاع</button><button class="k" data-k="r" aria-label="يمين"><span>▶</span></button>
+<p id="tip">▲ قفز · ▼ دفاع · الكيبورد: الأسهم، Z لكمة، X ركلة، C دفاع، V رمية</p>
+<div id="pad"><div class="body">
+ <div class="dp">
+  <button class="k" data-k="j" aria-label="قفز"><span>▲</span></button>
+  <button class="k" data-k="l" aria-label="يسار"><span>◀</span></button><span class="c"></span><button class="k" data-k="r" aria-label="يمين"><span>▶</span></button>
+  <button class="k" data-k="b" aria-label="دفاع"><span>▼</span></button>
  </div>
- <div class="grp ac">
-  <span></span><button class="k s off" data-k="s" aria-label="رمية الطرد"><span>📦</span>رمية</button><span></span>
-  <button class="k kk" data-k="k" aria-label="ركلة"><span>🦵</span>ركلة</button><button class="k p" data-k="p" aria-label="لكمة"><span>👊</span>لكمة</button><span></span>
+ <div class="mid"><img src="data:image/webp;base64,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" alt="noon"><div class="pill"><i></i><i></i></div><small>VERSUS</small></div>
+ <div class="ab">
+  <button class="k s off" data-k="s" aria-label="رمية الطرد"><b>Y</b><span>📦</span>رمية</button>
+  <button class="k bb" data-k="b" aria-label="دفاع"><b>X</b><span>🛡️</span>دفاع</button>
+  <button class="k p" data-k="p" aria-label="لكمة"><b>A</b><span>👊</span>لكمة</button>
+  <button class="k kk" data-k="k" aria-label="ركلة"><b>B</b><span>🦵</span>ركلة</button>
  </div>
-</div>
+</div></div>
 <div id="ov" hidden></div>
 </div>
 <script>
