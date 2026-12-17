@@ -767,7 +767,7 @@ $('#scanBtn').onclick=()=>{$('#scanBtn').disabled=true;later(scanDone,1500)};
 $('#camIn').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=$('#camShot');im.src=URL.createObjectURL(f);im.hidden=false;later(scanDone,1500)};
 $$('[data-hub]').forEach(b=>b.onclick=()=>{const h=b.dataset.hub;if(h=='soon')return toast('تحدي '+b.dataset.n+' قريباً');if(h=='sb')return go('sb');if(h=='tca')return go('tca');if(h=='dk')return go('dk');if(h=='mcd')return go('mcd');if(h=='nj')return go('nj');if(h=='nn')return go('nn');S.sp=h=='ad'?'ad':h=='th'?'th':'m';go('scan')});
 /* highlights (stories) */
-const HL=[{k:'maestro',n:'مايسترو',lg:MA,cv:'stories/maestro-1.jpg',st:[{v:'stories/maestro-1.mp4?v=1',p:'stories/maestro-1.jpg'},{v:'stories/maestro-2.mp4?v=1',p:'stories/maestro-2.jpg'}]}];
+const HL=[{k:'maestro',n:'مايسترو',lg:MA,cv:'stories/maestro-1.jpg',st:[{v:'stories/maestro-1.mp4?v=1',p:'stories/maestro-1.jpg'},{v:'stories/maestro-2.mp4?v=1',p:'stories/maestro-2.jpg'}]},{k:'dunkin',n:'دانكن',lg:'logos/dunkin.webp',st:[{v:'stories/dunkin-1.mp4?v=1',p:'stories/dunkin-1.jpg'}]}];
 const hlSeen=()=>{try{return JSON.parse(localStorage.getItem('vs_hl_seen')||'{}')}catch(e){return{}}};
 function renderHl(){const sn=hlSeen();$('#hlRow').innerHTML=HL.map((h,i)=>`<button class="hl${sn[h.k]?' seen':''}" role="listitem" data-hl="${i}"><span class="rg"><span><img class="lgo" src="${h.lg}" alt=""></span></span><b>${esc(h.n)}</b></button>`).join('')}
 let HS=null;const stV=$('#stV');
