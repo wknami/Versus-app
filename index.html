@@ -366,6 +366,15 @@ nav button[aria-current=page] svg{color:var(--y)}
 .game .ic.em{font-size:30px}
 .sponsor.sps{color:#fff}.sponsor.sps img{width:44px;height:44px;border-radius:12px;object-fit:contain;background:var(--sl,#fff)}
 .sponsor.sps span{color:#ffffffcc}
+
+/* top players */
+.tph{display:flex;align-items:baseline;gap:8px;direction:ltr;justify-content:flex-end}.tph span{font-size:12px;color:var(--mut);font-weight:700;direction:rtl}
+.tpb .rk{margin-bottom:6px;padding:8px 12px}.tpb .rk .pt{color:var(--y);font-size:14px}
+.tpgap{text-align:center;color:var(--mut);letter-spacing:4px;margin:2px 0 6px}
+.rk.tpme{background:linear-gradient(90deg,#ffd23d22,#ffd23d08);border:2px solid var(--y);box-shadow:0 0 0 3px #ffd23d22,0 0 18px #ffd23d55;animation:tpglow 2.2s ease-in-out infinite}
+@keyframes tpglow{50%{box-shadow:0 0 0 3px #ffd23d33,0 0 28px #ffd23d88}}
+.tpup{font-style:normal;color:#00d26a;font-size:12px;margin-inline-start:6px;font-weight:900}
+.tph2{text-align:center;font-size:12px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -468,8 +477,8 @@ nav button[aria-current=page] svg{color:var(--y)}
 <button class="game" data-play="xo"><span class="tag">متاح</span><span class="ic" style="background:#1e8bff26"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-width="5" stroke-linecap="round"><path d="M5 5l11 11M16 5L5 16" stroke="#1e8bff"/><circle cx="25" cy="25" r="6.5" stroke="#ff3326"/></svg></span><b>XO</b><span class="mut">١ ضد ١ · ٣ قطع · ٣ جولات</span></button>
 <button class="game" data-play="jk"><span class="tag">جديد</span><span class="ic" style="background:#ff332626"><svg width="36" height="36" viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="6" fill="none" stroke="#ff3326" stroke-width="3"/><circle cx="12" cy="12" r="3.5" fill="#1e8bff"/><circle cx="24" cy="12" r="3.5" fill="#ff3326"/><circle cx="12" cy="24" r="3.5" fill="#ffd23d"/><circle cx="24" cy="24" r="3.5" fill="#00bd45"/></svg></span><b>جاكارو</b><span class="mut">١ ضد ١ · ٤ قطع</span></button>
 </div>
-<h3>مواجهات شغالة الحين</h3>
-<div class="live" id="live"></div>
+<h3 class="tph">Top players <span>أفضل ١٠ لاعبين</span></h3>
+<div id="mBoard"></div>
 <div class="sponsor" style="margin-top:16px"><img src="data:image/webp;base64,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" alt=""><div><b>جائزة الأسبوع من مايسترو</b><span>أعلى ١٠ لاعبين يدخلون حلقة الاستوديو</span></div></div>
 </section>
 
@@ -841,8 +850,8 @@ function spLobby(x){const c=SPX[x],sec=$('#s-'+x),lb=$('#lb-'+x),pl=sec.querySel
 </div>
 <h3>التحديات</h3>
 <div class="games${c.g.length==1?' one':''}">${c.g.map((g,i)=>`<button class="game" data-spg="${x}:${i}"><span class="tag">${i==0?'متاح':'جديد'}</span><span class="ic em" style="background:${c.sc}33">${g[2]}</span><span style="display:flex;flex-direction:column;gap:4px"><b>${esc(g[1])}</b><span class="mut">${esc(g[3])}</span></span></button>`).join('')}</div>
-<h3>مواجهات شغالة الحين</h3>
-<div class="live">${lv.map(d=>`<div class="lv"><span class="av ${d[1]}">${esc(d[0][0])}</span>${esc(d[0])} <span class="vs">VS</span> ${esc(d[2])}<span class="av ${d[3]}">${esc(d[2][0])}</span><span class="g">${esc(d[4])}</span></div>`).join('')}</div>
+<h3 class="tph">Top players <span>أفضل ١٠ لاعبين</span></h3>
+${spBoard(x)}
 <div class="sponsor sps" style="margin-top:16px;background:linear-gradient(120deg,${c.sc},#162055);${sty}"><img src="${c.lg}" alt=""><div><b>جائزة الأسبوع من ${esc(c.n)}</b><span>أعلى ١٠ لاعبين يدخلون حلقة الاستوديو</span></div></div>`;
 }
 function spPlay(x,i){const c=SPX[x],sec=$('#s-'+x),g=c.g[i];const u=spUrl(x,g[0]);
@@ -852,6 +861,27 @@ function spPlay(x,i){const c=SPX[x],sec=$('#s-'+x),g=c.g[i];const u=spUrl(x,g[0]
 document.addEventListener('click',e=>{const lg=e.target.closest('.spLobby [data-go]');if(lg){go(lg.dataset.go);return}
  const t=e.target.closest('[data-spg]');if(t){const [x,i]=t.dataset.spg.split(':');spPlay(x,+i);return}
  const b=e.target.closest('[data-splb]');if(b){const x=b.dataset.splb;({th:renderTh,mcd:renderMc,nj:renderNj,nn:renderNn,tca:renderCa,dk:renderDk}[x]||(()=>{}))();spLobby(x)}});
+
+
+/* ===== Top players board per sponsor: top 10 + your rank (starts ~110, every win lifts you) ===== */
+const TPN=[['فيصل','b'],['لمى','r'],['عبدالله','b'],['سارة','r'],['نوف','r'],['خالد','b'],['ماجد','b'],['هيا','r'],['سعود','b'],['دانة','r'],['سلمان','b'],['ريم','r'],['تركي','b'],['جود','r'],['بندر','b'],['شهد','r'],['نواف','b'],['رغد','r']];
+const SPVS={th:'th',ninja:'nj',noon:'nn',mcd:'mcd',tca:'tca',dk:'dk',sb:'sb'};
+function spWin(x){if(!S.spW||typeof S.spW!='object')S.spW={};S.spW[x]=(S.spW[x]||0)+1;try{save()}catch(e){}}
+addEventListener('message',e=>{const d=e.data;if(!d||!d.win||!SPVS[d.vs])return;const x=SPVS[d.vs],f=$('#s-'+x+' iframe');if(!f||e.source!==f.contentWindow)return;spWin(x)});
+function spBoard(x){
+ const w=(S.spW&&S.spW[x])||0,seed=[...x].reduce((a,c)=>a+c.charCodeAt(0),0);
+ const top=Array.from({length:10},(_,i)=>{const n=TPN[(seed+i*5)%TPN.length];return {n:n[0],s:n[1],p:1240-i*48-((seed*7+i*13)%30)}});
+ const p10=top[9].p,me=240+w*35;let rank;
+ if(me>p10){rank=top.filter(r=>r.p>=me).length+1}else rank=Math.max(11,10+Math.round((p10-me)/5.6));
+ if(!S.spLR||typeof S.spLR!='object')S.spLR={};const last=S.spLR[x],up=last&&last>rank?last-rank:0;
+ S.spLR[x]=rank;try{save()}catch(e){}
+ let list=top.map((r,i)=>({...r,rank:i+1}));
+ if(rank<=10){list.splice(rank-1,0,{n:S.name,s:S.side||'b',p:me,rank,me:1});list=list.slice(0,10).map((r,i)=>({...r,rank:i+1}))}
+ const row=r=>`<div class="rk${r.me?' me tpme':''}${r.rank<=3?' q':''}"><span class="n">${r.rank<=3?['🥇','🥈','🥉'][r.rank-1]:r.rank}</span><span class="av ${r.s}">${esc((r.n||'؟')[0])}</span><span class="nm">${esc(r.n)}${r.me?' (أنت)':''}${r.me&&up?`<em class="tpup">▲ ${up}</em>`:''}</span><span class="pt">${r.p}</span></div>`;
+ const meRow=`<div class="rk me tpme"><span class="n">${rank}</span><span class="av ${S.side||'b'}">${esc((S.name||'؟').trim()[0]||'؟')}</span><span class="nm">${esc(S.name)} (أنت)${up?`<em class="tpup">▲ ${up}</em>`:''}</span><span class="pt">${me}</span></div>`;
+ const hint=rank<=10?'أنت داخل أفضل ١٠! حافظ على مركزك':`ترتيبك ${rank} · كل فوز يرفعك تقريباً ٦ مراكز`;
+ return `<div class="tpb">${list.map(row).join('')}${rank>10?`<div class="tpgap">• • •</div>${meRow}`:''}<div class="mut tph2">${hint}</div></div>`;
+}
 
 $$('[data-hub]').forEach(b=>b.onclick=()=>{const h=b.dataset.hub;if(h=='soon')return toast('تحدي '+b.dataset.n+' قريباً');if(h=='sb')return go('sb');if(h=='tca')return go('tca');if(h=='dk')return go('dk');if(h=='mcd')return go('mcd');if(h=='nj')return go('nj');if(h=='nn')return go('nn');S.sp=h=='ad'?'ad':h=='th'?'th':'m';go('scan')});
 /* highlights (stories) */
@@ -885,7 +915,7 @@ function renderHome(){
   sync();
   $('#stk').innerHTML=[0,1,2,3].map(i=>`<i class="${i<S.streak?'on':''}"></i>`).join('');
   $('#stkHint').textContent=S.pizza&&!S.used?'مبروك! بيتزا لارج مجانية تنتظرك في المحفظة':S.streak>=4?'كملت السلسلة! ابدأ سلسلة جديدة':`باقي ${4-S.streak} فوز وتاخذ بيتزا لارج مجانية من مايسترو`;
-  $('#live').innerHTML=liveData.map(d=>`<div class="lv"><span class="av ${d[1]}">${esc(d[0][0])}</span>${esc(d[0])} <span class="vs">VS</span> ${esc(d[2])}<span class="av ${d[3]}">${esc(d[2][0])}</span><span class="g">${esc(d[4])}</span></div>`).join('');
+  $('#mBoard').innerHTML=spBoard('m');
 }
 $$('[data-play]').forEach(b=>b.onclick=()=>{if(S.hearts<=0)return noHearts();S.game=b.dataset.play;go('match')});
 $$('[data-soon]').forEach(b=>b.onclick=()=>toast('جاكارو جاي قريب'));
@@ -971,7 +1001,7 @@ function endMatch(res,quit){
   const won=res=='w'&&!S.claimed.includes(S.matchId),jk=S.game=='jk',GN=jk?'جاكارو':'XO';
   const sc=jk?'':`<div class="pips" style="margin:12px 0">${[0,1,2].map(i=>{const r=S.res[i];return `<span class="pip ${r||''}">${r=='w'?'فوز':r=='l'?'خسارة':'—'}</span>`}).join('')}</div>`;
   if(won){
-    S.claimed.push(S.matchId);S.claimed=S.claimed.slice(-50);
+    S.claimed.push(S.matchId);S.claimed=S.claimed.slice(-50);spWin('m');
     S.bal+=10;S.hist.unshift(['فوز '+GN+' ضد '+opp[0],'+10']);
     if(S.streak>=4)S.streak=0;S.streak++;
     const pz=S.streak==4;if(pz){S.pizza=true;S.used=false;S.hist.unshift(['مكافأة سلسلة ٤ انتصارات','بيتزا'])}
@@ -1247,7 +1277,7 @@ const TIERS=[{k:'c',n:'عادي',col:'#22c55e',c2:'#22c55e55'},{k:'b',n:'برو�
 const TN=Object.fromEntries(TIERS.map(t=>[t.k,t]));
 const CARDS=[[1,'c','مارغريتا',1],[2,'c'],[3,'c'],[4,'c'],[5,'c'],[6,'b','باربكيو دجاج',1],[7,'b'],[8,'b'],[9,'s','دجاج حار',1],[10,'s'],[11,'g','بيبروني',1],[12,'d','ستيك ترفل',1],[13,'d'],[14,'d']].map(([no,t,name,real])=>({no,t,name:name||'كرت '+no,real:!!real,img:'cards/'+t+'.webp'}));
 const CFG={odds:{c:60,b:25,s:10,g:4,d:1},stock:{g:50,d:10},rareOn:{g:true,d:true},prize:100000,winners:10,winnersSoFar:2,cond:'all',hearts:10,daily:10};
-const KEY='versus-gamenight-v1',SF=['name','side','registered','streak','bal','pizza','used','hist','hearts','album','log','claimed','day','grand','winnerNo','forceNext','adWins','adStreak','adCredit','sp','thStreak','thCoffee','thUsed','vsAlb','caStreak','caFree','caUsed','dkStreak','dkFree','dkUsed','mcStreak','mcMeal','mcUsed','njStreak','njCoupon','njUsed','njAlb','njDone','nnStreak','nnVoucher','nnUsed'];
+const KEY='versus-gamenight-v1',SF=['spW','spLR','name','side','registered','streak','bal','pizza','used','hist','hearts','album','log','claimed','day','grand','winnerNo','forceNext','adWins','adStreak','adCredit','sp','thStreak','thCoffee','thUsed','vsAlb','caStreak','caFree','caUsed','dkStreak','dkFree','dkUsed','mcStreak','mcMeal','mcUsed','njStreak','njCoupon','njUsed','njAlb','njDone','nnStreak','nnVoucher','nnUsed'];
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.3 4.5 7 4.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 3.7 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function save(){try{const o={};SF.forEach(k=>o[k]=S[k]);localStorage.setItem(KEY,JSON.stringify({s:o,cfg:CFG}))}catch(e){}}
