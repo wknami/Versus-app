@@ -143,7 +143,7 @@ const TX={
   patty:'لحم',cheese:'جبن',lettuce:'خس',tomato:'طماطم',onion:'بصل',pickle:'مخلل',bunT:'خبز فوق',bunB:'خبز تحت',
   tag:'تحدي Versus · واحد ضد واحد',title:'برجر ١٠٠٪',
   intro:'الملعقة تتحرك يمين ويسار وماسكة مكوّن. نزّله في نص الخبزة بالضبط، وبالترتيب اللي في الطلب.',
-  h1:'اضغط "نزّل" أو المس الشاشة عشان تطيّح المكوّن',h2:'إذا المكوّن مو اللي في الطلب خلّه يعدّي، تنزيله يخرب البرجر (−٧٪)',
+  h1:'اضغط "نزّل" أو المس الشاشة عشان تطيّح المكوّن',h2:'المكوّنات تجيك بنفس ترتيب الطلب، وشغلك تنزّلها في نص الخبزة بالضبط',
   h3:'كل ما كان أقرب للنص زادت دقتك، وإذا طلع برا البرجر يطيح (−٨٪)',h4:'الأقرب لـ١٠٠٪ ياخذ البرجر، والتعادل للأسرع. أول واحد ياخذ برجرين يفوز',
   streak:(s)=>`انتصاراتك المتتالية ${s}/4 في تحدي ماكدونالدز، والرابعة تعطيك وجبة مجانية وكرت لألبوم Versus`,
   start:'ابدأ التحدي',demo:'نسخة تجريبية. الخصم محاكاة وليس لاعب حقيقي.',find:'نبحث عن خصم',moment:'لحظة...',found:n=>'لقينا خصمك: '+n+' من الفريق الأحمر',
@@ -164,7 +164,7 @@ const TX={
   patty:'Patty',cheese:'Cheese',lettuce:'Lettuce',tomato:'Tomato',onion:'Onion',pickle:'Pickles',bunT:'Top bun',bunB:'Bottom bun',
   tag:'Versus challenge · 1 vs 1',title:'Burger 100%',
   intro:'The spatula slides left and right holding an ingredient. Drop it dead center on the bun, in the order on the ticket.',
-  h1:'Tap "Drop" or the screen to release the ingredient',h2:'Not the one on the ticket? Let it pass. Dropping it ruins the burger (−7%)',
+  h1:'Tap "Drop" or the screen to release the ingredient',h2:'Ingredients come in the ticket order, your job is to drop them dead center',
   h3:'The closer to center, the higher your accuracy. Miss the stack and it falls (−8%)',h4:'Closest to 100% takes the burger, ties go to the faster. First to 2 burgers wins',
   streak:(s)=>`Your win streak in the McDonald's challenge: ${s}/4. The 4th gets you a free meal and a Versus album card`,
   start:'Start the challenge',demo:'Demo version. The opponent is simulated, not a real player.',find:'Finding an opponent',moment:'One moment...',found:n=>'Found your opponent: '+n+' from the red team',
@@ -211,9 +211,9 @@ icons();
 
 /* ---------- rounds ---------- */
 const RD=[
- {p:2,tp:[1,1],sp:.5,dc:.3,var:0,om:.905,os:.055,ow:.05,od:.04,ot:1.55},
- {p:3,tp:[1,2],sp:.68,dc:.36,var:.1,om:.885,os:.06,ow:.07,od:.06,ot:1.4},
- {p:4,tp:[1,2],sp:.85,dc:.42,var:.28,om:.865,os:.065,ow:.09,od:.08,ot:1.3}
+ {p:2,tp:[1,1],sp:.5,dc:0,var:0,om:.905,os:.055,ow:0,od:.04,ot:1.55},
+ {p:3,tp:[1,2],sp:.68,dc:0,var:.1,om:.885,os:.06,ow:0,od:.06,ot:1.4},
+ {p:4,tp:[1,2],sp:.85,dc:0,var:.28,om:.865,os:.065,ow:0,od:.08,ot:1.3}
 ];
 function makeOrder(R){const o=[];for(let i=0;i<R.p;i++){o.push('patty');const n=R.tp[0]+(rnd()*(R.tp[1]-R.tp[0]+1)|0);const pool=TOP.slice();if(i===0){o.push('cheese');pool.splice(0,1)}const m=i===0?n-1:n;for(let j=0;j<m;j++){const q=i>0&&j===0&&rnd()<.55?'cheese':pool[rnd()*pool.length|0];o.push(q)}}o.push('bunT');
  for(let i=1;i<o.length;i++)if(o[i]===o[i-1]&&o[i]!=='patty')o[i]=TOP.find(x=>x!==o[i-1]&&x!==o[i+1]);return o}
