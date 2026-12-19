@@ -270,6 +270,7 @@ h3{font-size:17px;margin:20px 0 10px;font-weight:700}
 .ch.tca{background:linear-gradient(120deg,#a0785a,#0b1124 74%);border-color:#eea87c;box-shadow:0 0 26px #eea87c33}
 #s-tca.on{display:flex;flex-direction:column}#caFrame{flex:1;width:100%;min-height:520px;border:0;border-radius:20px;background:#211912}
 .ch.dk{background:linear-gradient(120deg,#ef6a00,#0b1124 74%);border-color:#ff9a4a;box-shadow:0 0 26px #ef6a0033}
+#s-dm.on{display:flex;flex-direction:column}#dmFrame{flex:1;width:100%;min-height:600px;border:0;border-radius:20px;background:#2a1440}
 #s-dk.on{display:flex;flex-direction:column}#dkFrame{flex:1;width:100%;min-height:560px;border:0;border-radius:20px;background:#fff6ec}
 .dkbar{background:#ef6a0022;border-color:#ff9a4a66}#dkStk{gap:3px;max-width:150px}#dkStk i{height:10px}
 .cabar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#a0785a22;border:1px solid #eea87c66;border-radius:16px;padding:8px 12px;margin-bottom:10px;font-size:13px}.cabar .streak{margin:0;flex:1;max-width:130px}.cabar b{color:#fff}
@@ -694,9 +695,16 @@ html[dir=ltr] .gnh{justify-content:flex-start}
 <div class="row"><div><div style="font-weight:900;font-size:18px">سلسلة الفوز</div><div class="mut" style="color:#e6d6f5">٤ انتصارات ورا بعض = ٥٠ ريال</div></div><div style="text-align:center"><div class="big"><span id="adCredit">0</span></div><div class="mut" style="color:#e6d6f5">ريال بمحفظتك</div></div></div>
 <div class="streak" id="adStk"></div>
 </div>
-<h3>لعبة التحدي</h3>
+<h3>ألعاب التحدي</h3>
 <button class="game" data-play="un" style="width:100%;flex-direction:row;align-items:center;min-height:0"><span class="tag">متاح</span><span class="ic" style="background:#8e44ff26;flex:none"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="8" width="18" height="26" rx="4" fill="#8e44ff" transform="rotate(-12 13 21)"/><rect x="12" y="6" width="18" height="26" rx="4" fill="#ff4f9a"/><rect x="20" y="8" width="18" height="26" rx="4" fill="#f5b82e" transform="rotate(12 29 21)"/></svg></span><span style="display:flex;flex-direction:column;gap:2px;margin-inline-start:12px"><b>آخر ورقة</b><span class="mut">١ ضد ١ · طابق اللون أو الرقم، وخلّص أوراقك قبل خصمك</span></span></button>
+<button class="game" id="adDama" style="width:100%;flex-direction:row;align-items:center;min-height:0;margin-top:10px"><span class="tag">جديد</span><span class="ic" style="background:#e9c46a26;flex:none"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="6" fill="#e9c46a"/><rect x="6" y="6" width="28" height="28" rx="3" fill="#f6ecdc"/><path d="M6 6h7v7H6zM20 6h7v7h-7zM13 13h7v7h-7zM27 13h7v7h-7zM6 20h7v7H6zM20 20h7v7h-7zM13 27h7v7h-7zM27 27h7v7h-7z" fill="#6b3490"/><circle cx="16.5" cy="16.5" r="5" fill="#fff8ec" stroke="#b8862f" stroke-width="1.5"/><circle cx="23.5" cy="30.5" r="5" fill="#7a3f9c" stroke="#e9c46a" stroke-width="1.5"/></svg></span><span style="display:flex;flex-direction:column;gap:2px;margin-inline-start:12px"><b>داما آني وداني</b><span class="mut">١ ضد ١ · الأكل إجباري، وصّل آخر صف وتصير ملكة</span></span></button>
 <p class="note">كرت Versus البنفسجي يجيك مع طلبات آني وداني</p>
+</section>
+
+<!-- aani dani: dama -->
+<section class="screen" id="s-dm">
+<div class="top"><button class="pill" data-go="ad">‹ رجوع</button><span class="pill" style="background:#542c6e;color:#fff"><img src="logos/aani.webp" alt="" style="width:20px;height:20px;border-radius:5px">آني وداني × Versus</span></div>
+<iframe id="dmFrame" title="داما آني وداني" src="about:blank" data-src="games/dama.html?v=1"></iframe>
 </section>
 
 <!-- last card game -->
@@ -801,6 +809,7 @@ function go(id){
   if(id=='home')renderHome();
   if(id=='hub')renderHub();
   if(id=='ad')renderAd();
+  {const df=$('#dmFrame');if(df){if(id=='dm')df.src=df.dataset.src;else if(df.getAttribute('src')!='about:blank')df.src='about:blank'}}
   if(id=='th')renderTh();
   if(id=='tca')renderCa();
   if(id=='dk')renderDk();
@@ -1470,6 +1479,13 @@ function endUno(won,quit){
   ${S.hearts>0?'<button class="btn" data-a="again" style="margin-top:14px">تحدي ثاني</button>':'<button class="btn" data-a="scan" style="margin-top:14px">امسح كرت جديد</button>'}<button class="btn ghost" data-a="ad" style="margin-top:10px">صفحة التحدي</button>`);
 }
 function renderAd(){sync();$('#adStk').innerHTML=[0,1,2,3].map(i=>`<i class="${i<(S.adStreak||0)?'on':''}"></i>`).join('');$('#adCredit').textContent=S.adCredit||0;const need=+CFG.adNeed||20,w=S.adWins||0;$('#adWins').textContent=Math.min(w,need)+'/'+need;$('#adBar').style.width=Math.min(100,w/need*100)+'%';$('#adHint').textContent=w>=need?'تأهلت! بنتواصل معك لموعد نهائي الاستوديو':'باقي لك '+(need-w)+' فوز وتتأهل لنهائي السيارة في الاستوديو'}
+$('#adDama').onclick=()=>{if(S.hearts<=0)return noHearts();go('dm')};
+addEventListener('message',e=>{const d=e.data;if(!d||d.vs!=='aani'||d.game!=='dama'||e.source!==$('#dmFrame').contentWindow)return;
+ if(d.draw)return toast('تعادل بالداما · ما انحسب فوز ولا خسارة');
+ if(d.win){S.bal+=10;S.adWins=(S.adWins||0)+1;S.hist.unshift(['فوز داما آني وداني','+10']);S.adStreak=(S.adStreak||0)+1;
+  if(S.adStreak>=4){S.adStreak=0;S.adCredit=(S.adCredit||0)+50;S.hist.unshift(['سلسلة ٤ انتصارات · آني وداني','+50 ريال']);toast('+٥٠ ريال رصيد آني وداني!')}else toast('فزت! +١٠ نقاط · السلسلة '+S.adStreak+'/4')}
+ else{S.hearts=Math.max(0,S.hearts-1);S.adStreak=0;toast('خسرت قلب · باقي لك '+S.hearts)}
+ save();sync()});
 
 /* intro */
 {const el=$('#intro');let gone=false;const hide=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
