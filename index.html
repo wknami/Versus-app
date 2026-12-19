@@ -617,7 +617,7 @@ html[dir=ltr] .gnh{justify-content:flex-start}
 <div class="spPlay" hidden>
 <div class="top"><button class="pill" data-splb="th">‹ رجوع</button><span class="pill" style="background:#fff;color:#c8102e"><img src="logos/tims_wm.webp" alt="Tim Hortons" style="height:16px;width:auto">× Versus</span></div>
 <div class="thbar"><span>السلسلة <b class="thStk">0</b>/4</span><div class="streak" id="thStk"></div><button class="pill" data-go="album" style="font-size:12px">ألبوم Versus <b class="vsCnt">0</b>/8</button></div>
-<div class="thsw" hidden role="group" aria-label="اختر اللعبة"><button data-thg="games/tims.html?v=5" aria-pressed="true">باريستا طاير</button><button data-thg="games/stack.html?v=5" aria-pressed="false">ترتيب الأكواب</button><button data-thg="games/timer.html?v=8" aria-pressed="false">٥ ثواني</button></div>
+<div class="thsw" hidden role="group" aria-label="اختر اللعبة"><button data-thg="games/tims.html?v=5" aria-pressed="true">باريستا طاير</button><button data-thg="games/stack.html?v=9" aria-pressed="false">Coffee Code</button><button data-thg="games/timer.html?v=8" aria-pressed="false">٥ ثواني</button></div>
 <iframe id="thFrame" title="لعبة تيم هورتنز" src="about:blank" data-src="games/tims.html?v=5" loading="lazy"></iframe>
 </div>
 </section>
@@ -844,7 +844,7 @@ $('#camIn').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
 /* ===== sponsor lobby: every sponsor page follows the Maestro home layout ===== */
 const SPX={
  th:{n:'تيم هورتنز',lg:'logos/tims.webp',sl:'#fff',sc:'#8a0c20',t:'Tims Coffee Challenge',p:'٤ انتصارات ورا بعض = <b>قهوة مجانية</b> + كرت Versus',k:'thStreak',need:4,rw:'قهوة مجانية من تيم هورتنز',
-  g:[['games/tims.html','باريستا طاير','☕','وصّل الطلب بين أبراج الأكواب'],['games/stack.html','ترتيب الأكواب','🥤','رتّب الأوراق بالترتيب السري'],['games/timer.html','٥ ثواني','🧊','عبّي الكوب الشفاف لين 5.00 ثانية']]},
+  g:[['games/tims.html','باريستا طاير','☕','وصّل الطلب بين أبراج الأكواب'],['games/stack.html?v=9','Coffee Code','🥤','رتّب الأكواب واكشف الترتيب المخفي · مواجهة مباشرة'],['games/timer.html','٥ ثواني','🧊','عبّي الكوب الشفاف لين 5.00 ثانية']]},
  mcd:{n:'ماكدونالدز',lg:'logos/mcd.webp',sl:'#da291c',sc:'#9b1a10',t:'McDonald\u2019s Challenge',p:'٤ انتصارات ورا بعض = <b>وجبة مجانية</b> + كرت Versus',k:'mcStreak',need:4,rw:'وجبة مجانية من ماكدونالدز',
   g:[['games/pepsi.html','٥ ثواني · بيبسي','🥤','املأ كوب البيبسي ووقّفه عند 5.00 ثانية بالضبط'],['games/burger.html?v=5','برجر ١٠٠٪','🍔','ابنِ البرجر بالترتيب وفي نص الخبزة بالضبط']]},
  nj:{n:'نينجا',lg:'logos/ninja.webp',sl:'#39c1cb',sc:'#147880',t:'Ninja Challenge',p:'كمّل الألبوم واربح <b>5,000</b> ريال رصيد نينجا',k:'njStreak',need:4,rw:'كوبون ٥٠ ريال من نينجا',alb:'nj',
@@ -1507,7 +1507,7 @@ function vcHTML(i,big){const a=S.vsAlb||[],n=a[i]||0,c=VC[i],r=VR[c[1]];
 function renderVs(){$('#vsGrid').innerHTML=VC.map((c,i)=>vcHTML(i)).join('');$$('.vsCnt').forEach(e=>e.textContent=vsCnt())}
 function renderTh(){const k=S.thStreak||0;$('#thStk').innerHTML=[0,1,2,3].map(i=>`<i class="${i<k?'on':''}"></i>`).join('');$$('.thStk').forEach(e=>e.textContent=k);$$('.vsCnt').forEach(e=>e.textContent=vsCnt())}
 addEventListener('message',e=>{const d=e.data;if(!d||d.vs!=='th'||e.source!==$('#thFrame').contentWindow)return;
-  S.thStreak=d.streak;if(d.win){S.bal+=10;S.hist.unshift(['فوز باريستا طاير · تيم هورتنز','+١٠'])}
+  S.thStreak=d.streak;if(d.win){S.bal+=10;S.hist.unshift(['فوز '+({stack:'Coffee Code',timer:'٥ ثواني'}[d.game]||'باريستا طاير')+' · تيم هورتنز','+١٠'])}
   if(d.reward){S.thCoffee=(S.thCoffee||0)+1;if(!Array.isArray(S.vsAlb)||S.vsAlb.length!==VC.length)S.vsAlb=Array(VC.length).fill(0);const i=vsDraw(),isNew=!S.vsAlb[i];S.vsAlb[i]++;
     S.hist.unshift(['قهوة مجانية + كرت Versus · تيم هورتنز','🎁']);save();renderTh();
     setTimeout(()=>sheet(`<div class="mut">٤ انتصارات ورا بعض في تيم هورتنز</div><div class="big" style="color:var(--y)">${isNew?'كرت جديد!':'كرت مكرر'}</div>${vcHTML(i,true)}<div class="prize" style="margin-top:4px"><img src="logos/tims.webp" alt="" style="background:#fff"><div><b>قهوة مجانية</b>انضافت لمحفظتك</div></div><div class="mut">ألبوم Versus: ${vsCnt()}/8</div><button class="btn" data-th="play" style="margin-top:12px">كمّل اللعب</button><button class="btn ghost" data-th="album" style="margin-top:10px">افتح الألبوم</button>`),1200)}
