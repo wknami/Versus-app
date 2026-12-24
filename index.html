@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Versus</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#0b1124">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Versus">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 20px;background:#070b18;color:#f3f5ff;font-family:Cairo,system-ui,sans-serif;
+background-image:linear-gradient(115deg,#1e8bff2e 0 49.8%,#ff332628 50.2% 100%)}
+main{width:100%;max-width:360px;text-align:center}
+img{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 20px}
+h1{font-size:26px;font-weight:900;line-height:1.4}
+p{color:#b3bce0;font-size:15px;line-height:1.7;margin-top:4px}
+input{width:100%;margin-top:22px;height:60px;border-radius:16px;border:2px solid #37437a;background:#121a33;color:#fff;font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;text-align:center;direction:ltr;letter-spacing:1px}
+input::placeholder{color:#55619a}
+input:focus{outline:none;border-color:#ffd23d}
+button{width:100%;margin-top:12px;height:56px;border:0;border-radius:16px;background:#ffd23d;color:#0b1124;font:900 18px Cairo,system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+#m{min-height:52px;margin-top:12px;color:#ff9b92;font-weight:700}
+#m.w{color:#b3bce0}
+</style>
+</head>
+<body>
+<main>
+<img src="icon-192.png" alt="Versus">
+<h1>ادخل الكود</h1>
+<p>التطبيق خاص، يفتح بكود الدخول فقط.</p>
+<form id="f">
+<input id="c" inputmode="numeric" autocomplete="off" aria-label="كود الدخول" aria-describedby="m" placeholder="الكود" maxlength="40">
+<button id="b">دخول</button>
+</form>
+<p id="m" role="status"></p>
+</main>
+<script>
+const $=i=>document.getElementById(i),say=(t,w)=>{$('m').textContent=t;$('m').className=w?'w':''};
+const digits=s=>s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6f0).replace(/\D/g,'');
+const ok=window.isSecureContext&&'serviceWorker'in navigator&&window.crypto&&crypto.subtle&&'DecompressionStream'in window&&window.indexedDB;
+if(!ok){$('b').disabled=$('c').disabled=true;say('هذا المتصفح ما يقدر يفتح التطبيق. افتح الرابط من Safari أو Chrome، وحدّث الجوال إذا كان نظامه قديم.')}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function idb(mode,fn){return new Promise((y,n)=>{const o=indexedDB.open('versus-lock',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>n(o.error);
+ o.onsuccess=()=>{const d=o.result,t=d.transaction('k',mode),r=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();y(r.result)};t.onerror=t.onabort=()=>{d.close();n(t.error)}}})}
+async function enter(){ // open the app once the newest worker is running
+ const r=await reg,n=r.installing||r.waiting;
+ if(n&&n.state!=='activated')await new Promise(y=>{n.addEventListener('statechange',()=>{if(n.state==='activated'||n.state==='redundant')y()});setTimeout(y,6000)});
+ await navigator.serviceWorker.ready;location.replace('./')}
+const reg=ok?navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}):null;
+if(reg)reg.catch(()=>say('ما قدرنا نجهّز التطبيق. اطلع من وضع التصفح الخاص وجرّب مرة ثانية.'));
+// a forced refresh skips the worker: go back in once if this device already has the key
+if(ok)(async()=>{let k=null;try{k=await idb('readonly',s=>s.get('dek'))}catch(e){}
+ let n=0;try{n=+sessionStorage.vsgate||0}catch(e){n=1}
+ if(k&&n<1){sessionStorage.vsgate=1;enter()}else if(!k)try{sessionStorage.removeItem('vsgate')}catch(e){}})();
+$('c').addEventListener('input',()=>{$('c').value=digits($('c').value);say('')});
+$('f').addEventListener('submit',async e=>{e.preventDefault();const code=digits($('c').value);
+ if(!code){say('اكتب الكود أول.');return}
+ $('b').disabled=true;say('لحظة، نتأكد من الكود…',1);
+ try{
+  const L=await(await fetch('lock.json',{cache:'no-store'})).json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  const kek=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(L.salt),iterations:L.iter},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(L.iv)},kek,b64(L.key))}catch(x){say('الكود غلط. تأكد منه وجرّب مرة ثانية.');$('b').disabled=false;$('c').select();return}
+  const dek=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  await reg;await idb('readwrite',s=>s.put(dek,'dek'));
+  say('الكود صحيح، نفتح التطبيق…',1);try{sessionStorage.removeItem('vsgate')}catch(x){}
+  await enter()
+ }catch(x){say('ما قدرنا نفتح التطبيق. تأكد من النت وجرّب مرة ثانية.');$('b').disabled=false}});
+</script>
+</body>
+</html>
