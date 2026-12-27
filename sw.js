@@ -24,9 +24,9 @@ async function loadMan(key){
   c.keys().then(ks=>ks.forEach(k=>{const p=new URL(k.url).pathname;if(p.startsWith(SCOPE+'x/')&&!live.has(p))c.delete(k)})).catch(()=>{})}
  return j}
 
-async function plain(key,path,f){
+async function plain(key,path,f,dir='x/'){
  if(mem.has(path+f.f)){const v=mem.get(path+f.f);mem.delete(path+f.f);mem.set(path+f.f,v);return v}
- const u=SCOPE+'x/'+f.f,c=await caches.open(C);let r=await c.match(u);
+ const u=SCOPE+dir+f.f,c=await caches.open(C);let r=await c.match(u);
  if(!r){r=await fetch(u);if(!r.ok)throw new Error('missing '+r.status);c.put(u,r.clone()).catch(()=>{})}
  let b=await open_(key,await r.arrayBuffer(),path);
  if(f.z)b=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -42,6 +42,26 @@ function reply(req,path,b){
   return new Response(b.slice(s,e+1),{status:206,headers:{...h,'Content-Range':`bytes ${s}-${e}/${n}`,'Content-Length':String(e-s+1)}})}
  return new Response(b,{headers:{...h,'Content-Length':String(n)}})}
 
+// additions kept in o/ on top of the main list: new files, and edits to index.html. Their key comes from a file inside the
+// locked app, so they open only where the code was entered. If anything does not fit, the app is served exactly as it was.
+let over=null;
+const OK='games/bag.html';
+async function loadOver(key,m){
+ const c=await caches.open(C),u=SCOPE+'o/list.bin';let r=null,fresh=false;
+ try{r=await fetch(u,{cache:'no-store'});if(r.ok)fresh=true;else r=null}catch(e){}
+ if(!r)r=await c.match(u);
+ if(!r||!Object.hasOwn(m,OK))return null;
+ const buf=await r.arrayBuffer(),head=new TextEncoder().encode('versus-overlay-1|'),base=new Uint8Array(await plain(key,OK,m[OK])),all=new Uint8Array(head.length+base.length);all.set(head);all.set(base,head.length);
+ const k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',all),'AES-GCM',false,['decrypt']);
+ const j=JSON.parse(await new Response(new Blob([await open_(k,buf,'list')]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+ if(fresh){await c.put(u,new Response(buf)).catch(()=>{});
+  const live=new Set(Object.values(j.files).map(f=>SCOPE+'o/'+f.f).concat(u));
+  c.keys().then(ks=>ks.forEach(q=>{const p=new URL(q.url).pathname;if(p.startsWith(SCOPE+'o/')&&!live.has(p))c.delete(q)})).catch(()=>{})}
+ return{k,files:j.files,index:j.index}}
+function patch(o,b){let t=new TextDecoder().decode(b);
+ for(const[x,y]of o.index){const p=t.split(x);if(p.length!==2)return b;t=p.join(y)}
+ return new TextEncoder().encode(t).buffer}
+
 // public files: the code page, icons, this worker's data
 async function open2(req){const c=await caches.open(C);
  try{const r=await fetch(req,{cache:'no-cache'});if(r.ok&&r.status===200)c.put(req,r.clone()).catch(()=>{});return r}
@@ -55,9 +75,11 @@ async function handle(e,path){
  const top=nav&&e.request.destination==='document';
  const m=(!man||top)?await loadMan(key):man;
  if(!m)return top?(path==='index.html'?open2(new Request(SCOPE)):Response.redirect(SCOPE,302)):new Response('',{status:403});
- const f=Object.hasOwn(m,path)?m[path]:null;
- if(!f)return open2(e.request);
- return reply(e.request,path,await plain(key,path,f))}
+ if(!over||top)over=loadOver(key,m).catch(()=>null);
+ const o=await over,f=Object.hasOwn(m,path)?m[path]:null;
+ if(!f){if(o&&Object.hasOwn(o.files,path))return reply(e.request,path,await plain(o.k,path,o.files[path],'o/'));return open2(e.request)}
+ const b=await plain(key,path,f);
+ return reply(e.request,path,o&&path==='index.html'?patch(o,b):b)}
 
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
