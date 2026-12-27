@@ -58,9 +58,12 @@ async function loadOver(key,m){
   const live=new Set(Object.values(j.files).map(f=>SCOPE+'o/'+f.f).concat(u));
   c.keys().then(ks=>ks.forEach(q=>{const p=new URL(q.url).pathname;if(p.startsWith(SCOPE+'o/')&&!live.has(p))c.delete(q)})).catch(()=>{})}
  return{k,files:j.files,index:j.index}}
-function patch(o,b){let t=new TextDecoder().decode(b);
- for(const[x,y]of o.index){const p=t.split(x);if(p.length!==2)return b;t=p.join(y)}
- return new TextEncoder().encode(t).buffer}
+async function patch(o,b){const old=new TextDecoder().decode(b),out=t=>new TextEncoder().encode(t).buffer;let t=old;
+ if(old.includes('id="unFrame"'))return b;                   // the main list already has it
+ for(const[x,y]of o.index){const p=t.split(x);if(p.length!==2){t=null;break}t=p.join(y)}
+ if(t)return out(t);
+ const n=new TextDecoder().decode(await plain(o.k,'#index',o.files['#index'],'o/')),i=old.indexOf('<style'),j=n.indexOf('<style');
+ return i<0||j<0?b:out(old.slice(0,i)+n.slice(j))}           // edits did not fit: this app's own head on the new page
 
 // public files: the code page, icons, this worker's data
 async function open2(req){const c=await caches.open(C);
@@ -79,14 +82,14 @@ async function handle(e,path){
  const o=await over,f=Object.hasOwn(m,path)?m[path]:null;
  if(!f){if(o&&Object.hasOwn(o.files,path))return reply(e.request,path,await plain(o.k,path,o.files[path],'o/'));return open2(e.request)}
  const b=await plain(key,path,f);
- return reply(e.request,path,o&&path==='index.html'?patch(o,b):b)}
+ return reply(e.request,path,o&&path==='index.html'?await patch(o,b).catch(()=>b):b)}
 
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const old=(await caches.keys()).filter(k=>k.startsWith('versus-')&&k!==C);
  await Promise.all(old.map(k=>caches.delete(k)));          // the unlocked copy saved by the earlier version
  await self.clients.claim();
- if(old.length)for(const w of await self.clients.matchAll({type:'window'}))if(w.frameType==='top-level')w.navigate(SCOPE).catch(()=>{})
+ if(old.length||await getKey())for(const w of await self.clients.matchAll({type:'window'}))if(w.frameType==='top-level')w.navigate(SCOPE).catch(()=>{})
 })()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
  if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(SCOPE))return;
