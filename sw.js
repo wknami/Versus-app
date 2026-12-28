@@ -57,7 +57,8 @@ async function loadOver(key,m){
  if(fresh){await c.put(u,new Response(buf)).catch(()=>{});
   const live=new Set(Object.values(j.files).map(f=>SCOPE+'o/'+f.f).concat(u));
   c.keys().then(ks=>ks.forEach(q=>{const p=new URL(q.url).pathname;if(p.startsWith(SCOPE+'o/')&&!live.has(p))c.delete(q)})).catch(()=>{})}
- return{k,files:j.files,index:j.index}}
+ return{k,files:j.files,index:j.index,edits:j.edits||{}}}
+function edit(e,b){let t=new TextDecoder().decode(b);for(const[x,y]of e){const p=t.split(x);if(p.length===2)t=p.join(y)}return new TextEncoder().encode(t).buffer}
 async function patch(o,b){const old=new TextDecoder().decode(b),out=t=>new TextEncoder().encode(t).buffer;let t=old;
  if(old.includes('id="unFrame"'))return b;                   // the main list already has it
  for(const[x,y]of o.index){const p=t.split(x);if(p.length!==2){t=null;break}t=p.join(y)}
@@ -82,7 +83,7 @@ async function handle(e,path){
  const o=await over,f=Object.hasOwn(m,path)?m[path]:null;
  if(!f){if(o&&Object.hasOwn(o.files,path))return reply(e.request,path,await plain(o.k,path,o.files[path],'o/'));return open2(e.request)}
  const b=await plain(key,path,f);
- return reply(e.request,path,o&&path==='index.html'?await patch(o,b).catch(()=>b):b)}
+ return reply(e.request,path,o&&path==='index.html'?await patch(o,b).catch(()=>b):o&&Object.hasOwn(o.edits,path)?edit(o.edits[path],b):b)}
 
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
