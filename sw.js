@@ -60,7 +60,7 @@ async function loadOver(key,m){
  return{k,files:j.files,index:j.index,edits:j.edits||{}}}
 function edit(e,b){let t=new TextDecoder().decode(b);for(const[x,y]of e){const p=t.split(x);if(p.length===2)t=p.join(y)}return new TextEncoder().encode(t).buffer}
 async function patch(o,b){const old=new TextDecoder().decode(b),out=t=>new TextEncoder().encode(t).buffer;let t=old;
- if(old.includes('id="famFrame"'))return b;                   // the main list already has it
+ if(old.includes('games/gn/index.html'))return b;                   // the main list already has it
  for(const[x,y]of o.index){const p=t.split(x);if(p.length!==2){t=null;break}t=p.join(y)}
  if(t)return out(t);
  const n=new TextDecoder().decode(await plain(o.k,'#index',o.files['#index'],'o/')),i=old.indexOf('<style'),j=n.indexOf('<style');
